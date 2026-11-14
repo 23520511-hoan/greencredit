@@ -1,0 +1,4 @@
+name: greencredit
+
+plugins:
+  - name: vyper

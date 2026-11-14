@@ -1,0 +1,4 @@
+# Smart contract environment (WSL Ubuntu), Python 3.10-3.13
+eth-ape==0.8.52
+ape-vyper==0.8.12
+eth-account>=0.13

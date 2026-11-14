@@ -1,0 +1,31 @@
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data: downloaded from Kaggle, never committed (see data/README.md)
+data/*
+!data/README.md
+
+# Generated outputs
+outputs/
+*.zip
+
+# Ape build artifacts
+.build/
+.cache/
+
+# Secrets: private keys, passphrases, RPC keys
+.env
+.env.*
+*.key
+secrets/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
