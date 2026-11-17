@@ -1,0 +1,983 @@
+[
+  {
+    "type": "event",
+    "name": "Deposited",
+    "inputs": [
+      {
+        "name": "lender",
+        "type": "address",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      },
+      {
+        "name": "shares",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Withdrawn",
+    "inputs": [
+      {
+        "name": "lender",
+        "type": "address",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      },
+      {
+        "name": "shares",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "LoanRequested",
+    "inputs": [
+      {
+        "name": "loan_id",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      },
+      {
+        "name": "borrower",
+        "type": "address",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      },
+      {
+        "name": "collateral",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      },
+      {
+        "name": "duration",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "LoanApproved",
+    "inputs": [
+      {
+        "name": "loan_id",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      },
+      {
+        "name": "tier",
+        "type": "uint8",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      },
+      {
+        "name": "esg_group",
+        "type": "uint8",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      },
+      {
+        "name": "rate_bps",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      },
+      {
+        "name": "collateral_bps",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      },
+      {
+        "name": "due",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      },
+      {
+        "name": "model_hash",
+        "type": "bytes32",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "LoanRepaid",
+    "inputs": [
+      {
+        "name": "loan_id",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      },
+      {
+        "name": "amount_paid",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "LoanLiquidated",
+    "inputs": [
+      {
+        "name": "loan_id",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      },
+      {
+        "name": "by",
+        "type": "address",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      },
+      {
+        "name": "collateral_seized",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "LoanCancelled",
+    "inputs": [
+      {
+        "name": "loan_id",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "SignerChanged",
+    "inputs": [
+      {
+        "name": "old_signer",
+        "type": "address",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      },
+      {
+        "name": "new_signer",
+        "type": "address",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "TierUpdated",
+    "inputs": [
+      {
+        "name": "tier",
+        "type": "uint8",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      },
+      {
+        "name": "collateral_bps",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      },
+      {
+        "name": "rate_bps",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ESGAdjustmentUpdated",
+    "inputs": [
+      {
+        "name": "esg_group",
+        "type": "uint8",
+        "components": null,
+        "internalType": null,
+        "indexed": true
+      },
+      {
+        "name": "premium_bps",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      },
+      {
+        "name": "discount_bps",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "GracePeriodUpdated",
+    "inputs": [
+      {
+        "name": "seconds",
+        "type": "uint256",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PauseChanged",
+    "inputs": [
+      {
+        "name": "paused",
+        "type": "bool",
+        "components": null,
+        "internalType": null,
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "function",
+    "name": "available_liquidity",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "pool_value",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "amount_due",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "loan_id",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "deposit",
+    "stateMutability": "payable",
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "withdraw",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "share_amount",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "request_loan",
+    "stateMutability": "payable",
+    "inputs": [
+      {
+        "name": "amount",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "duration",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "input_hash",
+        "type": "bytes32",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "approve_loan",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "loan_id",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "tier",
+        "type": "uint8",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "esg_group",
+        "type": "uint8",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "model_hash",
+        "type": "bytes32",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "nonce",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "expiry",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "v",
+        "type": "uint8",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "r",
+        "type": "bytes32",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "s",
+        "type": "bytes32",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "repay_loan",
+    "stateMutability": "payable",
+    "inputs": [
+      {
+        "name": "loan_id",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "liquidate_loan",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "loan_id",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "cancel_request",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "loan_id",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "set_signer",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "new_signer",
+        "type": "address",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "set_tier",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "tier",
+        "type": "uint8",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "collateral_bps",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "rate_bps",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "set_esg_adjustment",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "esg_group",
+        "type": "uint8",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "premium_bps",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      },
+      {
+        "name": "discount_bps",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "set_grace_period",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "seconds",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "set_paused",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "state",
+        "type": "bool",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "DOMAIN_SEPARATOR",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "admin",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "signer",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "grace_period",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "paused",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "tier_collateral_bps",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "uint8",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "tier_rate_bps",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "uint8",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "esg_premium_bps",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "uint8",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "esg_discount_bps",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "uint8",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "loans",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "borrower",
+            "type": "address",
+            "components": null,
+            "internalType": null
+          },
+          {
+            "name": "principal",
+            "type": "uint256",
+            "components": null,
+            "internalType": null
+          },
+          {
+            "name": "collateral",
+            "type": "uint256",
+            "components": null,
+            "internalType": null
+          },
+          {
+            "name": "duration",
+            "type": "uint256",
+            "components": null,
+            "internalType": null
+          },
+          {
+            "name": "input_hash",
+            "type": "bytes32",
+            "components": null,
+            "internalType": null
+          },
+          {
+            "name": "tier",
+            "type": "uint8",
+            "components": null,
+            "internalType": null
+          },
+          {
+            "name": "esg_group",
+            "type": "uint8",
+            "components": null,
+            "internalType": null
+          },
+          {
+            "name": "rate_bps",
+            "type": "uint256",
+            "components": null,
+            "internalType": null
+          },
+          {
+            "name": "model_hash",
+            "type": "bytes32",
+            "components": null,
+            "internalType": null
+          },
+          {
+            "name": "start",
+            "type": "uint256",
+            "components": null,
+            "internalType": null
+          },
+          {
+            "name": "due",
+            "type": "uint256",
+            "components": null,
+            "internalType": null
+          },
+          {
+            "name": "status",
+            "type": "uint256",
+            "components": null,
+            "internalType": null
+          }
+        ],
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "loan_count",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "used_nonces",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "shares",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "address",
+        "components": null,
+        "internalType": null
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "total_shares",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "total_lent",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "locked_collateral",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  },
+  {
+    "type": "constructor",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "initial_signer",
+        "type": "address",
+        "components": null,
+        "internalType": null
+      }
+    ]
+  }
+]
