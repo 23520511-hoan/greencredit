@@ -2,3 +2,11 @@ name: greencredit
 
 plugins:
   - name: vyper
+
+# Local networks (Ape's test chain and a local Geth node at http://127.0.0.1:8545).
+# Ape's default for local networks is gas_limit: max (= the block gas limit). Recent Geth
+# releases reject any transaction above 16,777,216 gas (EIP-7825), whatever the block
+# limit is, so use a fixed limit below that cap. Deployment needs about 2.3 million gas.
+ethereum:
+  local:
+    gas_limit: 15000000
