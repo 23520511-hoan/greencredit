@@ -93,7 +93,7 @@ event PauseChanged:
 BPS: constant(uint256) = 10000
 YEAR: constant(uint256) = 365 * 86400
 MAX_DURATION: constant(uint256) = 365 * 86400
-MIN_FIRST_DEPOSIT: constant(uint256) = 10 ** 16   # 0.01 ETH, limits first-depositor share inflation
+MIN_FIRST_DEPOSIT: constant(uint256) = 10 ** 16   # 0.01 ETH
 
 DOMAIN_TYPEHASH: constant(bytes32) = keccak256(
     "EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"
@@ -122,6 +122,8 @@ used_nonces: public(HashMap[uint256, bool])
 shares: public(HashMap[address, uint256])
 total_shares: public(uint256)
 total_lent: public(uint256)           # outstanding principal of ACTIVE loans
+cash: public(uint256)                 # lenders' free ETH, tracked internally: ETH forced into the
+                                      # contract (SELFDESTRUCT, block reward) is never counted
 locked_collateral: public(uint256)    # collateral of REQUESTED and ACTIVE loans
 
 
@@ -156,14 +158,14 @@ def __init__(initial_signer: address):
 @view
 @internal
 def _available_liquidity() -> uint256:
-    return self.balance - self.locked_collateral
+    return self.cash
 
 
 @view
 @internal
 def _pool_value() -> uint256:
-    # cash that belongs to lenders + principal currently lent out
-    return self.balance - self.locked_collateral + self.total_lent
+    # cash that belongs to lenders + principal currently lent out (internal accounting, not self.balance)
+    return self.cash + self.total_lent
 
 
 @view
@@ -199,10 +201,11 @@ def deposit():
     assert msg.value > 0, "Zero deposit"
     if self.total_shares == 0:
         assert msg.value >= MIN_FIRST_DEPOSIT, "First deposit too small"
-    value_before: uint256 = self._pool_value() - msg.value
     minted: uint256 = msg.value
     if self.total_shares > 0:
-        minted = msg.value * self.total_shares // value_before
+        minted = msg.value * self.total_shares // self._pool_value()
+    assert minted > 0, "Deposit mints no shares"
+    self.cash += msg.value
     self.shares[msg.sender] += minted
     self.total_shares += minted
     log Deposited(lender=msg.sender, amount=msg.value, shares=minted)
@@ -216,6 +219,7 @@ def withdraw(share_amount: uint256):
     assert amount <= self._available_liquidity(), "Not enough free liquidity"
     self.shares[msg.sender] -= share_amount
     self.total_shares -= share_amount
+    self.cash -= amount
     send(msg.sender, amount)
     log Withdrawn(lender=msg.sender, amount=amount, shares=share_amount)
 
@@ -278,6 +282,7 @@ def approve_loan(loan_id: uint256, tier: uint8, esg_group: uint8, model_hash: by
     loan.status = LoanStatus.ACTIVE
     self.loans[loan_id] = loan
     self.total_lent += loan.principal
+    self.cash -= loan.principal
 
     send(loan.borrower, loan.principal)
     log LoanApproved(loan_id=loan_id, tier=tier, esg_group=esg_group, rate_bps=rate,
@@ -298,6 +303,7 @@ def repay_loan(loan_id: uint256):
     self.loans[loan_id].status = LoanStatus.REPAID
     self.total_lent -= loan.principal
     self.locked_collateral -= loan.collateral
+    self.cash += due_amount
 
     send(loan.borrower, loan.collateral + (msg.value - due_amount))
     log LoanRepaid(loan_id=loan_id, amount_paid=due_amount)
@@ -314,6 +320,7 @@ def liquidate_loan(loan_id: uint256):
     self.loans[loan_id].status = LoanStatus.DEFAULTED
     self.total_lent -= loan.principal
     self.locked_collateral -= loan.collateral
+    self.cash += loan.collateral
     log LoanLiquidated(loan_id=loan_id, by=msg.sender, collateral_seized=loan.collateral)
 
 
