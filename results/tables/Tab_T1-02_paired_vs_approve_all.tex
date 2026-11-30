@@ -1,0 +1,14 @@
+\begin{table}
+\caption{T1-02: paired difference vs approve_all (95\% CI, Holm-adjusted p)}
+\label{tab:Tab_T1-02_paired_vs_approve_all}
+\begin{tabular}{lllrrrrrrrrrrr}
+\toprule
+method & baseline & metric & n_pairs & mean_diff & sd_diff & ci95_low & ci95_high & p_ttest & p_wilcoxon & wins & losses & p_holm & ci_excludes_0 \\
+\midrule
+xgboost_tiers & approve_all & approval_rate & 5 & -0.1662 & 0.007724 & -0.1758 & -0.1566 & 1.116e-06 & 0.0625 & 0 & 5 & 1.116e-06 & True \\
+xgboost_tiers & approve_all & approved_default_rate & 5 & -0.1202 & 0.002349 & -0.1231 & -0.1173 & 3.5e-08 & 0.0625 & 0 & 5 & 7e-08 & True \\
+lr_tiers & approve_all & approval_rate & 5 & -0.18 & 0 & -0.18 & -0.18 & 0 & 0.0625 & 0 & 5 & 0 & True \\
+lr_tiers & approve_all & approved_default_rate & 5 & -0.0907 & 0 & -0.0907 & -0.0907 & 0 & 0.0625 & 0 & 5 & 0 & True \\
+\bottomrule
+\end{tabular}
+\end{table}

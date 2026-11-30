@@ -1,0 +1,18 @@
+\begin{table}
+\caption{T1-01: paired difference vs lr (95\% CI, Holm-adjusted p)}
+\label{tab:Tab_T1-01_paired_vs_lr}
+\begin{tabular}{lllrrrrrrrrrrr}
+\toprule
+method & baseline & metric & n_pairs & mean_diff & sd_diff & ci95_low & ci95_high & p_ttest & p_wilcoxon & wins & losses & p_holm & ci_excludes_0 \\
+\midrule
+xgboost & lr & roc_auc & 5 & 0.0929 & 0.0009737 & 0.09169 & 0.09411 & 2.896e-09 & 0.0625 & 5 & 0 & 2.027e-08 & True \\
+xgboost & lr & pr_auc & 5 & 0.185 & 0.001261 & 0.1834 & 0.1866 & 5.184e-10 & 0.0625 & 5 & 0 & 4.147e-09 & True \\
+xgboost & lr & brier & 5 & -0.04042 & 0.0004256 & -0.04095 & -0.03989 & 2.95e-09 & 0.0625 & 0 & 5 & 2.027e-08 & True \\
+xgboost & lr & f1 & 5 & 0.1357 & 0.003457 & 0.1314 & 0.14 & 1.01e-07 & 0.0625 & 5 & 0 & 5.048e-07 & True \\
+xgboost & lr & recall & 5 & 0.0748 & 0.02363 & 0.04546 & 0.1041 & 0.002104 & 0.0625 & 5 & 0 & 0.004207 & True \\
+xgboost & lr & precision & 5 & 0.2121 & 0.0369 & 0.1662 & 0.2579 & 0.0002114 & 0.0625 & 5 & 0 & 0.0006341 & True \\
+xgboost & lr & mean_pd & 5 & -0.00258 & 0.001519 & -0.004466 & -0.0006941 & 0.01913 & 0.0625 & 0 & 5 & 0.01913 & True \\
+xgboost & lr & tune_seconds & 5 & 67.34 & 5.492 & 60.52 & 74.16 & 1.053e-05 & 0.0625 & 5 & 0 & 4.21e-05 & True \\
+\bottomrule
+\end{tabular}
+\end{table}

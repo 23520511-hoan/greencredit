@@ -1,0 +1,5 @@
+contract,case,A_receives_eth,B_receives_eth,loss_shifted_to_B_eth
+week4_baseline,after_due_plus_grace,10.0,2.0,4.0
+week4_baseline,inside_grace_after_writedown_day,10.0,2.0,4.0
+week5,after_due_plus_grace,6.0,6.0,0.0
+week5,inside_grace_after_writedown_day,6.0,6.0,0.0

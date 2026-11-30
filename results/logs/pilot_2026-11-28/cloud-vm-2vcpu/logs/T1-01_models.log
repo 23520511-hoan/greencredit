@@ -1,0 +1,7 @@
+rows 32409 | train 19445 val 6482 test 6482
+seed 0: LR 0.8105  XGB 0.9028  d +0.0922  approved default 10.070%  approval 84.3%  (58 s)
+seed 1: LR 0.8105  XGB 0.9032  d +0.0926  approved default 9.660%  approval 82.9%  (58 s)
+seed 2: LR 0.8105  XGB 0.9027  d +0.0921  approved default 10.110%  approval 84.1%  (65 s)
+seed 3: LR 0.8105  XGB 0.9051  d +0.0945  approved default 9.770%  approval 83.2%  (54 s)
+seed 4: LR 0.8105  XGB 0.9035  d +0.0929  approved default 9.600%  approval 82.5%  (61 s)
+saved results/week5/cloud-vm-2vcpu/T1-01/models_5seeds.json

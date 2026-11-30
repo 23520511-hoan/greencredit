@@ -1,0 +1,5 @@
+eip712_week5 {'blocked': 7, 'applicable': 8, 'mean_approve_gas': 235471.4, 'min_gas': 233741, 'max_gas': 250853} [('A1', False), ('A2', False), ('A3', False), ('A4', False), ('A5', False), ('A6', False), ('A7', False), ('A8', True)]
+eip712_week4 {'blocked': 6, 'applicable': 8, 'mean_approve_gas': 235235.2, 'min_gas': 233506, 'max_gas': 250618} [('A1', False), ('A2', False), ('A3', False), ('A4', False), ('A5', False), ('A6', False), ('A7', True), ('A8', True)]
+push_oracle {'blocked': 4, 'applicable': 6, 'mean_approve_gas': 210642.8, 'min_gas': 208934, 'max_gas': 226022} [('A1', False), ('A2', False), ('A3', False), ('A4', None), ('A5', None), ('A6', True), ('A7', False), ('A8', True)]
+multisig_2of3 {'blocked': 8, 'applicable': 8, 'mean_approve_gas': 242153.0, 'min_gas': 240437, 'max_gas': 257525} [('A1', False), ('A2', False), ('A3', False), ('A4', False), ('A5', False), ('A6', False), ('A7', False), ('A8', False)]
+saved results/logs/cloud-vm-2vcpu/T4-10/oracle_designs.json

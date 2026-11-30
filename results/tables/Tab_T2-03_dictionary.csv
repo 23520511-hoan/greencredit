@@ -1,0 +1,3 @@
+hash,records,recovered,median_s,max_s,candidates_per_record,hashes_per_s
+unsalted,20,20,27.6,68.7,16950384,77019
+salted,20,0,154.60000000000002,165.7,16950384,77019

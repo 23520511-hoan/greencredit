@@ -1,0 +1,4 @@
+policy,approval_rate_mean,approval_rate_sd,approval_rate_min,approval_rate_max,approved_default_rate_mean,approved_default_rate_sd,approved_default_rate_min,approved_default_rate_max,n
+approve_all,1.0,0.0,1.0,1.0,0.2186,0.0,0.2186,0.2186,5
+lr_tiers,0.82,0.0,0.82,0.82,0.1279,0.0,0.1279,0.1279,5
+xgboost_tiers,0.83378,0.00772444172740012,0.8247,0.8426,0.09842,0.0023488294957276033,0.096,0.1011,5

@@ -1,0 +1,1 @@
+{"sync": 1444, "runs": 189, "approve_called": 706, "request": 2577, "approve": 803, "approve_reverted:liquidity": 822, "time_passes": 470, "deposit": 671, "withdraw": 686, "repay": 137, "cancel": 328, "liquidate": 9, "approve_reverted:collateral": 99}

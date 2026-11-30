@@ -1,0 +1,4 @@
+run,defaults,difference_wei,loans_approved,offchain_return_pct,onchain_return_pct,tier_mismatch_vs_notebook,total_seconds
+1,533.0,0.0,5385.0,5.7225,5.7225,0.0,2369.5
+2,533.0,0.0,5385.0,5.7225,5.7225,0.0,2141.9
+3,533.0,0.0,5385.0,5.7225,5.7225,0.0,2377.7

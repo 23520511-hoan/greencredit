@@ -1,0 +1,6 @@
+deposit       gas   96,460  0.019 s
+request_loan  gas  216,897  0.019 s
+approve_loan  gas  273,260  0.032 s
+repay_loan    gas   69,962  0.021 s
+status REPAID | pool value diff 0 wei | audit True | wrong salt detected True | PASSED True
+saved results/logs/cloud-vm-2vcpu/T6-02/memory_run1.json

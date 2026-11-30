@@ -1,0 +1,51 @@
+{
+ "week5": {
+  "deploy": 2524270,
+  "deposit": 96460,
+  "request_loan": 196613,
+  "approve_loan": 273188,
+  "repay_loan": 69962
+ },
+ "week4_baseline": {
+  "deploy": 2230560,
+  "deposit": 91764,
+  "request_loan": 196611,
+  "approve_loan": 250606,
+  "repay_loan": 67131
+ }
+}
+week5 1 {'deposit': 48013.0, 'request_loan': 182316.6, 'approve_loan': 240710.0, 'repay_loan': 84374.0, 'liquidate_loan': 78825.0, 'cancel_request': 63708.0, 'withdraw': 56963.8}
+week5 100 {'deposit': 48013.0, 'request_loan': 182316.6, 'approve_loan': 240705.2, 'repay_loan': 84374.0, 'liquidate_loan': 78825.0, 'cancel_request': 63708.0, 'withdraw': 56963.8}
+week5 1000 {'deposit': 48013.0, 'request_loan': 182328.6, 'approve_loan': 240725.6, 'repay_loan': 84386.0, 'liquidate_loan': 78837.0, 'cancel_request': 63720.0, 'withdraw': 56963.8}
+week5 5385 {'deposit': 48526.7, 'request_loan': 182328.6, 'approve_loan': 240732.8, 'repay_loan': 84386.0, 'liquidate_loan': 78837.0, 'cancel_request': 63720.0, 'withdraw': 56963.8}
+week4_baseline 1 {'deposit': 42933.0, 'request_loan': 182314.6, 'approve_loan': 233526.4, 'repay_loan': 76743.0, 'liquidate_loan': 71611.0, 'cancel_request': 63706.0, 'withdraw': 48332.0}
+week4_baseline 100 {'deposit': 42933.0, 'request_loan': 182314.6, 'approve_loan': 233526.4, 'repay_loan': 76743.0, 'liquidate_loan': 71611.0, 'cancel_request': 63706.0, 'withdraw': 48332.0}
+week4_baseline 1000 {'deposit': 42933.0, 'request_loan': 182326.6, 'approve_loan': 233551.6, 'repay_loan': 76755.0, 'liquidate_loan': 71623.0, 'cancel_request': 63718.0, 'withdraw': 48332.0}
+week4_baseline 5385 {'deposit': 42933.0, 'request_loan': 182326.6, 'approve_loan': 233554.0, 'repay_loan': 76755.0, 'liquidate_loan': 71623.0, 'cancel_request': 63718.0, 'withdraw': 48332.0}
+[
+ {
+  "days_since_last_sync": 0,
+  "deposit_gas": 48013
+ },
+ {
+  "days_since_last_sync": 1,
+  "deposit_gas": 53150
+ },
+ {
+  "days_since_last_sync": 7,
+  "deposit_gas": 87072
+ },
+ {
+  "days_since_last_sync": 30,
+  "deposit_gas": 140823
+ },
+ {
+  "days_since_last_sync": 90,
+  "deposit_gas": 281043
+ },
+ {
+  "days_since_last_sync": 365,
+  "deposit_gas": 923718
+ }
+]
+saved results/week5/cloud-vm-2vcpu/T5-01/gas.json

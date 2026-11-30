@@ -1,0 +1,73 @@
+{
+ "meta": {
+  "run_utc": "2026-11-27T19:28:20+00:00",
+  "machine": "cloud-vm-2vcpu",
+  "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cpus": 2,
+  "python": "3.13.18",
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1",
+   "web3": "8.0.0",
+   "eth-account": "0.14.0",
+   "eth-tester": "0.14.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": null,
+  "git_dirty": false,
+  "command": "exp_t406.py",
+  "config": {
+   "deposits_eth": [
+    10,
+    10
+   ],
+   "loan_eth": 10,
+   "collateral_eth": 2,
+   "duration_days": 30,
+   "grace_days": 3
+  }
+ },
+ "result": {
+  "week4_baseline": {
+   "after_due_plus_grace": {
+    "pool_value_seen_by_A_eth": 20.0,
+    "A_receives_eth": 10.0,
+    "B_receives_eth": 2.0,
+    "loss_borne_by_A_eth": 0.0,
+    "loss_borne_by_B_eth": 8.0,
+    "loss_shifted_to_B_eth": 4.0
+   },
+   "inside_grace_after_writedown_day": {
+    "pool_value_seen_by_A_eth": 20.0,
+    "A_receives_eth": 10.0,
+    "B_receives_eth": 2.0,
+    "loss_borne_by_A_eth": 0.0,
+    "loss_borne_by_B_eth": 8.0,
+    "loss_shifted_to_B_eth": 4.0
+   }
+  },
+  "week5": {
+   "after_due_plus_grace": {
+    "pool_value_seen_by_A_eth": 12.0,
+    "A_receives_eth": 6.0,
+    "B_receives_eth": 6.0,
+    "loss_borne_by_A_eth": 4.0,
+    "loss_borne_by_B_eth": 4.0,
+    "loss_shifted_to_B_eth": 0.0
+   },
+   "inside_grace_after_writedown_day": {
+    "pool_value_seen_by_A_eth": 12.0,
+    "A_receives_eth": 6.0,
+    "B_receives_eth": 6.0,
+    "loss_borne_by_A_eth": 4.0,
+    "loss_borne_by_B_eth": 4.0,
+    "loss_shifted_to_B_eth": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "week5": {
+  "deploy": 2524270,
+  "deposit": 96460,
+  "request_loan": 196613,
+  "approve_loan": 273188,
+  "repay_loan": 69962
+ },
+ "week4_baseline": {
+  "deploy": 2230560,
+  "deposit": 91764,
+  "request_loan": 196611,
+  "approve_loan": 250618,
+  "repay_loan": 67131
+ }
+}
+week5 1 {'deposit': 48013.0, 'request_loan': 182316.6, 'approve_loan': 240706.4, 'repay_loan': 84374.0, 'liquidate_loan': 78825.0, 'cancel_request': 63708.0, 'withdraw': 56963.8}
+week5 100 {'deposit': 48013.0, 'request_loan': 182316.6, 'approve_loan': 240704.0, 'repay_loan': 84374.0, 'liquidate_loan': 78825.0, 'cancel_request': 63708.0, 'withdraw': 56963.8}
+week5 1000 {'deposit': 48013.0, 'request_loan': 182328.6, 'approve_loan': 240730.4, 'repay_loan': 84386.0, 'liquidate_loan': 78837.0, 'cancel_request': 63720.0, 'withdraw': 56963.8}
+week5 5385 {'deposit': 48013.0, 'request_loan': 182328.6, 'approve_loan': 240730.4, 'repay_loan': 84386.0, 'liquidate_loan': 78837.0, 'cancel_request': 63720.0, 'withdraw': 56963.8}
+week4_baseline 1 {'deposit': 42933.0, 'request_loan': 182314.6, 'approve_loan': 233525.2, 'repay_loan': 76743.0, 'liquidate_loan': 71611.0, 'cancel_request': 63706.0, 'withdraw': 48332.0}
+week4_baseline 100 {'deposit': 42933.0, 'request_loan': 182314.6, 'approve_loan': 233527.6, 'repay_loan': 76743.0, 'liquidate_loan': 71611.0, 'cancel_request': 63706.0, 'withdraw': 48332.0}
+week4_baseline 1000 {'deposit': 42933.0, 'request_loan': 182326.6, 'approve_loan': 233549.2, 'repay_loan': 76755.0, 'liquidate_loan': 71623.0, 'cancel_request': 63718.0, 'withdraw': 48332.0}
+week4_baseline 5385 {'deposit': 42933.0, 'request_loan': 182326.6, 'approve_loan': 233549.2, 'repay_loan': 76755.0, 'liquidate_loan': 71623.0, 'cancel_request': 63718.0, 'withdraw': 48332.0}
+Traceback (most recent call last):
+  File "/home/claude/gc/repo/analysis/week5/exp_gas.py", line 192, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/gc/repo/analysis/week5/exp_gas.py", line 186, in main
+    out["sync_cost"] = sync_cost()
+                       ~~~~~~~~~^^
+  File "/home/claude/gc/repo/analysis/week5/exp_gas.py", line 154, in sync_cost
+    p.travel(days)
+    ~~~~~~~~^^^^^^
+  File "/home/claude/gc/repo/analysis/week5/exp_gas.py", line 96, in travel
+    self.t.time_travel(self.w3.eth.get_block("latest").timestamp + int(days * DAY))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/gc/appenv/lib/python3.13/site-packages/eth_tester/main.py", line 176, in time_travel
+    raise ValidationError(
+    ...<2 lines>...
+    )
+eth_tester.exceptions.ValidationError: Space time continuum distortion detected.  Traveling backwards in time violates interdimensional ordinance 31415-926.

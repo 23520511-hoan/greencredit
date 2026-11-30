@@ -1,0 +1,31 @@
+Sat Nov 28 06:12:14 +07 2026
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../apeenv/lib/python3.13/site-packages/pydantic_settings/sources/utils.py:51
+  /home/claude/gc/apeenv/lib/python3.13/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'import_remapping' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/claude/gc/repo/results/week5/cloud-vm-2vcpu/T3-T4/junit_fuzz.xml -
+1 passed, 1 warning in 2710.25s (0:45:10)
+Sat Nov 28 06:57:28 +07 2026
+T3-01 deposit                          0/0
+T3-02 withdraw                         0/0
+T3-03 request_loan                     0/0
+T3-04 approve_loan                     0/0
+T3-05 repay_loan                       0/0
+T3-06 liquidate_loan                   0/0
+T3-07 cancel_request                   0/0
+T3-08 admin                            0/0
+T3-09 views                            0/0
+T4-01 replay                           0/0
+T4-02 forged / tampered                0/0
+T4-03 leaked signer key                0/0
+T4-04 share inflation                  0/0
+T4-05 reentrancy                       0/0
+T4-06 stale pool value                 0/0
+T4-07 strategic default                0/0
+T4-08 stateful fuzz                    1/1
+T4-09 contract wallets (2,300 gas)     0/0
+total 1/1 passed; unmapped: []
+saved results/week5/cloud-vm-2vcpu/T3-T4/fuzz_thorough.json

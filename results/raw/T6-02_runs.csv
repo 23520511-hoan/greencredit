@@ -1,0 +1,4 @@
+scenario_id,hypothesis,config_id,dataset,split,git_commit,code_sha256,run_date,machine,run,network,status,difference_wei,audit_consistent,wrong_salt_detected,passed,seconds_total
+T6-02,H4,T6-02-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,memory_run1,in-memory (eth-tester),REPAID,0,True,True,True,0.091
+T6-02,H4,T6-02-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,memory_run2,in-memory (eth-tester),REPAID,0,True,True,True,0.089
+T6-02,H4,T6-02-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,memory_run3,in-memory (eth-tester),REPAID,0,True,True,True,0.104

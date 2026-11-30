@@ -1,0 +1,495 @@
+{
+ "meta": {
+  "run_utc": "2026-11-27T20:33:10+00:00",
+  "machine": "cloud-vm-2vcpu",
+  "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cpus": 2,
+  "python": "3.13.18",
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1",
+   "web3": "8.0.0",
+   "eth-account": "0.14.0",
+   "eth-tester": "0.14.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": null,
+  "git_dirty": false,
+  "command": "summarise_tests.py results/week5/cloud-vm-2vcpu/T3-T4/junit.xml unit_tests",
+  "config": {
+   "junit": "results/week5/cloud-vm-2vcpu/T3-T4/junit.xml"
+  }
+ },
+ "result": {
+  "total": 61,
+  "passed": 61,
+  "failed": 0,
+  "by_scenario": {
+   "T3-01 deposit": {
+    "cases": 4,
+    "passed": 4,
+    "failed": 0
+   },
+   "T3-02 withdraw": {
+    "cases": 3,
+    "passed": 3,
+    "failed": 0
+   },
+   "T3-03 request_loan": {
+    "cases": 2,
+    "passed": 2,
+    "failed": 0
+   },
+   "T3-04 approve_loan": {
+    "cases": 4,
+    "passed": 4,
+    "failed": 0
+   },
+   "T3-05 repay_loan": {
+    "cases": 4,
+    "passed": 4,
+    "failed": 0
+   },
+   "T3-06 liquidate_loan": {
+    "cases": 2,
+    "passed": 2,
+    "failed": 0
+   },
+   "T3-07 cancel_request": {
+    "cases": 1,
+    "passed": 1,
+    "failed": 0
+   },
+   "T3-08 admin": {
+    "cases": 6,
+    "passed": 6,
+    "failed": 0
+   },
+   "T3-09 views": {
+    "cases": 2,
+    "passed": 2,
+    "failed": 0
+   },
+   "T4-01 replay": {
+    "cases": 5,
+    "passed": 5,
+    "failed": 0
+   },
+   "T4-02 forged / tampered": {
+    "cases": 10,
+    "passed": 10,
+    "failed": 0
+   },
+   "T4-03 leaked signer key": {
+    "cases": 2,
+    "passed": 2,
+    "failed": 0
+   },
+   "T4-04 share inflation": {
+    "cases": 1,
+    "passed": 1,
+    "failed": 0
+   },
+   "T4-05 reentrancy": {
+    "cases": 3,
+    "passed": 3,
+    "failed": 0
+   },
+   "T4-06 stale pool value": {
+    "cases": 6,
+    "passed": 6,
+    "failed": 0
+   },
+   "T4-07 strategic default": {
+    "cases": 3,
+    "passed": 3,
+    "failed": 0
+   },
+   "T4-08 stateful fuzz": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T4-09 contract wallets (2,300 gas)": {
+    "cases": 3,
+    "passed": 3,
+    "failed": 0
+   }
+  },
+  "unmapped": [],
+  "seconds": 14.4,
+  "cases": [
+   {
+    "name": "test_admin_functions_are_protected",
+    "file": "tests.test_admin",
+    "seconds": 0.372,
+    "status": "passed"
+   },
+   {
+    "name": "test_invalid_parameters_rejected",
+    "file": "tests.test_admin",
+    "seconds": 0.126,
+    "status": "passed"
+   },
+   {
+    "name": "test_signer_rotation_invalidates_old_key",
+    "file": "tests.test_admin",
+    "seconds": 0.262,
+    "status": "passed"
+   },
+   {
+    "name": "test_pause_blocks_new_business_but_not_exits",
+    "file": "tests.test_admin",
+    "seconds": 0.315,
+    "status": "passed"
+   },
+   {
+    "name": "test_default_esg_adjustment_and_pause_flag",
+    "file": "tests.test_admin",
+    "seconds": 0.117,
+    "status": "passed"
+   },
+   {
+    "name": "test_expired_attestation_rejected",
+    "file": "tests.test_attestation",
+    "seconds": 0.148,
+    "status": "passed"
+   },
+   {
+    "name": "test_same_loan_cannot_be_approved_twice",
+    "file": "tests.test_attestation",
+    "seconds": 0.191,
+    "status": "passed"
+   },
+   {
+    "name": "test_nonce_cannot_be_reused_on_another_loan",
+    "file": "tests.test_attestation",
+    "seconds": 0.234,
+    "status": "passed"
+   },
+   {
+    "name": "test_tampered_tier_rejected",
+    "file": "tests.test_attestation",
+    "seconds": 0.155,
+    "status": "passed"
+   },
+   {
+    "name": "test_unregistered_signer_rejected",
+    "file": "tests.test_attestation",
+    "seconds": 0.158,
+    "status": "passed"
+   },
+   {
+    "name": "test_signature_for_another_chain_rejected",
+    "file": "tests.test_attestation",
+    "seconds": 0.157,
+    "status": "passed"
+   },
+   {
+    "name": "test_signature_for_another_contract_rejected",
+    "file": "tests.test_attestation",
+    "seconds": 0.175,
+    "status": "passed"
+   },
+   {
+    "name": "test_only_borrower_can_submit",
+    "file": "tests.test_attestation",
+    "seconds": 0.152,
+    "status": "passed"
+   },
+   {
+    "name": "test_rejected_tier_has_no_valid_attestation",
+    "file": "tests.test_attestation",
+    "seconds": 0.148,
+    "status": "passed"
+   },
+   {
+    "name": "test_domain_separator_matches_eip712",
+    "file": "tests.test_attestation",
+    "seconds": 0.042,
+    "status": "passed"
+   },
+   {
+    "name": "test_nonce_is_recorded_after_use",
+    "file": "tests.test_attestation",
+    "seconds": 0.174,
+    "status": "passed"
+   },
+   {
+    "name": "test_tampered_esg_group_rejected",
+    "file": "tests.test_attestation",
+    "seconds": 0.157,
+    "status": "passed"
+   },
+   {
+    "name": "test_tampered_model_hash_rejected",
+    "file": "tests.test_attestation",
+    "seconds": 0.159,
+    "status": "passed"
+   },
+   {
+    "name": "test_request_locks_collateral",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.123,
+    "status": "passed"
+   },
+   {
+    "name": "test_invalid_requests_rejected",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.159,
+    "status": "passed"
+   },
+   {
+    "name": "test_approve_pays_out_with_esg_adjusted_rate",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.181,
+    "status": "passed"
+   },
+   {
+    "name": "test_high_esg_pays_premium",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.166,
+    "status": "passed"
+   },
+   {
+    "name": "test_insufficient_collateral_for_tier_rejected",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.168,
+    "status": "passed"
+   },
+   {
+    "name": "test_pool_liquidity_limit",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.161,
+    "status": "passed"
+   },
+   {
+    "name": "test_repay_returns_collateral_and_pays_interest",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.205,
+    "status": "passed"
+   },
+   {
+    "name": "test_repay_overpayment_refunded",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.191,
+    "status": "passed"
+   },
+   {
+    "name": "test_underpayment_and_wrong_payer_rejected",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.236,
+    "status": "passed"
+   },
+   {
+    "name": "test_liquidation_only_after_due_plus_grace",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.253,
+    "status": "passed"
+   },
+   {
+    "name": "test_liquidation_by_non_lender_rejected",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.238,
+    "status": "passed"
+   },
+   {
+    "name": "test_late_repayment_rejected",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.278,
+    "status": "passed"
+   },
+   {
+    "name": "test_withdraw_cannot_take_lent_funds",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.187,
+    "status": "passed"
+   },
+   {
+    "name": "test_cancel_refunds_collateral",
+    "file": "tests.test_lifecycle",
+    "seconds": 0.237,
+    "status": "passed"
+   },
+   {
+    "name": "test_deploy_sets_roles_and_tier_table",
+    "file": "tests.test_pool",
+    "seconds": 0.134,
+    "status": "passed"
+   },
+   {
+    "name": "test_deposit_mints_shares",
+    "file": "tests.test_pool",
+    "seconds": 0.114,
+    "status": "passed"
+   },
+   {
+    "name": "test_zero_deposit_rejected",
+    "file": "tests.test_pool",
+    "seconds": 0.066,
+    "status": "passed"
+   },
+   {
+    "name": "test_tiny_first_deposit_rejected",
+    "file": "tests.test_pool",
+    "seconds": 0.066,
+    "status": "passed"
+   },
+   {
+    "name": "test_withdraw_all_shares",
+    "file": "tests.test_pool",
+    "seconds": 0.122,
+    "status": "passed"
+   },
+   {
+    "name": "test_withdraw_more_than_owned_rejected",
+    "file": "tests.test_pool",
+    "seconds": 0.134,
+    "status": "passed"
+   },
+   {
+    "name": "test_forced_eth_does_not_inflate_share_price",
+    "file": "tests.test_pool",
+    "seconds": 0.526,
+    "status": "passed"
+   },
+   {
+    "name": "test_deposit_that_mints_no_shares_rejected",
+    "file": "tests.test_pool",
+    "seconds": 0.225,
+    "status": "passed"
+   },
+   {
+    "name": "test_cash_tracks_balance_minus_collateral",
+    "file": "tests.test_pool",
+    "seconds": 0.255,
+    "status": "passed"
+   },
+   {
+    "name": "test_leaked_signer_key_exposure_and_rotation",
+    "file": "tests.test_security_edge",
+    "seconds": 1.646,
+    "status": "passed"
+   },
+   {
+    "name": "test_reentrant_repay_blocked",
+    "file": "tests.test_security_edge",
+    "seconds": 0.447,
+    "status": "passed"
+   },
+   {
+    "name": "test_reentrant_cancel_blocked",
+    "file": "tests.test_security_edge",
+    "seconds": 0.378,
+    "status": "passed"
+   },
+   {
+    "name": "test_reentrant_withdraw_blocked",
+    "file": "tests.test_security_edge",
+    "seconds": 0.456,
+    "status": "passed"
+   },
+   {
+    "name": "test_strategic_default_gain_per_tier[1-2000]",
+    "file": "tests.test_security_edge",
+    "seconds": 0.179,
+    "status": "passed"
+   },
+   {
+    "name": "test_strategic_default_gain_per_tier[2-5000]",
+    "file": "tests.test_security_edge",
+    "seconds": 0.177,
+    "status": "passed"
+   },
+   {
+    "name": "test_strategic_default_gain_per_tier[3-8000]",
+    "file": "tests.test_security_edge",
+    "seconds": 0.176,
+    "status": "passed"
+   },
+   {
+    "name": "test_signature_for_smaller_principal_rejected",
+    "file": "tests.test_week5",
+    "seconds": 0.141,
+    "status": "passed"
+   },
+   {
+    "name": "test_signature_for_shorter_duration_rejected",
+    "file": "tests.test_week5",
+    "seconds": 0.141,
+    "status": "passed"
+   },
+   {
+    "name": "test_matching_principal_and_duration_accepted",
+    "file": "tests.test_week5",
+    "seconds": 0.144,
+    "status": "passed"
+   },
+   {
+    "name": "test_pool_value_written_down_after_due",
+    "file": "tests.test_week5",
+    "seconds": 0.214,
+    "status": "passed"
+   },
+   {
+    "name": "test_early_withdrawer_cannot_escape_default_loss",
+    "file": "tests.test_week5",
+    "seconds": 0.307,
+    "status": "passed"
+   },
+   {
+    "name": "test_new_depositor_does_not_buy_at_stale_price",
+    "file": "tests.test_week5",
+    "seconds": 0.218,
+    "status": "passed"
+   },
+   {
+    "name": "test_repay_in_grace_reverses_writedown",
+    "file": "tests.test_week5",
+    "seconds": 0.301,
+    "status": "passed"
+   },
+   {
+    "name": "test_repay_before_due_clears_scheduled_bucket",
+    "file": "tests.test_week5",
+    "seconds": 0.23,
+    "status": "passed"
+   },
+   {
+    "name": "test_fully_collateralised_loan_has_no_writedown",
+    "file": "tests.test_week5",
+    "seconds": 0.154,
+    "status": "passed"
+   },
+   {
+    "name": "test_grace_period_must_be_at_least_one_day",
+    "file": "tests.test_week5",
+    "seconds": 0.093,
+    "status": "passed"
+   },
+   {
+    "name": "test_cheap_contract_wallet_can_borrow_and_repay",
+    "file": "tests.test_week5",
+    "seconds": 0.466,
+    "status": "passed"
+   },
+   {
+    "name": "test_costly_contract_wallet_cannot_borrow",
+    "file": "tests.test_week5",
+    "seconds": 0.48,
+    "status": "passed"
+   },
+   {
+    "name": "test_costly_contract_wallet_lender_cannot_withdraw",
+    "file": "tests.test_week5",
+    "seconds": 0.404,
+    "status": "passed"
+   }
+  ]
+ }
+}

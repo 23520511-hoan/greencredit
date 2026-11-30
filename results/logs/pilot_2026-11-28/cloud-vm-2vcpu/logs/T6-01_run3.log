@@ -1,0 +1,45 @@
+saved results/week5/cloud-vm-2vcpu/T6-01/run3.json
+{
+  "loans_scored": 6482,
+  "loans_approved": 5385,
+  "tier_mismatch_vs_notebook": 0,
+  "defaults": 533,
+  "onchain_return_pct": 5.7225,
+  "offchain_return_pct": 5.7225,
+  "difference_wei": 0,
+  "approve_phase_seconds": 1350.6,
+  "gas": [
+    {
+      "function": "approve_loan",
+      "count": 5385,
+      "mean": 239026.0,
+      "min": 238976,
+      "max": 273188
+    },
+    {
+      "function": "liquidate_loan",
+      "count": 533,
+      "mean": 79289.0,
+      "min": 64917,
+      "max": 79317
+    },
+    {
+      "function": "repay_loan",
+      "count": 4852,
+      "mean": 84385.0,
+      "min": 84362,
+      "max": 84386
+    },
+    {
+      "function": "request_loan",
+      "count": 5385,
+      "mean": 182727.0,
+      "min": 182685,
+      "max": 216921
+    }
+  ],
+  "total_seconds": 1747.9,
+  "onchain_profit_wei": 281448700000000000000,
+  "offchain_profit_wei": 281448700000000000000,
+  "lent_wei": 4918255000000000000000
+}

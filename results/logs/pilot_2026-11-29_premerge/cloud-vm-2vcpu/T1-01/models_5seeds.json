@@ -1,0 +1,1410 @@
+{
+ "meta": {
+  "run_utc": "2026-11-29T14:34:53+00:00",
+  "machine": "cloud-vm-2vcpu",
+  "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cpus": 2,
+  "python": "3.13.18",
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1",
+   "web3": "8.0.0",
+   "eth-account": "0.14.0",
+   "eth-tester": "0.14.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": null,
+  "git_dirty": null,
+  "code_sha256": "a3034ac4862daeec",
+  "data_sha256": "3542626b27c9abde",
+  "command": "exp_models.py",
+  "config_id": "T1-01-v1",
+  "config_sha256": "f5379a808567a7c1",
+  "config": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "xgb_threads": 1,
+   "split_seed": 42,
+   "tier_edges": [
+    0.1,
+    0.25,
+    0.4
+   ],
+   "xgb_n_iter": 25,
+   "cv_folds": 5,
+   "lr_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+   ]
+  }
+ },
+ "result": {
+  "summary": {
+   "n_seeds": 5,
+   "lr_auc": {
+    "mean": 0.81054,
+    "sd": 0.0,
+    "min": 0.81054,
+    "max": 0.81054
+   },
+   "xgb_auc": {
+    "mean": 0.90344,
+    "sd": 0.00097,
+    "min": 0.90269,
+    "max": 0.90508
+   },
+   "lr_brier": {
+    "mean": 0.12296,
+    "sd": 0.0,
+    "min": 0.12296,
+    "max": 0.12296
+   },
+   "xgb_brier": {
+    "mean": 0.08254,
+    "sd": 0.00043,
+    "min": 0.08192,
+    "max": 0.08309
+   },
+   "lr_pr_auc": {
+    "mean": 0.63324,
+    "sd": 0.0,
+    "min": 0.63324,
+    "max": 0.63324
+   },
+   "xgb_pr_auc": {
+    "mean": 0.81825,
+    "sd": 0.00126,
+    "min": 0.81673,
+    "max": 0.82018
+   },
+   "lr_f1": {
+    "mean": 0.57496,
+    "sd": 0.0,
+    "min": 0.57496,
+    "max": 0.57496
+   },
+   "xgb_f1": {
+    "mean": 0.71066,
+    "sd": 0.00346,
+    "min": 0.70494,
+    "max": 0.71344
+   },
+   "d_auc": {
+    "mean": 0.0929,
+    "sd": 0.00097,
+    "min": 0.09215,
+    "max": 0.09454,
+    "ci95_t": [
+     0.09169,
+     0.09411
+    ],
+    "t_vs_0": 213.34,
+    "p_vs_0": 2.89602950789501e-09,
+    "t_vs_0.05_greater": 98.51,
+    "p_vs_0.05_greater": 3.182845876653853e-08
+   },
+   "approved_default_rate": {
+    "mean": 0.09842,
+    "sd": 0.00235,
+    "min": 0.096,
+    "max": 0.1011
+   },
+   "approval_rate": {
+    "mean": 0.83378,
+    "sd": 0.00772,
+    "min": 0.8247,
+    "max": 0.8426
+   },
+   "h2_holds_every_seed": true,
+   "h1_holds": true,
+   "class_weight_brier_increase": {
+    "mean": 0.02394,
+    "sd": 0.00369,
+    "min": 0.01878,
+    "max": 0.02754
+   },
+   "class_weight_auc_change": {
+    "mean": -0.00158,
+    "sd": 0.00159,
+    "min": -0.00364,
+    "max": 0.00014
+   },
+   "class_weight_mean_pd": {
+    "mean": 0.33616,
+    "sd": 0.01938,
+    "min": 0.3075,
+    "max": 0.355
+   },
+   "tune_seconds_xgb": {
+    "mean": 66.88,
+    "sd": 4.52184,
+    "min": 59.9,
+    "max": 70.8
+   }
+  },
+  "runs": [
+   {
+    "seed": 0,
+    "lr": {
+     "best_C": 0.1,
+     "cv_auc": 0.81464,
+     "tune_seconds": 1.3,
+     "threshold": 0.3499,
+     "roc_auc": 0.81054,
+     "pr_auc": 0.63324,
+     "brier": 0.12296,
+     "f1": 0.57496,
+     "recall": 0.57375,
+     "precision": 0.57619,
+     "mean_pd": 0.2204
+    },
+    "xgb": {
+     "best_params": {
+      "subsample": 1.0,
+      "reg_lambda": 1.0,
+      "n_estimators": 600,
+      "min_child_weight": 5,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "colsample_bytree": 1.0
+     },
+     "cv_auc": 0.90159,
+     "tune_seconds": 70.6,
+     "threshold": 0.394,
+     "roc_auc": 0.90275,
+     "pr_auc": 0.8178,
+     "brier": 0.08272,
+     "f1": 0.7133,
+     "recall": 0.61891,
+     "precision": 0.84165,
+     "mean_pd": 0.2186
+    },
+    "d_auc": 0.09221,
+    "policy": {
+     "approval_rate": 0.8426,
+     "approved": 5462,
+     "approved_defaults": 550,
+     "approved_default_rate": 0.1007,
+     "approved_default_wilson95": [
+      0.093,
+      0.109
+     ],
+     "approve_all_default_rate": 0.2186,
+     "tier_share_of_approved": {
+      "A": 0.5824,
+      "B": 0.3092,
+      "C": 0.1084
+     }
+    },
+    "policy_lr": {
+     "approval_rate": 0.82,
+     "approved": 5315,
+     "approved_defaults": 680,
+     "approved_default_rate": 0.1279,
+     "approved_default_wilson95": [
+      0.1192,
+      0.1372
+     ],
+     "approve_all_default_rate": 0.2186,
+     "tier_share_of_approved": {
+      "A": 0.4773,
+      "B": 0.3629,
+      "C": 0.1597
+     }
+    },
+    "calibration_test": [
+     {
+      "tier": "A",
+      "n": 3181,
+      "mean_pd": 0.042,
+      "observed": 0.0355,
+      "wilson95": [
+       0.0296,
+       0.0425
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "B",
+      "n": 1689,
+      "mean_pd": 0.1593,
+      "observed": 0.1551,
+      "wilson95": [
+       0.1386,
+       0.1732
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "C",
+      "n": 592,
+      "mean_pd": 0.312,
+      "observed": 0.2956,
+      "wilson95": [
+       0.2603,
+       0.3336
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "Rejected",
+      "n": 1020,
+      "mean_pd": 0.8133,
+      "observed": 0.85,
+      "wilson95": [
+       0.8268,
+       0.8706
+      ],
+      "mean_pd_inside_ci": false
+     }
+    ],
+    "calibration_validation": [
+     {
+      "tier": "A",
+      "n": 3269,
+      "mean_pd": 0.0413,
+      "observed": 0.0388,
+      "wilson95": [
+       0.0327,
+       0.046
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "B",
+      "n": 1582,
+      "mean_pd": 0.1581,
+      "observed": 0.1466,
+      "wilson95": [
+       0.1301,
+       0.1649
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "C",
+      "n": 586,
+      "mean_pd": 0.3138,
+      "observed": 0.3208,
+      "wilson95": [
+       0.2843,
+       0.3597
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "Rejected",
+      "n": 1045,
+      "mean_pd": 0.8085,
+      "observed": 0.8335,
+      "wilson95": [
+       0.8097,
+       0.8549
+      ],
+      "mean_pd_inside_ci": false
+     }
+    ],
+    "subgroups": {
+     "age_group": [
+      {
+       "group": "25-34",
+       "n": 3193,
+       "auc": 0.8907,
+       "approval_rate": 0.855,
+       "approved_default_rate": 0.0949
+      },
+      {
+       "group": "< 25",
+       "n": 2454,
+       "auc": 0.9232,
+       "approval_rate": 0.8244,
+       "approved_default_rate": 0.0979
+      },
+      {
+       "group": ">= 35",
+       "n": 835,
+       "auc": 0.8846,
+       "approval_rate": 0.8491,
+       "approved_default_rate": 0.1312
+      }
+     ],
+     "loan_intent": [
+      {
+       "group": "DEBTCONSOLIDATION",
+       "n": 1038,
+       "auc": 0.8657,
+       "approval_rate": 0.789,
+       "approved_default_rate": 0.1502
+      },
+      {
+       "group": "EDUCATION",
+       "n": 1244,
+       "auc": 0.8891,
+       "approval_rate": 0.8931,
+       "approved_default_rate": 0.0936
+      },
+      {
+       "group": "HOMEIMPROVEMENT",
+       "n": 705,
+       "auc": 0.9342,
+       "approval_rate": 0.8057,
+       "approved_default_rate": 0.0704
+      },
+      {
+       "group": "MEDICAL",
+       "n": 1251,
+       "auc": 0.8729,
+       "approval_rate": 0.8098,
+       "approved_default_rate": 0.1333
+      },
+      {
+       "group": "PERSONAL",
+       "n": 1118,
+       "auc": 0.8955,
+       "approval_rate": 0.8569,
+       "approved_default_rate": 0.1054
+      },
+      {
+       "group": "VENTURE",
+       "n": 1126,
+       "auc": 0.9474,
+       "approval_rate": 0.8819,
+       "approved_default_rate": 0.0473
+      }
+     ]
+    },
+    "class_weight_ablation": {
+     "no_weight": {
+      "roc_auc": 0.90275,
+      "brier": 0.08272,
+      "mean_pd": 0.2186,
+      "observed": 0.2186,
+      "approved_default_rate": 0.1007,
+      "approval_rate": 0.8426
+     },
+     "scale_pos_weight": {
+      "roc_auc": 0.90247,
+      "brier": 0.11014,
+      "mean_pd": 0.3532,
+      "observed": 0.2186,
+      "approved_default_rate": 0.0562,
+      "approval_rate": 0.6537
+     },
+     "scale_pos_weight_value": 3.5721
+    }
+   },
+   {
+    "seed": 1,
+    "lr": {
+     "best_C": 0.1,
+     "cv_auc": 0.81444,
+     "tune_seconds": 1.2,
+     "threshold": 0.3499,
+     "roc_auc": 0.81054,
+     "pr_auc": 0.63324,
+     "brier": 0.12296,
+     "f1": 0.57496,
+     "recall": 0.57375,
+     "precision": 0.57619,
+     "mean_pd": 0.2204
+    },
+    "xgb": {
+     "best_params": {
+      "subsample": 1.0,
+      "reg_lambda": 0.5,
+      "n_estimators": 400,
+      "min_child_weight": 5,
+      "max_depth": 4,
+      "learning_rate": 0.15,
+      "colsample_bytree": 0.8
+     },
+     "cv_auc": 0.90139,
+     "tune_seconds": 65.2,
+     "threshold": 0.3982,
+     "roc_auc": 0.90319,
+     "pr_auc": 0.81802,
+     "brier": 0.0825,
+     "f1": 0.71039,
+     "recall": 0.63444,
+     "precision": 0.807,
+     "mean_pd": 0.2178
+    },
+    "d_auc": 0.09265,
+    "policy": {
+     "approval_rate": 0.8289,
+     "approved": 5373,
+     "approved_defaults": 519,
+     "approved_default_rate": 0.0966,
+     "approved_default_wilson95": [
+      0.089,
+      0.1048
+     ],
+     "approve_all_default_rate": 0.2186,
+     "tier_share_of_approved": {
+      "A": 0.6387,
+      "B": 0.2574,
+      "C": 0.1039
+     }
+    },
+    "policy_lr": {
+     "approval_rate": 0.82,
+     "approved": 5315,
+     "approved_defaults": 680,
+     "approved_default_rate": 0.1279,
+     "approved_default_wilson95": [
+      0.1192,
+      0.1372
+     ],
+     "approve_all_default_rate": 0.2186,
+     "tier_share_of_approved": {
+      "A": 0.4773,
+      "B": 0.3629,
+      "C": 0.1597
+     }
+    },
+    "calibration_test": [
+     {
+      "tier": "A",
+      "n": 3432,
+      "mean_pd": 0.0364,
+      "observed": 0.0396,
+      "wilson95": [
+       0.0336,
+       0.0467
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "B",
+      "n": 1383,
+      "mean_pd": 0.1611,
+      "observed": 0.154,
+      "wilson95": [
+       0.1359,
+       0.174
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "C",
+      "n": 558,
+      "mean_pd": 0.3134,
+      "observed": 0.3047,
+      "wilson95": [
+       0.2679,
+       0.3441
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "Rejected",
+      "n": 1109,
+      "mean_pd": 0.8015,
+      "observed": 0.8097,
+      "wilson95": [
+       0.7856,
+       0.8318
+      ],
+      "mean_pd_inside_ci": true
+     }
+    ],
+    "calibration_validation": [
+     {
+      "tier": "A",
+      "n": 3498,
+      "mean_pd": 0.0355,
+      "observed": 0.0423,
+      "wilson95": [
+       0.0361,
+       0.0495
+      ],
+      "mean_pd_inside_ci": false
+     },
+     {
+      "tier": "B",
+      "n": 1331,
+      "mean_pd": 0.1607,
+      "observed": 0.1593,
+      "wilson95": [
+       0.1406,
+       0.1799
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "C",
+      "n": 524,
+      "mean_pd": 0.3144,
+      "observed": 0.2844,
+      "wilson95": [
+       0.2474,
+       0.3244
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "Rejected",
+      "n": 1129,
+      "mean_pd": 0.8031,
+      "observed": 0.8051,
+      "wilson95": [
+       0.781,
+       0.8272
+      ],
+      "mean_pd_inside_ci": true
+     }
+    ],
+    "subgroups": {
+     "age_group": [
+      {
+       "group": "25-34",
+       "n": 3193,
+       "auc": 0.8912,
+       "approval_rate": 0.839,
+       "approved_default_rate": 0.0918
+      },
+      {
+       "group": "< 25",
+       "n": 2454,
+       "auc": 0.9222,
+       "approval_rate": 0.8142,
+       "approved_default_rate": 0.0931
+      },
+      {
+       "group": ">= 35",
+       "n": 835,
+       "auc": 0.8887,
+       "approval_rate": 0.8335,
+       "approved_default_rate": 0.125
+      }
+     ],
+     "loan_intent": [
+      {
+       "group": "DEBTCONSOLIDATION",
+       "n": 1038,
+       "auc": 0.8643,
+       "approval_rate": 0.7726,
+       "approved_default_rate": 0.1446
+      },
+      {
+       "group": "EDUCATION",
+       "n": 1244,
+       "auc": 0.8965,
+       "approval_rate": 0.8738,
+       "approved_default_rate": 0.0883
+      },
+      {
+       "group": "HOMEIMPROVEMENT",
+       "n": 705,
+       "auc": 0.9309,
+       "approval_rate": 0.7929,
+       "approved_default_rate": 0.0698
+      },
+      {
+       "group": "MEDICAL",
+       "n": 1251,
+       "auc": 0.8734,
+       "approval_rate": 0.7946,
+       "approved_default_rate": 0.1278
+      },
+      {
+       "group": "PERSONAL",
+       "n": 1118,
+       "auc": 0.8949,
+       "approval_rate": 0.847,
+       "approved_default_rate": 0.1003
+      },
+      {
+       "group": "VENTURE",
+       "n": 1126,
+       "auc": 0.9472,
+       "approval_rate": 0.8739,
+       "approved_default_rate": 0.0467
+      }
+     ]
+    },
+    "class_weight_ablation": {
+     "no_weight": {
+      "roc_auc": 0.90319,
+      "brier": 0.0825,
+      "mean_pd": 0.2178,
+      "observed": 0.2186,
+      "approved_default_rate": 0.0966,
+      "approval_rate": 0.8289
+     },
+     "scale_pos_weight": {
+      "roc_auc": 0.90177,
+      "brier": 0.1062,
+      "mean_pd": 0.3348,
+      "observed": 0.2186,
+      "approved_default_rate": 0.0574,
+      "approval_rate": 0.6671
+     },
+     "scale_pos_weight_value": 3.5721
+    }
+   },
+   {
+    "seed": 2,
+    "lr": {
+     "best_C": 0.1,
+     "cv_auc": 0.81449,
+     "tune_seconds": 1.5,
+     "threshold": 0.3499,
+     "roc_auc": 0.81054,
+     "pr_auc": 0.63324,
+     "brier": 0.12296,
+     "f1": 0.57496,
+     "recall": 0.57375,
+     "precision": 0.57619,
+     "mean_pd": 0.2204
+    },
+    "xgb": {
+     "best_params": {
+      "subsample": 1.0,
+      "reg_lambda": 3.0,
+      "n_estimators": 600,
+      "min_child_weight": 3,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "colsample_bytree": 0.8
+     },
+     "cv_auc": 0.90167,
+     "tune_seconds": 70.8,
+     "threshold": 0.332,
+     "roc_auc": 0.90269,
+     "pr_auc": 0.81673,
+     "brier": 0.08309,
+     "f1": 0.70494,
+     "recall": 0.6542,
+     "precision": 0.76422,
+     "mean_pd": 0.2193
+    },
+    "d_auc": 0.09215,
+    "policy": {
+     "approval_rate": 0.8409,
+     "approved": 5451,
+     "approved_defaults": 551,
+     "approved_default_rate": 0.1011,
+     "approved_default_wilson95": [
+      0.0934,
+      0.1094
+     ],
+     "approve_all_default_rate": 0.2186,
+     "tier_share_of_approved": {
+      "A": 0.576,
+      "B": 0.3177,
+      "C": 0.1062
+     }
+    },
+    "policy_lr": {
+     "approval_rate": 0.82,
+     "approved": 5315,
+     "approved_defaults": 680,
+     "approved_default_rate": 0.1279,
+     "approved_default_wilson95": [
+      0.1192,
+      0.1372
+     ],
+     "approve_all_default_rate": 0.2186,
+     "tier_share_of_approved": {
+      "A": 0.4773,
+      "B": 0.3629,
+      "C": 0.1597
+     }
+    },
+    "calibration_test": [
+     {
+      "tier": "A",
+      "n": 3140,
+      "mean_pd": 0.0441,
+      "observed": 0.0341,
+      "wilson95": [
+       0.0283,
+       0.041
+      ],
+      "mean_pd_inside_ci": false
+     },
+     {
+      "tier": "B",
+      "n": 1732,
+      "mean_pd": 0.1597,
+      "observed": 0.1484,
+      "wilson95": [
+       0.1324,
+       0.1659
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "C",
+      "n": 579,
+      "mean_pd": 0.3094,
+      "observed": 0.323,
+      "wilson95": [
+       0.2862,
+       0.3621
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "Rejected",
+      "n": 1031,
+      "mean_pd": 0.8028,
+      "observed": 0.84,
+      "wilson95": [
+       0.8163,
+       0.8611
+      ],
+      "mean_pd_inside_ci": false
+     }
+    ],
+    "calibration_validation": [
+     {
+      "tier": "A",
+      "n": 3222,
+      "mean_pd": 0.0425,
+      "observed": 0.0385,
+      "wilson95": [
+       0.0324,
+       0.0457
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "B",
+      "n": 1640,
+      "mean_pd": 0.1587,
+      "observed": 0.1451,
+      "wilson95": [
+       0.1289,
+       0.163
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "C",
+      "n": 578,
+      "mean_pd": 0.3129,
+      "observed": 0.3356,
+      "wilson95": [
+       0.2983,
+       0.3751
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "Rejected",
+      "n": 1042,
+      "mean_pd": 0.8036,
+      "observed": 0.8273,
+      "wilson95": [
+       0.8031,
+       0.849
+      ],
+      "mean_pd_inside_ci": true
+     }
+    ],
+    "subgroups": {
+     "age_group": [
+      {
+       "group": "25-34",
+       "n": 3193,
+       "auc": 0.8911,
+       "approval_rate": 0.8537,
+       "approved_default_rate": 0.0968
+      },
+      {
+       "group": "< 25",
+       "n": 2454,
+       "auc": 0.9219,
+       "approval_rate": 0.8223,
+       "approved_default_rate": 0.0956
+      },
+      {
+       "group": ">= 35",
+       "n": 835,
+       "auc": 0.8865,
+       "approval_rate": 0.8467,
+       "approved_default_rate": 0.133
+      }
+     ],
+     "loan_intent": [
+      {
+       "group": "DEBTCONSOLIDATION",
+       "n": 1038,
+       "auc": 0.8688,
+       "approval_rate": 0.7861,
+       "approved_default_rate": 0.1483
+      },
+      {
+       "group": "EDUCATION",
+       "n": 1244,
+       "auc": 0.8919,
+       "approval_rate": 0.8923,
+       "approved_default_rate": 0.0946
+      },
+      {
+       "group": "HOMEIMPROVEMENT",
+       "n": 705,
+       "auc": 0.9312,
+       "approval_rate": 0.8099,
+       "approved_default_rate": 0.0736
+      },
+      {
+       "group": "MEDICAL",
+       "n": 1251,
+       "auc": 0.8694,
+       "approval_rate": 0.8018,
+       "approved_default_rate": 0.1326
+      },
+      {
+       "group": "PERSONAL",
+       "n": 1118,
+       "auc": 0.8939,
+       "approval_rate": 0.856,
+       "approved_default_rate": 0.1055
+      },
+      {
+       "group": "VENTURE",
+       "n": 1126,
+       "auc": 0.947,
+       "approval_rate": 0.8828,
+       "approved_default_rate": 0.0493
+      }
+     ]
+    },
+    "class_weight_ablation": {
+     "no_weight": {
+      "roc_auc": 0.90269,
+      "brier": 0.08309,
+      "mean_pd": 0.2193,
+      "observed": 0.2186,
+      "approved_default_rate": 0.1011,
+      "approval_rate": 0.8409
+     },
+     "scale_pos_weight": {
+      "roc_auc": 0.90283,
+      "brier": 0.11063,
+      "mean_pd": 0.355,
+      "observed": 0.2186,
+      "approved_default_rate": 0.056,
+      "approval_rate": 0.6496
+     },
+     "scale_pos_weight_value": 3.5721
+    }
+   },
+   {
+    "seed": 3,
+    "lr": {
+     "best_C": 0.1,
+     "cv_auc": 0.81457,
+     "tune_seconds": 1.6,
+     "threshold": 0.3499,
+     "roc_auc": 0.81054,
+     "pr_auc": 0.63324,
+     "brier": 0.12296,
+     "f1": 0.57496,
+     "recall": 0.57375,
+     "precision": 0.57619,
+     "mean_pd": 0.2204
+    },
+    "xgb": {
+     "best_params": {
+      "subsample": 1.0,
+      "reg_lambda": 1.0,
+      "n_estimators": 600,
+      "min_child_weight": 5,
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "colsample_bytree": 0.6
+     },
+     "cv_auc": 0.90364,
+     "tune_seconds": 59.9,
+     "threshold": 0.3295,
+     "roc_auc": 0.90508,
+     "pr_auc": 0.82018,
+     "brier": 0.08192,
+     "f1": 0.71344,
+     "recall": 0.68172,
+     "precision": 0.74826,
+     "mean_pd": 0.2181
+    },
+    "d_auc": 0.09454,
+    "policy": {
+     "approval_rate": 0.8318,
+     "approved": 5392,
+     "approved_defaults": 527,
+     "approved_default_rate": 0.0977,
+     "approved_default_wilson95": [
+      0.0901,
+      0.106
+     ],
+     "approve_all_default_rate": 0.2186,
+     "tier_share_of_approved": {
+      "A": 0.6309,
+      "B": 0.2682,
+      "C": 0.1009
+     }
+    },
+    "policy_lr": {
+     "approval_rate": 0.82,
+     "approved": 5315,
+     "approved_defaults": 680,
+     "approved_default_rate": 0.1279,
+     "approved_default_wilson95": [
+      0.1192,
+      0.1372
+     ],
+     "approve_all_default_rate": 0.2186,
+     "tier_share_of_approved": {
+      "A": 0.4773,
+      "B": 0.3629,
+      "C": 0.1597
+     }
+    },
+    "calibration_test": [
+     {
+      "tier": "A",
+      "n": 3402,
+      "mean_pd": 0.0382,
+      "observed": 0.0385,
+      "wilson95": [
+       0.0325,
+       0.0455
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "B",
+      "n": 1446,
+      "mean_pd": 0.1619,
+      "observed": 0.1494,
+      "wilson95": [
+       0.1319,
+       0.1687
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "C",
+      "n": 544,
+      "mean_pd": 0.3139,
+      "observed": 0.3309,
+      "wilson95": [
+       0.2926,
+       0.3715
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "Rejected",
+      "n": 1090,
+      "mean_pd": 0.8063,
+      "observed": 0.8165,
+      "wilson95": [
+       0.7924,
+       0.8384
+      ],
+      "mean_pd_inside_ci": true
+     }
+    ],
+    "calibration_validation": [
+     {
+      "tier": "A",
+      "n": 3479,
+      "mean_pd": 0.0369,
+      "observed": 0.0405,
+      "wilson95": [
+       0.0345,
+       0.0476
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "B",
+      "n": 1383,
+      "mean_pd": 0.1611,
+      "observed": 0.1591,
+      "wilson95": [
+       0.1407,
+       0.1793
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "C",
+      "n": 503,
+      "mean_pd": 0.3161,
+      "observed": 0.3201,
+      "wilson95": [
+       0.2808,
+       0.3621
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "Rejected",
+      "n": 1117,
+      "mean_pd": 0.8029,
+      "observed": 0.8021,
+      "wilson95": [
+       0.7778,
+       0.8245
+      ],
+      "mean_pd_inside_ci": true
+     }
+    ],
+    "subgroups": {
+     "age_group": [
+      {
+       "group": "25-34",
+       "n": 3193,
+       "auc": 0.8932,
+       "approval_rate": 0.8428,
+       "approved_default_rate": 0.0936
+      },
+      {
+       "group": "< 25",
+       "n": 2454,
+       "auc": 0.9239,
+       "approval_rate": 0.8154,
+       "approved_default_rate": 0.0935
+      },
+      {
+       "group": ">= 35",
+       "n": 835,
+       "auc": 0.8911,
+       "approval_rate": 0.8383,
+       "approved_default_rate": 0.1257
+      }
+     ],
+     "loan_intent": [
+      {
+       "group": "DEBTCONSOLIDATION",
+       "n": 1038,
+       "auc": 0.8667,
+       "approval_rate": 0.7697,
+       "approved_default_rate": 0.1439
+      },
+      {
+       "group": "EDUCATION",
+       "n": 1244,
+       "auc": 0.8975,
+       "approval_rate": 0.8834,
+       "approved_default_rate": 0.0901
+      },
+      {
+       "group": "HOMEIMPROVEMENT",
+       "n": 705,
+       "auc": 0.9301,
+       "approval_rate": 0.8,
+       "approved_default_rate": 0.0762
+      },
+      {
+       "group": "MEDICAL",
+       "n": 1251,
+       "auc": 0.8769,
+       "approval_rate": 0.7954,
+       "approved_default_rate": 0.1286
+      },
+      {
+       "group": "PERSONAL",
+       "n": 1118,
+       "auc": 0.8954,
+       "approval_rate": 0.8524,
+       "approved_default_rate": 0.1028
+      },
+      {
+       "group": "VENTURE",
+       "n": 1126,
+       "auc": 0.9483,
+       "approval_rate": 0.8721,
+       "approved_default_rate": 0.0448
+      }
+     ]
+    },
+    "class_weight_ablation": {
+     "no_weight": {
+      "roc_auc": 0.90508,
+      "brier": 0.08192,
+      "mean_pd": 0.2181,
+      "observed": 0.2186,
+      "approved_default_rate": 0.0977,
+      "approval_rate": 0.8318
+     },
+     "scale_pos_weight": {
+      "roc_auc": 0.9024,
+      "brier": 0.1042,
+      "mean_pd": 0.3303,
+      "observed": 0.2186,
+      "approved_default_rate": 0.059,
+      "approval_rate": 0.672
+     },
+     "scale_pos_weight_value": 3.5721
+    }
+   },
+   {
+    "seed": 4,
+    "lr": {
+     "best_C": 0.1,
+     "cv_auc": 0.81473,
+     "tune_seconds": 1.4,
+     "threshold": 0.3499,
+     "roc_auc": 0.81054,
+     "pr_auc": 0.63324,
+     "brier": 0.12296,
+     "f1": 0.57496,
+     "recall": 0.57375,
+     "precision": 0.57619,
+     "mean_pd": 0.2204
+    },
+    "xgb": {
+     "best_params": {
+      "subsample": 1.0,
+      "reg_lambda": 3.0,
+      "n_estimators": 600,
+      "min_child_weight": 5,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "colsample_bytree": 0.8
+     },
+     "cv_auc": 0.90111,
+     "tune_seconds": 67.9,
+     "threshold": 0.3768,
+     "roc_auc": 0.90348,
+     "pr_auc": 0.81852,
+     "brier": 0.08248,
+     "f1": 0.71121,
+     "recall": 0.65349,
+     "precision": 0.78012,
+     "mean_pd": 0.2153
+    },
+    "d_auc": 0.09294,
+    "policy": {
+     "approval_rate": 0.8247,
+     "approved": 5346,
+     "approved_defaults": 513,
+     "approved_default_rate": 0.096,
+     "approved_default_wilson95": [
+      0.0884,
+      0.1041
+     ],
+     "approve_all_default_rate": 0.2186,
+     "tier_share_of_approved": {
+      "A": 0.6755,
+      "B": 0.2263,
+      "C": 0.0982
+     }
+    },
+    "policy_lr": {
+     "approval_rate": 0.82,
+     "approved": 5315,
+     "approved_defaults": 680,
+     "approved_default_rate": 0.1279,
+     "approved_default_wilson95": [
+      0.1192,
+      0.1372
+     ],
+     "approve_all_default_rate": 0.2186,
+     "tier_share_of_approved": {
+      "A": 0.4773,
+      "B": 0.3629,
+      "C": 0.1597
+     }
+    },
+    "calibration_test": [
+     {
+      "tier": "A",
+      "n": 3611,
+      "mean_pd": 0.0324,
+      "observed": 0.0438,
+      "wilson95": [
+       0.0376,
+       0.0509
+      ],
+      "mean_pd_inside_ci": false
+     },
+     {
+      "tier": "B",
+      "n": 1210,
+      "mean_pd": 0.1624,
+      "observed": 0.1545,
+      "wilson95": [
+       0.1353,
+       0.176
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "C",
+      "n": 525,
+      "mean_pd": 0.3141,
+      "observed": 0.32,
+      "wilson95": [
+       0.2815,
+       0.3611
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "Rejected",
+      "n": 1136,
+      "mean_pd": 0.8074,
+      "observed": 0.7958,
+      "wilson95": [
+       0.7714,
+       0.8182
+      ],
+      "mean_pd_inside_ci": true
+     }
+    ],
+    "calibration_validation": [
+     {
+      "tier": "A",
+      "n": 3673,
+      "mean_pd": 0.0316,
+      "observed": 0.0457,
+      "wilson95": [
+       0.0394,
+       0.053
+      ],
+      "mean_pd_inside_ci": false
+     },
+     {
+      "tier": "B",
+      "n": 1185,
+      "mean_pd": 0.1624,
+      "observed": 0.1696,
+      "wilson95": [
+       0.1493,
+       0.192
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "C",
+      "n": 481,
+      "mean_pd": 0.3155,
+      "observed": 0.2765,
+      "wilson95": [
+       0.2384,
+       0.3181
+      ],
+      "mean_pd_inside_ci": true
+     },
+     {
+      "tier": "Rejected",
+      "n": 1143,
+      "mean_pd": 0.8143,
+      "observed": 0.8014,
+      "wilson95": [
+       0.7773,
+       0.8235
+      ],
+      "mean_pd_inside_ci": true
+     }
+    ],
+    "subgroups": {
+     "age_group": [
+      {
+       "group": "25-34",
+       "n": 3193,
+       "auc": 0.8918,
+       "approval_rate": 0.8365,
+       "approved_default_rate": 0.0921
+      },
+      {
+       "group": "< 25",
+       "n": 2454,
+       "auc": 0.9217,
+       "approval_rate": 0.8081,
+       "approved_default_rate": 0.0913
+      },
+      {
+       "group": ">= 35",
+       "n": 835,
+       "auc": 0.8901,
+       "approval_rate": 0.8287,
+       "approved_default_rate": 0.1243
+      }
+     ],
+     "loan_intent": [
+      {
+       "group": "DEBTCONSOLIDATION",
+       "n": 1038,
+       "auc": 0.8653,
+       "approval_rate": 0.763,
+       "approved_default_rate": 0.1477
+      },
+      {
+       "group": "EDUCATION",
+       "n": 1244,
+       "auc": 0.8989,
+       "approval_rate": 0.8714,
+       "approved_default_rate": 0.083
+      },
+      {
+       "group": "HOMEIMPROVEMENT",
+       "n": 705,
+       "auc": 0.9285,
+       "approval_rate": 0.7915,
+       "approved_default_rate": 0.0699
+      },
+      {
+       "group": "MEDICAL",
+       "n": 1251,
+       "auc": 0.8808,
+       "approval_rate": 0.7922,
+       "approved_default_rate": 0.1251
+      },
+      {
+       "group": "PERSONAL",
+       "n": 1118,
+       "auc": 0.8894,
+       "approval_rate": 0.839,
+       "approved_default_rate": 0.1034
+      },
+      {
+       "group": "VENTURE",
+       "n": 1126,
+       "auc": 0.9451,
+       "approval_rate": 0.873,
+       "approved_default_rate": 0.0468
+      }
+     ]
+    },
+    "class_weight_ablation": {
+     "no_weight": {
+      "roc_auc": 0.90348,
+      "brier": 0.08248,
+      "mean_pd": 0.2153,
+      "observed": 0.2186,
+      "approved_default_rate": 0.096,
+      "approval_rate": 0.8247
+     },
+     "scale_pos_weight": {
+      "roc_auc": 0.89984,
+      "brier": 0.10126,
+      "mean_pd": 0.3075,
+      "observed": 0.2186,
+      "approved_default_rate": 0.0627,
+      "approval_rate": 0.6915
+     },
+     "scale_pos_weight_value": 3.5721
+    }
+   }
+  ]
+ }
+}

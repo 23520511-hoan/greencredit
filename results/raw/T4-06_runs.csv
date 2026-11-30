@@ -1,0 +1,9 @@
+scenario_id,hypothesis,config_id,dataset,split,git_commit,code_sha256,run_date,machine,contract,case,lender,received_eth,pool_value_seen_by_A_eth
+T4-06,H5,T4-06-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week4_baseline,after_due_plus_grace,A,10.0,20.0
+T4-06,H5,T4-06-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week4_baseline,after_due_plus_grace,B,2.0,20.0
+T4-06,H5,T4-06-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week4_baseline,inside_grace_after_writedown_day,A,10.0,20.0
+T4-06,H5,T4-06-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week4_baseline,inside_grace_after_writedown_day,B,2.0,20.0
+T4-06,H5,T4-06-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week5,after_due_plus_grace,A,6.0,12.0
+T4-06,H5,T4-06-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week5,after_due_plus_grace,B,6.0,12.0
+T4-06,H5,T4-06-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week5,inside_grace_after_writedown_day,A,6.0,12.0
+T4-06,H5,T4-06-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week5,inside_grace_after_writedown_day,B,6.0,12.0

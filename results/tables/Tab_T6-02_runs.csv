@@ -1,0 +1,4 @@
+run,network,status,difference_wei,audit_consistent,wrong_salt_detected,passed,seconds_total
+memory_run1,in-memory (eth-tester),REPAID,0,True,True,True,0.091
+memory_run2,in-memory (eth-tester),REPAID,0,True,True,True,0.089
+memory_run3,in-memory (eth-tester),REPAID,0,True,True,True,0.104

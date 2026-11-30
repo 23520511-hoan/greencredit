@@ -1,0 +1,16 @@
+\begin{table}
+\caption{T2-01: paired difference vs xgboost (95\% CI, Holm-adjusted p)}
+\label{tab:Tab_T2-01_paired_vs_xgboost}
+\begin{tabular}{lllrrrrrrrrrrr}
+\toprule
+method & baseline & metric & n_pairs & mean_diff & sd_diff & ci95_low & ci95_high & p_ttest & p_wilcoxon & wins & losses & p_holm & ci_excludes_0 \\
+\midrule
+xgboost_class_weight & xgboost & roc_auc & 5 & -0.001576 & 0.001591 & -0.003552 & 0.0003997 & 0.09115 & 0.125 & 1 & 4 & 0.09115 & False \\
+xgboost_class_weight & xgboost & brier & 5 & 0.02394 & 0.003692 & 0.01936 & 0.02853 & 0.0001314 & 0.0625 & 5 & 0 & 0.0003942 & True \\
+xgboost_class_weight & xgboost & mean_pd & 5 & 0.1183 & 0.01795 & 0.09605 & 0.1406 & 0.0001232 & 0.0625 & 5 & 0 & 0.0003942 & True \\
+xgboost_class_weight & xgboost & observed & 5 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & False \\
+xgboost_class_weight & xgboost & approved_default_rate & 5 & -0.04016 & 0.004831 & -0.04616 & -0.03416 & 4.93e-05 & 0.0625 & 0 & 5 & 0.0002465 & True \\
+xgboost_class_weight & xgboost & approval_rate & 5 & -0.167 & 0.02393 & -0.1967 & -0.1373 & 9.854e-05 & 0.0625 & 0 & 5 & 0.0003942 & True \\
+\bottomrule
+\end{tabular}
+\end{table}

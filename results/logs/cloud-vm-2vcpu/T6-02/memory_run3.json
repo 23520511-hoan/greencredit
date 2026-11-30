@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "run_utc": "2026-11-30T07:18:56+00:00",
+  "machine": "cloud-vm-2vcpu",
+  "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cpus": 2,
+  "python": "3.13.18",
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1",
+   "web3": "8.0.0",
+   "eth-account": "0.14.0",
+   "eth-tester": "0.14.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": null,
+  "git_dirty": null,
+  "code_sha256": "3c5b363d651e1bb6",
+  "data_sha256": "3542626b27c9abde",
+  "command": "t6_flow.py --memory --run 3",
+  "config_id": "T6-02-v1",
+  "config_sha256": "035ff43f87557fca",
+  "config": {
+   "applicant": {
+    "person_income": 60000,
+    "person_emp_length": 5,
+    "loan_amnt": 8000,
+    "cb_person_cred_hist_length": 5,
+    "person_home_ownership": "RENT",
+    "loan_intent": "EDUCATION",
+    "cb_person_default_on_file": "N",
+    "loan_percent_income": 0.13
+   },
+   "days": 30,
+   "collateral_eth": 0.4,
+   "deposit_eth": 5.0,
+   "esg_score": 15.0,
+   "started": "2026-11-30 14:18:56"
+  }
+ },
+ "result": {
+  "network": "in-memory (eth-tester)",
+  "loan_id": 0,
+  "pd": 0.0106,
+  "tier": "A",
+  "esg": "Low ESG risk",
+  "principal_wei": 800000000000000000,
+  "rate_bps": 600,
+  "amount_due_wei": 803945205479452054,
+  "status": "REPAID",
+  "pool_value_wei": 5003945205479452054,
+  "expected_pool_value_wei": 5003945205479452054,
+  "difference_wei": 0,
+  "audit_right_salt": {
+   "recomputed_pd": 0.0106,
+   "recomputed_tier": 1,
+   "onchain_tier": 1,
+   "input_hash_matches": true,
+   "model_hash_matches": true,
+   "tier_matches": true,
+   "consistent": true
+  },
+  "audit_wrong_salt": {
+   "recomputed_pd": 0.0106,
+   "recomputed_tier": 1,
+   "onchain_tier": 1,
+   "input_hash_matches": false,
+   "model_hash_matches": true,
+   "tier_matches": true,
+   "consistent": false
+  },
+  "steps": [
+   {
+    "step": "deposit",
+    "gas": 96460,
+    "seconds": 0.022,
+    "status": 1
+   },
+   {
+    "step": "request_loan",
+    "gas": 216897,
+    "seconds": 0.023,
+    "status": 1
+   },
+   {
+    "step": "approve_loan",
+    "gas": 273272,
+    "seconds": 0.035,
+    "status": 1
+   },
+   {
+    "step": "repay_loan",
+    "gas": 69962,
+    "seconds": 0.024,
+    "status": 1
+   }
+  ],
+  "passed": true
+ }
+}

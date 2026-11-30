@@ -1,0 +1,7 @@
+method,metric,n,mean,sd,ci95_low,ci95_high,min,max
+xgboost_tiers,approval_rate,5,0.83378,0.00772444172740012,0.8241888388008644,0.8433711611991356,0.8247,0.8426
+xgboost_tiers,approved_default_rate,5,0.09842,0.0023488294957276033,0.09550354297723593,0.10133645702276406,0.096,0.1011
+lr_tiers,approval_rate,5,0.82,0.0,0.82,0.82,0.82,0.82
+lr_tiers,approved_default_rate,5,0.1279,0.0,0.1279,0.1279,0.1279,0.1279
+approve_all,approval_rate,5,1.0,0.0,1.0,1.0,1.0,1.0
+approve_all,approved_default_rate,5,0.2186,0.0,0.2186,0.2186,0.2186,0.2186

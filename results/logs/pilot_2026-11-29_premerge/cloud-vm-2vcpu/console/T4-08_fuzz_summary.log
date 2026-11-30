@@ -1,0 +1,20 @@
+T3-01 deposit                          0/0
+T3-02 withdraw                         0/0
+T3-03 request_loan                     0/0
+T3-04 approve_loan                     0/0
+T3-05 repay_loan                       0/0
+T3-06 liquidate_loan                   0/0
+T3-07 cancel_request                   0/0
+T3-08 admin                            0/0
+T3-09 views                            0/0
+T4-01 replay                           0/0
+T4-02 forged / tampered                0/0
+T4-03 leaked signer key                0/0
+T4-04 share inflation                  0/0
+T4-05 reentrancy                       0/0
+T4-06 stale pool value                 0/0
+T4-07 strategic default                0/0
+T4-08 stateful fuzz                    1/1
+T4-09 contract wallets (2,300 gas)     0/0
+total 1/1 passed; unmapped: []
+saved results/logs/cloud-vm-2vcpu/T3-T4/fuzz_thorough.json

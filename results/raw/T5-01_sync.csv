@@ -1,0 +1,7 @@
+scenario_id,hypothesis,config_id,dataset,split,git_commit,code_sha256,run_date,machine,contract,function,idle_days,gas_used,network
+T5-01,H6,T5-01-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week5,deposit,0,48013,eth-tester
+T5-01,H6,T5-01-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week5,deposit,1,53150,eth-tester
+T5-01,H6,T5-01-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week5,deposit,7,87072,eth-tester
+T5-01,H6,T5-01-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week5,deposit,30,140823,eth-tester
+T5-01,H6,T5-01-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week5,deposit,90,281043,eth-tester
+T5-01,H6,T5-01-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",uncommitted,3c5b363d651e1bb6,2026-11-30,cloud-vm-2vcpu,week5,deposit,365,923718,eth-tester

@@ -1,0 +1,6 @@
+mutant,unit_tests_fail,unit_seconds,fuzz_fails,killed,fuzz_minutes
+M1 repay does not release collateral (registered in Week 4),True,10.9,True,True,5.63
+M2 liquidation does not clear the write-down,True,10.6,True,True,32.45166666666667
+M3 approval does not schedule the write-down,True,9.8,True,True,5.793333333333334
+M4 principal not bound in the attestation,True,4.2,True,True,2.5016666666666665
+M5 withdraw uses the stale pool value (no write-down),True,18.8,True,True,10.49

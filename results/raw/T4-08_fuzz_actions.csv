@@ -1,0 +1,14 @@
+scenario_id,config_id,machine,file,action,successful_calls
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,sync,1528
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,runs,204
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,withdraw,386
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,deposit,1254
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,approve_called,465
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,time_passes,612
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,request,2425
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,approve,824
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,cancel,271
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,liquidate,1
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,approve_reverted:liquidity,948
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,repay,180
+T4-08,T4-08-v2,cloud-vm-2vcpu,fuzz_action_counts.json,approve_reverted:collateral,50

@@ -1,0 +1,162 @@
+{
+ "meta": {
+  "run_utc": "2026-11-27T20:32:47+00:00",
+  "machine": "cloud-vm-2vcpu",
+  "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cpus": 2,
+  "python": "3.13.18",
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1",
+   "web3": "8.0.0",
+   "eth-account": "0.14.0",
+   "eth-tester": "0.14.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": null,
+  "git_dirty": false,
+  "command": "exp_hash.py --workers 1",
+  "config": {
+   "records": 20,
+   "income_grid": [
+    4000,
+    300000,
+    1000
+   ],
+   "emp": [
+    0,
+    40
+   ],
+   "hist": [
+    2,
+    30
+   ],
+   "sample_seed": 42
+  }
+ },
+ "result": {
+  "pipeline": {
+   "base_manifest_hash": "0x7830f50afb4417ae556e847bcc40d25f3fd485bce0974b2a03f74fb1b8a9ced1",
+   "cases": [
+    {
+     "change": "model file",
+     "file_hash_detects": true,
+     "manifest_hash_detects": true,
+     "service_refuses": true,
+     "tiers_changed": 663,
+     "n_decisions": 6482
+    },
+    {
+     "change": "schema (tier edge 0.10 -> 0.11)",
+     "file_hash_detects": false,
+     "manifest_hash_detects": true,
+     "service_refuses": true,
+     "tiers_changed": 192,
+     "n_decisions": 6482
+    },
+    {
+     "change": "features.py (missing employment -> 0)",
+     "file_hash_detects": false,
+     "manifest_hash_detects": true,
+     "service_refuses": true,
+     "tiers_changed": 43,
+     "n_decisions": 6482
+    },
+    {
+     "change": "XGBoost version 3.4.1 -> 3.4.0",
+     "file_hash_detects": false,
+     "manifest_hash_detects": true,
+     "service_refuses": true,
+     "tiers_changed": 0,
+     "n_decisions": 6482
+    }
+   ],
+   "manifest_detected": 4,
+   "file_hash_detected": 1,
+   "service_refused": 4
+  },
+  "dictionary": {
+   "test_records": 6482,
+   "test_records_on_attacker_grid": 4267,
+   "share_on_grid": 0.6583,
+   "candidates_per_record": 16950384,
+   "hashes_per_second_single_core": 148249,
+   "unsalted_recovered": 20,
+   "unsalted_seconds": [
+    10.7,
+    20.8,
+    23.1,
+    31.5,
+    19.6,
+    46.7,
+    19.1,
+    31.1,
+    24.9,
+    24.8,
+    9.5,
+    43.3,
+    9.6,
+    11.8,
+    14.9,
+    16.0,
+    21.3,
+    13.8,
+    16.4,
+    18.1
+   ],
+   "unsalted_tried": [
+    1662395,
+    3382819,
+    3725289,
+    5029847,
+    3200269,
+    7551995,
+    3033431,
+    4875043,
+    3939497,
+    3942239,
+    1490845,
+    6626161,
+    1483881,
+    1883625,
+    2285957,
+    2636707,
+    3483054,
+    2171621,
+    2633775,
+    2856897
+   ],
+   "salted_recovered": 0,
+   "salted_seconds": [
+    108.6,
+    108.3,
+    111.1,
+    110.3,
+    110.7,
+    107.8,
+    107.1,
+    108.1,
+    107.2,
+    108.1,
+    109.1,
+    109.4,
+    108.2,
+    106.5,
+    108.0,
+    105.1,
+    106.6,
+    107.8,
+    105.0,
+    106.7
+   ],
+   "n_records": 20,
+   "workers": 1,
+   "wall_seconds": 2586.5
+  }
+ }
+}

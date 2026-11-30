@@ -1,0 +1,22 @@
+\begin{table}
+\caption{T2-01: mean, SD and 95\% CI over runs}
+\label{tab:Tab_T2-01_summary}
+\begin{tabular}{llrrrrrrr}
+\toprule
+method & metric & n & mean & sd & ci95_low & ci95_high & min & max \\
+\midrule
+xgboost & roc_auc & 5 & 0.9034 & 0.0009737 & 0.9022 & 0.9046 & 0.9027 & 0.9051 \\
+xgboost & brier & 5 & 0.08254 & 0.0004256 & 0.08201 & 0.08307 & 0.08192 & 0.08309 \\
+xgboost & mean_pd & 5 & 0.2178 & 0.001519 & 0.2159 & 0.2197 & 0.2153 & 0.2193 \\
+xgboost & observed & 5 & 0.2186 & 0 & 0.2186 & 0.2186 & 0.2186 & 0.2186 \\
+xgboost & approved_default_rate & 5 & 0.09842 & 0.002349 & 0.0955 & 0.1013 & 0.096 & 0.1011 \\
+xgboost & approval_rate & 5 & 0.8338 & 0.007724 & 0.8242 & 0.8434 & 0.8247 & 0.8426 \\
+xgboost_class_weight & roc_auc & 5 & 0.9019 & 0.001193 & 0.9004 & 0.9033 & 0.8998 & 0.9028 \\
+xgboost_class_weight & brier & 5 & 0.1065 & 0.003973 & 0.1016 & 0.1114 & 0.1013 & 0.1106 \\
+xgboost_class_weight & mean_pd & 5 & 0.3362 & 0.01938 & 0.3121 & 0.3602 & 0.3075 & 0.355 \\
+xgboost_class_weight & observed & 5 & 0.2186 & 0 & 0.2186 & 0.2186 & 0.2186 & 0.2186 \\
+xgboost_class_weight & approved_default_rate & 5 & 0.05826 & 0.002755 & 0.05484 & 0.06168 & 0.056 & 0.0627 \\
+xgboost_class_weight & approval_rate & 5 & 0.6668 & 0.01662 & 0.6461 & 0.6874 & 0.6496 & 0.6915 \\
+\bottomrule
+\end{tabular}
+\end{table}
