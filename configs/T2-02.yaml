@@ -1,0 +1,10 @@
+# T2-02: sensitivity of the pool return to the stress factor k and to the ESG adjustment.
+scenario_id: T2-02
+config_id: T2-02-v1
+hypothesis: H3 (sensitivity)
+script: analysis/week5/exp_pool.py
+k_grid: [1.0, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 1.875, 2.0]
+esg_adjustment_bps: [0, 2.5, 5, 100]
+esg_mix: [simulated, all_low]
+monte_carlo: {runs: 2000, seed: 42}
+outputs: "mean return per setting; break-even k* by linear interpolation"

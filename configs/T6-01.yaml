@@ -1,0 +1,11 @@
+# T6-01 (H4): every approved test loan through the contract, 3 fresh runs.
+scenario_id: T6-01
+config_id: T6-01-v1
+hypothesis: H4
+script: "analysis/onchain_backtest.py --run N"
+runs: 3
+chain: "eth-tester (py-evm) via web3, fresh chain per run"
+loans: "6,482 test applicants scored; approved ones requested, approved, repaid or liquidated per the actual outcome"
+usd_per_eth: 10000
+term_days: 365
+acceptance: "on-chain return = off-chain formula (|difference| <= 1 wei per loan); 0 tier mismatches"

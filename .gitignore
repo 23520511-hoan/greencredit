@@ -29,3 +29,8 @@ secrets/
 .DS_Store
 Thumbs.db
 .vscode/
+.sepolia_state.json
+
+# Test caches
+.hypothesis/
+.pytest_cache/

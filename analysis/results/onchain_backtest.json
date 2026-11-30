@@ -1,0 +1,40 @@
+{
+  "loans_scored": 6482,
+  "loans_approved": 5385,
+  "tier_mismatch_vs_notebook": 0,
+  "defaults": 533,
+  "onchain_return_pct": 5.7225,
+  "offchain_return_pct": 5.7225,
+  "difference_wei": 0,
+  "approve_phase_seconds": 1850.5,
+  "gas": [
+    {
+      "function": "approve_loan",
+      "count": 5385,
+      "mean": 233553.0,
+      "min": 233494,
+      "max": 250618
+    },
+    {
+      "function": "liquidate_loan",
+      "count": 533,
+      "mean": 71604.0,
+      "min": 62023,
+      "max": 71623
+    },
+    {
+      "function": "repay_loan",
+      "count": 4852,
+      "mean": 76754.0,
+      "min": 76731,
+      "max": 76755
+    },
+    {
+      "function": "request_loan",
+      "count": 5385,
+      "mean": 182725.0,
+      "min": 182683,
+      "max": 216919
+    }
+  ]
+}

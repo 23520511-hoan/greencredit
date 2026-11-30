@@ -1,0 +1,14 @@
+# T1-03 (H3): pool return of the recalibrated tier table (I2) vs the proposal table (baseline).
+scenario_id: T1-03
+config_id: T1-03-v1
+hypothesis: H3
+script: analysis/week5/exp_pool.py
+loans: "5,385 approved test loans of the deployed model (analysis/results/test_predictions.csv, seed 42)"
+tables:
+  recalibrated: {A: [0.20, 0.07], B: [0.50, 0.20], C: [0.80, 0.20]}   # [collateral ratio, annual rate]
+  proposal:     {A: [0.20, 0.06], B: [0.35, 0.09], C: [0.50, 0.12]}
+esg_adjustment_pp: {Low: -1, Medium: 0, High: +1}
+return: "profit / lent capital, one-year loans: P * rate if repaid, -(1 - c) * P if defaulted"
+monte_carlo: {runs: 2000, seed: 42, default_probability: "min(1, k * PD)", k: [1.0, 1.5, 2.0]}
+bootstrap: {B: 2000, seed: 42, stress: "each tier's default count in the replicate raised to round(1.5 x observed)"}
+acceptance: "k = 1.5: recalibrated mean >= 2.0% and P(loss) <= 5%; proposal mean < 0"

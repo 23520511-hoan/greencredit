@@ -1,0 +1,11 @@
+# T1-02 (H2): lending by tier vs approving every applicant. Uses the XGBoost PD of T1-01 (same seeds).
+scenario_id: T1-02
+config_id: T1-02-v1
+hypothesis: H2
+script: analysis/week5/exp_models.py
+tier_edges_pd: {A: [0.0, 0.10], B: [0.10, 0.25], C: [0.25, 0.40], rejected: [0.40, 1.0]}
+baseline: approve_all
+seeds: [0, 1, 2, 3, 4]
+metrics: [approval_rate, approved_default_rate]
+calibration: "per tier: mean PD vs observed default rate with Wilson 95% CI, validation and test"
+acceptance: "approved default rate <= 12% and approval rate >= 75% for every seed"

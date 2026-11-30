@@ -1,0 +1,28 @@
+# T1-01 (H1): XGBoost (I1) vs tuned logistic regression (baseline), 5 training seeds. Frozen at m2-freeze.
+scenario_id: T1-01
+config_id: T1-01-v1
+hypothesis: H1
+script: analysis/week5/exp_models.py
+dataset: {name: "Credit Risk Dataset (Kaggle, laotse)", rows_raw: 32581, rows_clean: 32409, positive_rate: 0.2186,
+          file: data/credit_risk_dataset.csv}
+cleaning: "drop_duplicates; person_age <= 100; person_emp_length <= 60 or missing"
+split: {type: stratified random, train: 0.6, validation: 0.2, test: 0.2, seed: 42}
+features: [person_income, person_emp_length, loan_amnt, loan_percent_income, cb_person_cred_hist_length,
+           person_home_ownership, loan_intent, cb_person_default_on_file]
+excluded_features: {loan_grade: leakage (lender's own grade), loan_int_rate: leakage (set from the grade),
+                    person_age: fairness check only}
+methods:
+  baseline: {model: logistic_regression, preprocessing: "median impute, log1p, standardise; one-hot",
+             tuning: {grid: {C: [0.01, 0.1, 1.0, 10.0]}, cv: "stratified 5-fold (seed s)", scoring: roc_auc}}
+  ours: {model: xgboost (hist), preprocessing: "one-hot; numeric passthrough",
+         tuning: {random_search: 25, cv: "stratified 5-fold (seed s)", scoring: roc_auc,
+                  space: {n_estimators: [200, 300, 400, 600], max_depth: [3, 4, 5, 6, 8],
+                          learning_rate: [0.03, 0.05, 0.1, 0.15], subsample: [0.7, 0.85, 1.0],
+                          colsample_bytree: [0.6, 0.8, 1.0], min_child_weight: [1, 3, 5], reg_lambda: [0.5, 1.0, 3.0]}}}
+seeds: [0, 1, 2, 3, 4]
+threshold: "max-F1 on validation (per seed and method)"
+metrics: [roc_auc, pr_auc, brier, f1, recall, precision]
+primary_metric: roc_auc
+random_reference: {pr_auc: 0.2186, roc_auc: 0.5}
+test: "paired t on d_s = AUC_xgb - AUC_lr (n = 5); one-sided t vs 0.05"
+acceptance: "mean d >= 0.05 and 95% CI of d excludes 0"

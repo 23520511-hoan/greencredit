@@ -1,0 +1,8 @@
+# T7-02: subgroups of the test set (fairness / robustness), XGBoost PD of T1-01.
+scenario_id: T7-02
+config_id: T7-02-v1
+hypothesis: H2 (subgroups)
+script: analysis/week5/exp_models.py
+groups: {age_group: ["< 25", "25-34", ">= 35"], loan_intent: all six values}
+seeds: [0, 1, 2, 3, 4]
+metrics: [n, roc_auc, approval_rate, approved_default_rate]

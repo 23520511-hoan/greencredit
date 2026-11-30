@@ -31,6 +31,8 @@ ATTESTATION_TYPES = {
     "ScoreAttestation": [
         {"name": "borrower", "type": "address"},
         {"name": "loanId", "type": "uint256"},
+        {"name": "principal", "type": "uint256"},
+        {"name": "duration", "type": "uint256"},
         {"name": "tier", "type": "uint8"},
         {"name": "esgGroup", "type": "uint8"},
         {"name": "modelHash", "type": "bytes32"},
@@ -42,6 +44,18 @@ ATTESTATION_TYPES = {
 
 TIER_CODES = {"A": 1, "B": 2, "C": 3}          # Rejected applicants get no attestation
 ESG_CODES = {"Low": 1, "Medium": 2, "High": 3}
+
+MAX_DURATION = 365 * 86400   # same as the contract
+
+# The dataset is in USD; the prototype maps it to ETH at a fixed demo rate of
+# 1 ETH = 10,000 USD (the same rate as the on-chain back-test), i.e. 10**14 wei per USD.
+WEI_PER_USD = 10 ** 14
+
+
+def principal_wei(record: dict, wei_per_usd: int = WEI_PER_USD) -> int:
+    """Principal (wei) that the application record allows: loan_amnt (USD) x wei_per_usd.
+    Testnet runs may use a smaller scale (e.g. 10**11 on Sepolia) to save test ETH."""
+    return int(round(float(record["loan_amnt"]))) * int(wei_per_usd)
 
 
 def _b32(value) -> bytes:
@@ -59,14 +73,16 @@ def hash_input_record(record: dict) -> bytes:
     return keccak(text=canonical)
 
 
-def build_typed_data(chain_id: int, contract: str, borrower: str, loan_id: int, tier: int,
-                     esg_group: int, model_hash, input_hash, nonce: int, expiry: int) -> dict:
+def build_typed_data(chain_id: int, contract: str, borrower: str, loan_id: int, principal: int,
+                     duration: int, tier: int, esg_group: int, model_hash, input_hash, nonce: int,
+                     expiry: int) -> dict:
     return {
         "types": ATTESTATION_TYPES,
         "primaryType": "ScoreAttestation",
         "domain": {"name": DOMAIN_NAME, "version": DOMAIN_VERSION,
                    "chainId": int(chain_id), "verifyingContract": str(contract)},
-        "message": {"borrower": str(borrower), "loanId": int(loan_id), "tier": int(tier),
+        "message": {"borrower": str(borrower), "loanId": int(loan_id),
+                    "principal": int(principal), "duration": int(duration), "tier": int(tier),
                     "esgGroup": int(esg_group), "modelHash": _b32(model_hash),
                     "inputHash": _b32(input_hash), "nonce": int(nonce), "expiry": int(expiry)},
     }
@@ -88,6 +104,7 @@ def main():
     if not key:
         raise SystemExit("Set SIGNER_PRIVATE_KEY in your shell (never commit it).")
     example = dict(chain_id=1337, contract="0x" + "11" * 20, borrower="0x" + "22" * 20, loan_id=0,
+                   principal=8000 * WEI_PER_USD, duration=30 * 86400,
                    tier=TIER_CODES["A"], esg_group=ESG_CODES["Low"], model_hash="0x" + "00" * 32,
                    input_hash=hash_input_record({"example": True}), nonce=1, expiry=int(time.time()) + 3600)
     att = sign_attestation(key, **example)

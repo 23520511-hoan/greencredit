@@ -1,0 +1,53 @@
+{
+ "same_split": {
+  "lr_auc": 0.8105,
+  "xgb_auc": [
+   0.9029,
+   0.9025,
+   0.9039,
+   0.904,
+   0.9019
+  ],
+  "xgb_sd": 0.00093,
+  "diff_sd": 0.00093,
+  "xgb_fit_seconds": 0.4
+ },
+ "split_seeds": {
+  "lr_auc": [
+   0.8153,
+   0.826,
+   0.8026,
+   0.8152,
+   0.8107
+  ],
+  "xgb_auc": [
+   0.9066,
+   0.9098,
+   0.8985,
+   0.9042,
+   0.903
+  ],
+  "diff": [
+   0.0913,
+   0.0838,
+   0.0959,
+   0.089,
+   0.0924
+  ],
+  "diff_mean": 0.0905,
+  "diff_sd": 0.00446
+ },
+ "ablation_no_weight": {
+  "auc": 0.9029,
+  "brier": 0.0827,
+  "mean_pd": 0.2181,
+  "actual_rate": 0.2186
+ },
+ "ablation_scale_pos_weight": {
+  "auc": 0.9013,
+  "brier": 0.1096,
+  "mean_pd": 0.3449,
+  "actual_rate": 0.2186
+ },
+ "total_seconds": 6.9
+}

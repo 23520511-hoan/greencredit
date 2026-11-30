@@ -1,0 +1,9 @@
+# T2-01: class weights (scale_pos_weight = neg/pos on train) vs none, tuned XGBoost parameters of each seed.
+scenario_id: T2-01
+config_id: T2-01-v1
+hypothesis: H1 (ablation)
+script: analysis/week5/exp_models.py
+seeds: [0, 1, 2, 3, 4]
+methods: {baseline: xgboost_no_weight, variant: xgboost_scale_pos_weight}
+metrics: [roc_auc, brier, mean_pd, approved_default_rate]
+decision_rule: "reject weights for pricing if Brier increases by > 0.01 or mean PD deviates from the observed rate by > 5 pp"

@@ -1,0 +1,10 @@
+# T7-01 (H8): correlated defaults, one-factor Gaussian copula.
+scenario_id: T7-01
+config_id: T7-01-v1
+hypothesis: H8
+script: analysis/week5/exp_pool.py
+k: 1.5
+rho: [0.0, 0.05, 0.10, 0.20]
+runs: 5000
+seed: 7
+acceptance: "rho = 0.10: P(loss) of the recalibrated table >= 15%"

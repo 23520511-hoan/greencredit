@@ -1,0 +1,12 @@
+# Scoring service + Streamlit DApp + analysis (separate from the Ape environment:
+# eth-ape 0.8 needs numpy<2, xgboost/scipy need numpy>=2)
+streamlit>=1.39
+web3>=7.0
+eth-account>=0.13
+eth-tester[py-evm]>=0.12
+xgboost==3.4.1
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+vyper==0.4.3
+pytest>=8

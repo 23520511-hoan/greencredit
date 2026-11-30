@@ -1,0 +1,13 @@
+{
+  "model_file": "xgb_default_model.json",
+  "source": "Notebook 02 (GreenCredit_02_Model_Pool), XGBoost booster saved with booster.save_model()",
+  "numeric": ["person_income", "person_emp_length", "loan_amnt", "loan_percent_income", "cb_person_cred_hist_length"],
+  "categorical": {
+    "person_home_ownership": ["MORTGAGE", "OTHER", "OWN", "RENT"],
+    "loan_intent": ["DEBTCONSOLIDATION", "EDUCATION", "HOMEIMPROVEMENT", "MEDICAL", "PERSONAL", "VENTURE"],
+    "cb_person_default_on_file": ["N", "Y"]
+  },
+  "tier_edges": [0.10, 0.25, 0.40],
+  "esg_thresholds": [17.7, 24.2],
+  "esg_note": "ESG groups are simulated: terciles of the S&P 500 Total ESG Risk score (lower = lower risk)"
+}
