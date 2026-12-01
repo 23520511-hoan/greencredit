@@ -279,6 +279,13 @@
   },
   {
     "type": "function",
+    "name": "sync",
+    "stateMutability": "nonpayable",
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "type": "function",
     "name": "amount_due",
     "stateMutability": "view",
     "inputs": [
@@ -774,6 +781,47 @@
   {
     "type": "function",
     "name": "locked_collateral",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "writedown_by_day",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "synced_day",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "overdue_writedown",
     "stateMutability": "view",
     "inputs": [],
     "outputs": [

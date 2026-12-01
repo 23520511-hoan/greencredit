@@ -1,11 +1,18 @@
 # pragma version ^0.4.3
 """
-@title GreenLending (design draft v0, Week 1-2)
+@title GreenLending (v1.0, Week 5)
 @notice Partially collateralised ETH lending pool. Loan terms (collateral ratio,
         interest rate) come from an AI risk tier and a simulated ESG group,
         delivered as an EIP-712 score attestation signed off-chain by the
-        registered signer. Week 3 version: tier table recalibrated by the pool
-        stress test; pause switch and minimum first deposit added.
+        registered signer.
+        Week 3: tier table recalibrated by the pool stress test; pause switch and
+        minimum first deposit. Week 4: internal cash counter (forced ETH ignored).
+        Week 5: the attestation binds principal and duration; overdue loans are
+        valued at their collateral from the first day boundary after the due date,
+        so share prices are no longer stale before liquidation.
+@dev    Payouts use send(), which forwards 2,300 gas: a borrower or lender that is a
+        contract with a costly receive()/fallback (e.g. some multisig wallets) cannot
+        receive ETH, so it cannot borrow, repay or withdraw (documented limitation).
 """
 
 # ---------------------------------------------------------------- types
@@ -94,12 +101,14 @@ BPS: constant(uint256) = 10000
 YEAR: constant(uint256) = 365 * 86400
 MAX_DURATION: constant(uint256) = 365 * 86400
 MIN_FIRST_DEPOSIT: constant(uint256) = 10 ** 16   # 0.01 ETH
+DAY: constant(uint256) = 86400
+MAX_SYNC_DAYS: constant(uint256) = 400            # loop bound of one write-down sync
 
 DOMAIN_TYPEHASH: constant(bytes32) = keccak256(
     "EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"
 )
 ATTESTATION_TYPEHASH: constant(bytes32) = keccak256(
-    "ScoreAttestation(address borrower,uint256 loanId,uint8 tier,uint8 esgGroup,bytes32 modelHash,bytes32 inputHash,uint256 nonce,uint256 expiry)"
+    "ScoreAttestation(address borrower,uint256 loanId,uint256 principal,uint256 duration,uint8 tier,uint8 esgGroup,bytes32 modelHash,bytes32 inputHash,uint256 nonce,uint256 expiry)"
 )
 
 # ---------------------------------------------------------------- storage
@@ -126,12 +135,21 @@ cash: public(uint256)                 # lenders' free ETH, tracked internally: E
                                       # contract (SELFDESTRUCT, block reward) is never counted
 locked_collateral: public(uint256)    # collateral of REQUESTED and ACTIVE loans
 
+# Overdue write-down. An ACTIVE loan is valued at its principal until the first day
+# boundary after its due date, then at its collateral: max(principal - collateral, 0) is
+# scheduled in writedown_by_day[due // DAY + 1] at approval and moved into
+# overdue_writedown when that day is reached (_sync). Repay/liquidate remove it again.
+writedown_by_day: public(HashMap[uint256, uint256])
+synced_day: public(uint256)           # every bucket with index <= synced_day is in overdue_writedown
+overdue_writedown: public(uint256)
+
 
 @deploy
 def __init__(initial_signer: address):
     self.admin = msg.sender
     self.signer = initial_signer
-    self.grace_period = 3 * 86400
+    self.grace_period = 3 * DAY
+    self.synced_day = block.timestamp // DAY
 
     # Tier table recalibrated by the pool stress test (Notebook 02): rate cap 20%,
     # margin 2% at 1.5x validation default rates
@@ -163,9 +181,60 @@ def _available_liquidity() -> uint256:
 
 @view
 @internal
+def _writedown_now() -> uint256:
+    # overdue_writedown including buckets reached since the last sync (bounded loop)
+    w: uint256 = self.overdue_writedown
+    d: uint256 = self.synced_day
+    today: uint256 = block.timestamp // DAY
+    for i: uint256 in range(MAX_SYNC_DAYS):
+        if d >= today:
+            break
+        d += 1
+        w += self.writedown_by_day[d]
+    return w
+
+
+@view
+@internal
 def _pool_value() -> uint256:
-    # cash that belongs to lenders + principal currently lent out (internal accounting, not self.balance)
-    return self.cash + self.total_lent
+    # cash that belongs to lenders + principal lent out - write-down of overdue loans
+    # (internal accounting, not self.balance)
+    return self.cash + self.total_lent - self._writedown_now()
+
+
+@internal
+def _sync():
+    d: uint256 = self.synced_day
+    today: uint256 = block.timestamp // DAY
+    w: uint256 = self.overdue_writedown
+    for i: uint256 in range(MAX_SYNC_DAYS):
+        if d >= today:
+            break
+        d += 1
+        w += self.writedown_by_day[d]
+    self.synced_day = d
+    self.overdue_writedown = w
+
+
+@view
+@internal
+def _writedown_of(loan: Loan) -> uint256:
+    if loan.principal > loan.collateral:
+        return loan.principal - loan.collateral
+    return 0
+
+
+@internal
+def _clear_writedown(loan: Loan):
+    # remove a resolved loan's write-down, wherever it currently is
+    w: uint256 = self._writedown_of(loan)
+    if w == 0:
+        return
+    bucket: uint256 = loan.due // DAY + 1
+    if bucket <= self.synced_day:
+        self.overdue_writedown -= w
+    else:
+        self.writedown_by_day[bucket] -= w
 
 
 @view
@@ -178,6 +247,12 @@ def available_liquidity() -> uint256:
 @external
 def pool_value() -> uint256:
     return self._pool_value()
+
+
+@external
+def sync():
+    """Move reached write-down buckets into overdue_writedown (anyone may call)."""
+    self._sync()
 
 
 @view
@@ -199,6 +274,8 @@ def amount_due(loan_id: uint256) -> uint256:
 def deposit():
     assert not self.paused, "Paused"
     assert msg.value > 0, "Zero deposit"
+    self._sync()
+    assert self.synced_day == block.timestamp // DAY, "Sync needed"
     if self.total_shares == 0:
         assert msg.value >= MIN_FIRST_DEPOSIT, "First deposit too small"
     minted: uint256 = msg.value
@@ -215,6 +292,8 @@ def deposit():
 @external
 def withdraw(share_amount: uint256):
     assert share_amount > 0 and share_amount <= self.shares[msg.sender], "Bad share amount"
+    self._sync()
+    assert self.synced_day == block.timestamp // DAY, "Sync needed"
     amount: uint256 = share_amount * self._pool_value() // self.total_shares
     assert amount <= self._available_liquidity(), "Not enough free liquidity"
     self.shares[msg.sender] -= share_amount
@@ -257,9 +336,11 @@ def approve_loan(loan_id: uint256, tier: uint8, esg_group: uint8, model_hash: by
     assert tier >= 1 and tier <= 3, "Rejected or bad tier"
     assert esg_group >= 1 and esg_group <= 3, "Bad ESG group"
 
+    # principal and duration are read from storage, so a signature only fits the
+    # exact loan the scoring service saw
     struct_hash: bytes32 = keccak256(abi_encode(
-        ATTESTATION_TYPEHASH, loan.borrower, loan_id, tier, esg_group,
-        model_hash, loan.input_hash, nonce, expiry,
+        ATTESTATION_TYPEHASH, loan.borrower, loan_id, loan.principal, loan.duration,
+        tier, esg_group, model_hash, loan.input_hash, nonce, expiry,
     ))
     digest: bytes32 = keccak256(concat(b"\x19\x01", DOMAIN_SEPARATOR, struct_hash))
     recovered: address = ecrecover(digest, v, r, s)
@@ -283,6 +364,9 @@ def approve_loan(loan_id: uint256, tier: uint8, esg_group: uint8, model_hash: by
     self.loans[loan_id] = loan
     self.total_lent += loan.principal
     self.cash -= loan.principal
+    w: uint256 = self._writedown_of(loan)
+    if w > 0:
+        self.writedown_by_day[loan.due // DAY + 1] += w
 
     send(loan.borrower, loan.principal)
     log LoanApproved(loan_id=loan_id, tier=tier, esg_group=esg_group, rate_bps=rate,
@@ -301,6 +385,7 @@ def repay_loan(loan_id: uint256):
     assert msg.value >= due_amount, "Insufficient repayment"
 
     self.loans[loan_id].status = LoanStatus.REPAID
+    self._clear_writedown(loan)
     self.total_lent -= loan.principal
     self.locked_collateral -= loan.collateral
     self.cash += due_amount
@@ -318,6 +403,7 @@ def liquidate_loan(loan_id: uint256):
 
     # collateral stays in the contract and becomes pool liquidity; principal is written off
     self.loans[loan_id].status = LoanStatus.DEFAULTED
+    self._clear_writedown(loan)
     self.total_lent -= loan.principal
     self.locked_collateral -= loan.collateral
     self.cash += loan.collateral
@@ -368,6 +454,9 @@ def set_esg_adjustment(esg_group: uint8, premium_bps: uint256, discount_bps: uin
 @external
 def set_grace_period(seconds: uint256):
     assert msg.sender == self.admin, "Only admin"
+    # at least one day, so the write-down (first day boundary after due) always applies
+    # before a loan can be liquidated
+    assert seconds >= DAY and seconds <= 30 * DAY, "Bad parameters"
     self.grace_period = seconds
     log GracePeriodUpdated(seconds=seconds)
 
