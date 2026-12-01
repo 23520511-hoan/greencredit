@@ -19,7 +19,7 @@ from eth_account import Account
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.signer import ESG_CODES, TIER_CODES, hash_input_record, sign_attestation  # noqa: E402
+from scripts.signer import ESG_CODES, TIER_CODES, hash_input_record, principal_wei, sign_attestation  # noqa: E402
 
 ETH = 10 ** 18
 MODEL_HASH = os.environ.get("MODEL_HASH", "0xb2b115b324869208a26bc20908be27225d4d2b2c89f2fdaee6d26189a78989e4")
@@ -59,13 +59,14 @@ def main():
 
     record = {"applicant": "demo-001", "loan_amnt": 5000, "loan_intent": "EDUCATION"}   # stays off-chain
     input_hash = hash_input_record(record)
-    timed("request_loan", rows, lending.request_loan, ETH // 2, 30 * 86400, input_hash,
+    principal = principal_wei(record)                       # 5,000 USD -> 0.5 ETH at 1 ETH = 10,000 USD
+    timed("request_loan", rows, lending.request_loan, principal, 30 * 86400, input_hash,
           sender=borrower, value=ETH * 15 // 100)
     loan_id = lending.loan_count() - 1
 
     expiry = chain.blocks.head.timestamp + 3600
     att = sign_attestation(key, chain_id=chain.chain_id, contract=lending.address, borrower=borrower.address,
-                           loan_id=loan_id, tier=TIER_CODES["A"], esg_group=ESG_CODES["Low"],
+                           loan_id=loan_id, principal=principal, duration=30 * 86400, tier=TIER_CODES["A"], esg_group=ESG_CODES["Low"],
                            model_hash=MODEL_HASH, input_hash=input_hash, nonce=1, expiry=expiry)
     args = (loan_id, TIER_CODES["A"], ESG_CODES["Low"], MODEL_HASH, 1, expiry, att["v"], att["r"], att["s"])
     timed("approve_loan", rows, lending.approve_loan, *args, sender=borrower)
