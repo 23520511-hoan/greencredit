@@ -1,0 +1,7 @@
+# T3 + T4-01..T4-09 (H5): functional and security unit tests of GreenLending.vy.
+scenario_id: T3
+config_id: T3-T4-v1
+hypothesis: H5
+command: "ape test --ignore=tests/test_invariants.py --junitxml=results/raw/T3_T4_tests.xml"
+chain: "Ape test provider (eth-tester, py-evm), accepted in place of Anvil (Week 4 review)"
+acceptance: "every case as specified (pass)"

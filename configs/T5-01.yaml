@@ -1,0 +1,13 @@
+# T5-01 (H6): gas per function x pool size x slot state; Week 4 contract as baseline; sync-loop cost.
+scenario_id: T5-01
+config_id: T5-01-v1
+hypothesis: H6
+script: analysis/week5/exp_gas.py
+chain: "eth-tester (py-evm) via web3, in-memory"
+pool_sizes: [1, 100, 1000, 5385]
+calls_per_function: 10
+state: {new: "first call on a fresh contract (empty global slots)", overwrite: "later calls"}
+week4_estimate_gas: {request_loan: 184900, approve_loan: 235000, repay_loan: 79300}
+week4_measured_gas: {deposit: 60033, withdraw: 48344, liquidate_loan: 71604, cancel_request: 58894}
+gas_price_gwei: 2
+acceptance: "complete loan (request + approve + repay) <= 550,000 gas; later calls within +-1% across pool sizes"

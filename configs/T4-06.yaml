@@ -1,0 +1,7 @@
+# T4-06: stale pool value with the registered inputs, Week 4 contract (baseline) vs Week 5 contract.
+scenario_id: T4-06
+config_id: T4-06-v1
+hypothesis: H5 (edge of design)
+script: analysis/week5/exp_t406.py
+inputs: {deposits_eth: [10, 10], loan_eth: 10, collateral_eth: 2, duration_days: 30, grace_days: 3,
+         withdraw_A_shares_eth: 10, wait_days: [34, 31.5]}

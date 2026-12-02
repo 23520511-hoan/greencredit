@@ -1,0 +1,86 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /home/asus_zenbook/venvs/greencredit-py312/bin/python
+cachedir: /tmp/greencredit-pytest-cache
+hypothesis profile 'default'
+rootdir: /mnt/d/is355/greencredit
+configfile: pytest.ini
+testpaths: tests
+plugins: eth-ape-0.8.52, hypothesis-6.170.27
+collecting ... collected 62 items
+
+tests/test_admin.py::test_admin_functions_are_protected PASSED           [  1%]
+tests/test_admin.py::test_invalid_parameters_rejected PASSED             [  3%]
+tests/test_admin.py::test_signer_rotation_invalidates_old_key PASSED     [  4%]
+tests/test_admin.py::test_pause_blocks_new_business_but_not_exits PASSED [  6%]
+tests/test_admin.py::test_default_esg_adjustment_and_pause_flag PASSED   [  8%]
+tests/test_attestation.py::test_expired_attestation_rejected PASSED      [  9%]
+tests/test_attestation.py::test_same_loan_cannot_be_approved_twice PASSED [ 11%]
+tests/test_attestation.py::test_nonce_cannot_be_reused_on_another_loan PASSED [ 12%]
+tests/test_attestation.py::test_tampered_tier_rejected PASSED            [ 14%]
+tests/test_attestation.py::test_unregistered_signer_rejected PASSED      [ 16%]
+tests/test_attestation.py::test_signature_for_another_chain_rejected PASSED [ 17%]
+tests/test_attestation.py::test_signature_for_another_contract_rejected PASSED [ 19%]
+tests/test_attestation.py::test_only_borrower_can_submit PASSED          [ 20%]
+tests/test_attestation.py::test_rejected_tier_has_no_valid_attestation PASSED [ 22%]
+tests/test_attestation.py::test_domain_separator_matches_eip712 PASSED   [ 24%]
+tests/test_attestation.py::test_nonce_is_recorded_after_use PASSED       [ 25%]
+tests/test_attestation.py::test_tampered_esg_group_rejected PASSED       [ 27%]
+tests/test_attestation.py::test_tampered_model_hash_rejected PASSED      [ 29%]
+tests/test_lifecycle.py::test_request_locks_collateral PASSED            [ 30%]
+tests/test_lifecycle.py::test_invalid_requests_rejected PASSED           [ 32%]
+tests/test_lifecycle.py::test_approve_pays_out_with_esg_adjusted_rate PASSED [ 33%]
+tests/test_lifecycle.py::test_high_esg_pays_premium PASSED               [ 35%]
+tests/test_lifecycle.py::test_insufficient_collateral_for_tier_rejected PASSED [ 37%]
+tests/test_lifecycle.py::test_pool_liquidity_limit PASSED                [ 38%]
+tests/test_lifecycle.py::test_repay_returns_collateral_and_pays_interest PASSED [ 40%]
+tests/test_lifecycle.py::test_repay_overpayment_refunded PASSED          [ 41%]
+tests/test_lifecycle.py::test_underpayment_and_wrong_payer_rejected PASSED [ 43%]
+tests/test_lifecycle.py::test_liquidation_only_after_due_plus_grace PASSED [ 45%]
+tests/test_lifecycle.py::test_liquidation_by_non_lender_rejected PASSED  [ 46%]
+tests/test_lifecycle.py::test_late_repayment_rejected PASSED             [ 48%]
+tests/test_lifecycle.py::test_withdraw_cannot_take_lent_funds PASSED     [ 50%]
+tests/test_lifecycle.py::test_cancel_refunds_collateral PASSED           [ 51%]
+tests/test_multi_lender.py::test_two_lenders_share_interest_proportionally PASSED [ 53%]
+tests/test_pool.py::test_deploy_sets_roles_and_tier_table PASSED         [ 54%]
+tests/test_pool.py::test_deposit_mints_shares PASSED                     [ 56%]
+tests/test_pool.py::test_zero_deposit_rejected PASSED                    [ 58%]
+tests/test_pool.py::test_tiny_first_deposit_rejected PASSED              [ 59%]
+tests/test_pool.py::test_withdraw_all_shares PASSED                      [ 61%]
+tests/test_pool.py::test_withdraw_more_than_owned_rejected PASSED        [ 62%]
+tests/test_pool.py::test_forced_eth_does_not_inflate_share_price PASSED  [ 64%]
+tests/test_pool.py::test_deposit_that_mints_no_shares_rejected PASSED    [ 66%]
+tests/test_pool.py::test_cash_tracks_balance_minus_collateral PASSED     [ 67%]
+tests/test_security_edge.py::test_leaked_signer_key_exposure_and_rotation PASSED [ 69%]
+tests/test_security_edge.py::test_reentrant_repay_blocked PASSED         [ 70%]
+tests/test_security_edge.py::test_reentrant_cancel_blocked PASSED        [ 72%]
+tests/test_security_edge.py::test_reentrant_withdraw_blocked PASSED      [ 74%]
+tests/test_security_edge.py::test_strategic_default_gain_per_tier[1-2000] PASSED [ 75%]
+tests/test_security_edge.py::test_strategic_default_gain_per_tier[2-5000] PASSED [ 77%]
+tests/test_security_edge.py::test_strategic_default_gain_per_tier[3-8000] PASSED [ 79%]
+tests/test_week5.py::test_signature_for_smaller_principal_rejected PASSED [ 80%]
+tests/test_week5.py::test_signature_for_shorter_duration_rejected PASSED [ 82%]
+tests/test_week5.py::test_matching_principal_and_duration_accepted PASSED [ 83%]
+tests/test_week5.py::test_pool_value_written_down_after_due PASSED       [ 85%]
+tests/test_week5.py::test_early_withdrawer_cannot_escape_default_loss PASSED [ 87%]
+tests/test_week5.py::test_new_depositor_does_not_buy_at_stale_price PASSED [ 88%]
+tests/test_week5.py::test_repay_in_grace_reverses_writedown PASSED       [ 90%]
+tests/test_week5.py::test_repay_before_due_clears_scheduled_bucket PASSED [ 91%]
+tests/test_week5.py::test_fully_collateralised_loan_has_no_writedown PASSED [ 93%]
+tests/test_week5.py::test_grace_period_must_be_at_least_one_day PASSED   [ 95%]
+tests/test_week5.py::test_cheap_contract_wallet_can_borrow_and_repay PASSED [ 96%]
+tests/test_week5.py::test_costly_contract_wallet_cannot_borrow PASSED    [ 98%]
+tests/test_week5.py::test_costly_contract_wallet_lender_cannot_withdraw PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_admin.py::test_admin_functions_are_protected
+  /home/asus_zenbook/venvs/greencredit-py312/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'import_remapping' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+
+tests/test_pool.py::test_forced_eth_does_not_inflate_share_price
+tests/test_pool.py::test_forced_eth_does_not_inflate_share_price
+  /home/asus_zenbook/venvs/greencredit-py312/lib/python3.12/site-packages/eth/vm/computation.py:414: DeprecationWarning: SELFDESTRUCT opcode present in computation. This opcode is deprecated and a breaking change to its functionality is likely to come in the future.
+    opcode_fn(computation=computation)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /mnt/d/is355/greencredit/results/raw/week5_unit_tests.xml -
+======================= 62 passed, 3 warnings in 28.82s ========================
