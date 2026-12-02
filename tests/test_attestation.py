@@ -55,3 +55,19 @@ def test_rejected_tier_has_no_valid_attestation(requested, borrower, attest):
     sig, expiry = attest(requested, 0)
     with ape.reverts("Rejected or bad tier"):
         requested.approve_loan(0, 0, 1, MODEL_HASH, 1, expiry, sig["v"], sig["r"], sig["s"], sender=borrower)
+
+
+def test_domain_separator_matches_eip712(lending, chain):
+    """The contract's EIP-712 domain must equal the one the off-chain signer uses."""
+    from eth_abi import encode
+    from eth_utils import keccak
+    typehash = keccak(text="EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)")
+    expected = keccak(encode(["bytes32", "bytes32", "bytes32", "uint256", "address"],
+                             [typehash, keccak(text="GreenLending"), keccak(text="1"), chain.chain_id, lending.address]))
+    assert lending.DOMAIN_SEPARATOR() == expected
+
+
+def test_nonce_is_recorded_after_use(requested, borrower, attest):
+    assert not requested.used_nonces(5)
+    approve(requested, borrower, attest(requested, 0, nonce=5), nonce=5)
+    assert requested.used_nonces(5)

@@ -46,3 +46,11 @@ def test_pause_blocks_new_business_but_not_exits(requested, admin, borrower, len
     requested.cancel_request(0, sender=borrower)                        # borrower can still exit
     requested.withdraw(requested.shares(lender), sender=lender)         # lender can still exit
     assert requested.pool_value() == 0
+
+
+def test_default_esg_adjustment_and_pause_flag(lending, admin):
+    assert [lending.esg_discount_bps(g) for g in (1, 2, 3)] == [100, 0, 0]
+    assert [lending.esg_premium_bps(g) for g in (1, 2, 3)] == [0, 0, 100]
+    assert lending.paused() is False
+    lending.set_paused(True, sender=admin)
+    assert lending.paused() is True
