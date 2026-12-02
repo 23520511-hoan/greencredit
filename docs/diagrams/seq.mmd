@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  actor B as Borrower
+  participant D as DApp
+  participant S as Scoring service
+  participant C as GreenLending contract
+  B->>D: Application, amount, collateral
+  D->>S: Application record
+  S-->>D: PD, tier, ESG group (preview)
+  D->>C: request_loan(amount, duration, input_hash)
+  C-->>D: LoanRequested(loan_id)
+  D->>S: Record, borrower, loan_id
+  Note over S: if PD < 40%: sign attestation
+  S-->>D: attestation (tier, ESG group, hashes, signature)
+  D->>C: approve_loan(loan_id, attestation)
+  Note over C: verify signature,<br/>nonce, expiry, collateral
+  C-->>B: Principal paid out (LoanApproved event)
+  B->>C: repay_loan(loan_id) + amount due
+  C-->>B: Collateral returned (LoanRepaid event)

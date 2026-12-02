@@ -1,0 +1,12 @@
+flowchart LR
+  B(["Borrower"]) --> APP
+  L(["Lender"]) --> APP
+  A(["Admin"]) --> APP
+  APP["Streamlit DApp<br/>(off-chain)<br/>borrow, lend, admin, audit"]
+  D["Kaggle credit data<br/>+ S&P 500 ESG ratings"] --> NB["Notebooks 01-02<br/>EDA, XGBoost,<br/>tiers, stress test"]
+  NB --> M["Model + manifest<br/>SHA-256(manifest)<br/>= modelHash"]
+  M --> S["Scoring service<br/>(off-chain)<br/>PD, tier, ESG group,<br/>EIP-712 signature"]
+  APP -- "1. application record" --> S
+  S -- "2. signed attestation" --> APP
+  APP -- "3. transactions (web3.py)" --> C["GreenLending.vy<br/>(on-chain)<br/>pool, tier table,<br/>loan lifecycle,<br/>signature check"]
+  C -- "4. state and events" --> APP
