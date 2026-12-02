@@ -1,0 +1,11 @@
+# T4-10 (added in Week 5): how the score reaches the contract. Same 8 attacks on 4 designs; approve gas.
+scenario_id: T4-10
+config_id: T4-10-v1
+hypothesis: none registered (added at the lecturer's suggestion; see results/DEVIATIONS.md)
+script: analysis/week5/exp_oracle_designs.py
+designs: {eip712_week5: contracts/GreenLending.vy, eip712_week4: analysis/week5/baseline/GreenLending_week4.vy,
+          push_oracle: analysis/week5/designs/GreenLending_push.vy, multisig_2of3: analysis/week5/designs/GreenLending_multisig.vy}
+attacks: [A1 forged score, A2 tier changed, A3 approval twice, A4 other loan, A5 other deployment, A6 stale score,
+          A7 wrong loan amount, A8 one key leaked]
+attestation_ttl_s: 3600
+gas_calls: 10

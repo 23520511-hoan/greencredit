@@ -71,3 +71,16 @@ def test_nonce_is_recorded_after_use(requested, borrower, attest):
     assert not requested.used_nonces(5)
     approve(requested, borrower, attest(requested, 0, nonce=5), nonce=5)
     assert requested.used_nonces(5)
+
+
+def test_tampered_esg_group_rejected(funded, borrower, attest):
+    funded.request_loan(ETH, 30 * DAY, INPUT_HASH, sender=borrower, value=ETH)
+    att = attest(funded, 0, tier=1, esg=3)               # signer said High ESG risk
+    with ape.reverts("Bad signature"):
+        approve(funded, borrower, att, tier=1, esg=1)    # borrower claims Low (1 pp discount)
+
+
+def test_tampered_model_hash_rejected(requested, borrower, attest):
+    sig, expiry = attest(requested, 0)
+    with ape.reverts("Bad signature"):
+        requested.approve_loan(0, 1, 1, b"\x99" * 32, 1, expiry, sig["v"], sig["r"], sig["s"], sender=borrower)

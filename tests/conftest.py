@@ -56,14 +56,16 @@ def funded(lending, lender):
 def attest(chain, borrower):
     """Return a function that signs an attestation for a loan on this contract."""
     def _attest(contract, loan_id, tier=1, esg=1, nonce=1, expiry=None, key=SIGNER_KEY,
-                chain_id=None, verifying=None, who=None):
+                chain_id=None, verifying=None, who=None, principal=None, duration=None):
         if expiry is None:
             expiry = chain.pending_timestamp + 3600
-        loan = contract.loans(loan_id)
+        loan = contract.loans(loan_id)          # by default sign the loan exactly as requested
         return sign_attestation(key, chain_id=chain_id or chain.chain_id,
                                 contract=verifying or contract.address, borrower=(who or borrower).address,
                                 loan_id=loan_id,
-                                principal=loan.principal, duration=loan.duration, tier=tier, esg_group=esg, model_hash=MODEL_HASH,
+                                principal=loan.principal if principal is None else principal,
+                                duration=loan.duration if duration is None else duration,
+                                tier=tier, esg_group=esg, model_hash=MODEL_HASH,
                                 input_hash=INPUT_HASH, nonce=nonce, expiry=expiry), expiry
     return _attest
 

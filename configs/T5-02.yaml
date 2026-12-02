@@ -1,0 +1,11 @@
+# T5-02 (H7): confirmation latency and cost on Sepolia, two time windows.
+scenario_id: T5-02
+config_id: T5-02-v1
+hypothesis: H7
+script: "scripts/sepolia_run.py latency --window 1|2"
+network: sepolia (chain id 11155111)
+functions: [deposit, request_loan, approve_loan, repay_loan]
+transactions: "15 per function per window, 2 windows (30 per function)"
+confirmations: 1
+resend: "after 180 s without a receipt, same nonce, fees +12.5%"
+acceptance: "median <= 24 s and p95 <= 48 s per function"

@@ -1,0 +1,73 @@
+{
+ "meta": {
+  "run_utc": "2026-12-02T11:06:01+00:00",
+  "machine": "local-wsl",
+  "os": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-1260P",
+  "cpus": 16,
+  "python": "3.12.16",
+  "versions": {
+   "numpy": "1.26.4",
+   "web3": "7.16.0",
+   "eth-account": "0.13.7",
+   "eth-tester": "0.13.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": "2da8ee9",
+  "git_dirty": true,
+  "code_sha256": "7bb1e27e541ddbc0",
+  "data_sha256": null,
+  "command": "exp_t406.py",
+  "config_id": "T4-06-v1",
+  "config_sha256": "11524f2a2b33027c",
+  "config": {
+   "deposits_eth": [
+    10,
+    10
+   ],
+   "loan_eth": 10,
+   "collateral_eth": 2,
+   "duration_days": 30,
+   "grace_days": 3
+  }
+ },
+ "result": {
+  "week4_baseline": {
+   "after_due_plus_grace": {
+    "pool_value_seen_by_A_eth": 20.0,
+    "A_receives_eth": 10.0,
+    "B_receives_eth": 2.0,
+    "loss_borne_by_A_eth": 0.0,
+    "loss_borne_by_B_eth": 8.0,
+    "loss_shifted_to_B_eth": 4.0
+   },
+   "inside_grace_after_writedown_day": {
+    "pool_value_seen_by_A_eth": 20.0,
+    "A_receives_eth": 10.0,
+    "B_receives_eth": 2.0,
+    "loss_borne_by_A_eth": 0.0,
+    "loss_borne_by_B_eth": 8.0,
+    "loss_shifted_to_B_eth": 4.0
+   }
+  },
+  "week5": {
+   "after_due_plus_grace": {
+    "pool_value_seen_by_A_eth": 12.0,
+    "A_receives_eth": 6.0,
+    "B_receives_eth": 6.0,
+    "loss_borne_by_A_eth": 4.0,
+    "loss_borne_by_B_eth": 4.0,
+    "loss_shifted_to_B_eth": 0.0
+   },
+   "inside_grace_after_writedown_day": {
+    "pool_value_seen_by_A_eth": 12.0,
+    "A_receives_eth": 6.0,
+    "B_receives_eth": 6.0,
+    "loss_borne_by_A_eth": 4.0,
+    "loss_borne_by_B_eth": 4.0,
+    "loss_shifted_to_B_eth": 0.0
+   }
+  }
+ }
+}

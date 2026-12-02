@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /home/asus_zenbook/venvs/greencredit-py312/bin/python
+cachedir: /tmp/greencredit-pytest-cache
+hypothesis profile 'default'
+rootdir: /mnt/d/is355/greencredit
+configfile: pytest.ini
+plugins: eth-ape-0.8.52, hypothesis-6.170.27
+collecting ... collected 1 item
+
+tests/test_invariants.py::TestPoolInvariants::runTest PASSED             [100%]
+
+=============================== warnings summary ===============================
+../../../../home/asus_zenbook/venvs/greencredit-py312/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51
+  /home/asus_zenbook/venvs/greencredit-py312/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'import_remapping' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /mnt/d/is355/greencredit/results/raw/week5_fuzz_quick.xml -
+=================== 1 passed, 1 warning in 263.92s (0:04:23) ===================

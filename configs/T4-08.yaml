@@ -1,0 +1,11 @@
+# T4-08 (H5): stateful fuzzing of six accounting invariants, and the mutation check of the test suite.
+scenario_id: T4-08
+config_id: T4-08-v2
+hypothesis: H5
+command: "FUZZ=thorough ape test tests/test_invariants.py"
+profile: {thorough: {runs: 200, steps: 50}, quick: {runs: 25, steps: 30}}
+actions: [deposit, withdraw, request, borrow, approve, repay, liquidate, cancel, time_passes, sync]
+invariants: 6
+mutation: {script: analysis/week5/mutation.py, mutants: 5, fuzz_profile: thorough}
+acceptance: "0 invariant violations in 10,000 steps; every mutant killed"
+note: "v2: borrow action, 40 ETH seed liquidity, repayable-loan bias, account top-up (see results/DEVIATIONS.md)"

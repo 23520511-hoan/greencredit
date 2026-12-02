@@ -1,0 +1,138 @@
+{
+ "meta": {
+  "run_utc": "2026-12-02T10:15:59+00:00",
+  "machine": "local-wsl",
+  "os": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-1260P",
+  "cpus": 16,
+  "python": "3.12.16",
+  "versions": {
+   "numpy": "1.26.4",
+   "pandas": "2.3.3",
+   "web3": "7.16.0",
+   "eth-account": "0.13.7",
+   "eth-tester": "0.13.0b1",
+   "py-evm": "0.12.1b1",
+   "eth-ape": "0.8.52",
+   "ape-vyper": "0.8.12",
+   "hypothesis": "6.170.27"
+  },
+  "git_commit": "2da8ee9",
+  "git_dirty": true,
+  "code_sha256": "7bb1e27e541ddbc0",
+  "data_sha256": null,
+  "command": "summarise_tests.py results/raw/week5_fuzz_thorough.xml fuzz_thorough",
+  "config_id": null,
+  "config_sha256": null,
+  "config": {
+   "junit": "results/raw/week5_fuzz_thorough.xml"
+  }
+ },
+ "result": {
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "by_scenario": {
+   "T3-01 deposit": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T3-02 withdraw": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T3-03 request_loan": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T3-04 approve_loan": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T3-05 repay_loan": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T3-06 liquidate_loan": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T3-07 cancel_request": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T3-08 admin": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T3-09 views": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T4-01 replay": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T4-02 forged / tampered": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T4-03 leaked signer key": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T4-04 share inflation": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T4-05 reentrancy": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T4-06 stale pool value": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T4-07 strategic default": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "T4-08 stateful fuzz": {
+    "cases": 1,
+    "passed": 1,
+    "failed": 0
+   },
+   "T4-09 contract wallets (2,300 gas)": {
+    "cases": 0,
+    "passed": 0,
+    "failed": 0
+   }
+  },
+  "unmapped": [],
+  "seconds": 3512.2,
+  "cases": [
+   {
+    "name": "runTest",
+    "file": "tests.test_invariants.TestPoolInvariants",
+    "seconds": 3512.158,
+    "status": "passed"
+   }
+  ]
+ }
+}
