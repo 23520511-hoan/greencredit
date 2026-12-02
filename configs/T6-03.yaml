@@ -1,0 +1,8 @@
+# T6-03 (H4): one repaid and one liquidated loan with audit on Sepolia, 3 runs.
+scenario_id: T6-03
+config_id: T6-03-v1
+hypothesis: H4
+script: "scripts/sepolia_run.py t6 --run N; finish (>= 1 day later)"
+wei_per_usd: 100000000000
+grace_period_days: 1
+acceptance: "statuses REPAID / DEFAULTED; pool value = ledger to the wei; audits consistent"
