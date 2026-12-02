@@ -59,9 +59,11 @@ def attest(chain, borrower):
                 chain_id=None, verifying=None, who=None):
         if expiry is None:
             expiry = chain.pending_timestamp + 3600
+        loan = contract.loans(loan_id)
         return sign_attestation(key, chain_id=chain_id or chain.chain_id,
                                 contract=verifying or contract.address, borrower=(who or borrower).address,
-                                loan_id=loan_id, tier=tier, esg_group=esg, model_hash=MODEL_HASH,
+                                loan_id=loan_id,
+                                principal=loan.principal, duration=loan.duration, tier=tier, esg_group=esg, model_hash=MODEL_HASH,
                                 input_hash=INPUT_HASH, nonce=nonce, expiry=expiry), expiry
     return _attest
 
