@@ -26,7 +26,8 @@ def test_dashboard_reads_a_full_loan():
     c.functions.deposit().transact({"from": admin, "value": 5 * 10 ** 18})
     c.functions.request_loan(10 ** 18, 30 * 86400, b"\x11" * 32).transact({"from": borrower, "value": 3 * 10 ** 17})
     expiry = w3.eth.get_block("latest").timestamp + 3600
-    att = sign_attestation(key, chain_id=w3.eth.chain_id, contract=c.address, borrower=borrower, loan_id=0, tier=1,
+    att = sign_attestation(key, chain_id=w3.eth.chain_id, contract=c.address, borrower=borrower, loan_id=0,
+                           principal=10 ** 18, duration=30 * 86400, tier=1,
                            esg_group=2, model_hash=b"\x22" * 32, input_hash=b"\x11" * 32, nonce=1, expiry=expiry)
     c.functions.approve_loan(0, 1, 2, b"\x22" * 32, 1, expiry, att["v"], att["r"], att["s"]).transact({"from": borrower})
 

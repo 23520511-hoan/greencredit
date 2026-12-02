@@ -1,0 +1,9 @@
+# T6-02 (H4): DApp borrower flow end to end (app/actions.py), 3 runs.
+scenario_id: T6-02
+config_id: T6-02-v1
+hypothesis: H4
+script: "scripts/t6_flow.py --memory|--rpc URL --run N"
+networks: {memory: eth-tester, geth: "local geth --dev (team machine)"}
+applicant: {person_income: 60000, person_emp_length: 5, loan_amnt: 8000, cb_person_cred_hist_length: 5,
+            person_home_ownership: RENT, loan_intent: EDUCATION, cb_person_default_on_file: N}
+acceptance: "repaid; pool value = off-chain value to the wei; audit consistent; wrong salt detected"

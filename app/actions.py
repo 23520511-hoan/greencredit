@@ -14,7 +14,7 @@ from chain import LOAN_FIELDS, WEI
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.signer import hash_input_record  # noqa: E402
+from scripts.signer import WEI_PER_USD, hash_input_record, principal_wei  # noqa: E402
 
 
 @dataclass
@@ -55,12 +55,27 @@ def liquidate(w3, c, key, loan_id):
 
 
 # ------------------------------------------------------------- borrower
-def request_loan(w3, c, key, amount_eth, days, collateral_eth, record):
-    """Only the hash of the application record goes on-chain."""
+def loan_eth(record) -> float:
+    """Loan size in ETH implied by the application (demo rate 1 ETH = 10,000 USD)."""
+    return principal_wei(record) / WEI
+
+
+def request_loan(w3, c, key, days, collateral_eth, record):
+    """Only the hash of the application record goes on-chain. The principal is the application's
+    loan amount: the scoring service refuses to sign any other principal."""
     input_hash = hash_input_record(record)
     loan_id = c.functions.loan_count().call()
-    res = send(w3, c.functions.request_loan(eth(amount_eth), int(days * 86400), input_hash), key, eth(collateral_eth))
+    res = send(w3, c.functions.request_loan(principal_wei(record), int(days * 86400), input_hash), key,
+               eth(collateral_eth))
     return loan_id, res
+
+
+def score_and_sign(w3, c, svc, key, loan_id, record, esg_score, expiry=None):
+    """Read the on-chain request and let the service sign exactly that principal and duration."""
+    loan = dict(zip(LOAN_FIELDS, c.functions.loans(int(loan_id)).call()))
+    return svc.decide(record, esg_score, borrower=Account.from_key(key).address, loan_id=int(loan_id),
+                      principal=loan["principal"], duration=loan["duration"], contract=c.address,
+                      chain_id=w3.eth.chain_id, expiry=expiry)
 
 
 def approve(w3, c, key, loan_id, decision):

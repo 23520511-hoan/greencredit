@@ -121,12 +121,13 @@ with tab_borrow:
 
     st.subheader("2. Request the loan on-chain")
     g = st.columns(3)
-    amount = g[0].number_input("Loan (ETH)", 0.01, 100.0, 1.0)
+    amount = actions.loan_eth(record)
+    g[0].metric("Loan (ETH, from the application at 1 ETH = 10,000 USD)", f"{amount:.4f}")
     days = g[1].number_input("Duration (days)", 1, 365, 30)
     collateral = g[2].number_input("Collateral (ETH)", 0.0, 100.0, 0.5)
     if st.button("Request loan"):
         try:
-            loan_id, res = actions.request_loan(w3, c, key, amount, days, collateral, record)
+            loan_id, res = actions.request_loan(w3, c, key, days, collateral, record)
             show(res, f"Request (loan #{loan_id})")
             st.session_state.last_record = record
         except Exception as e:
@@ -138,9 +139,11 @@ with tab_borrow:
         if d.tier == 0:
             st.error("Rejected by the model (PD ≥ 40%): no attestation is issued.")
         else:
-            dec = svc.decide(record, esg_score, borrower=Account.from_key(key).address, loan_id=int(loan_id),
-                             contract=c.address, chain_id=w3.eth.chain_id)
-            run("Approve", actions.approve, w3, c, key, loan_id, dec)
+            try:
+                dec = actions.score_and_sign(w3, c, svc, key, loan_id, record, esg_score)
+                run("Approve", actions.approve, w3, c, key, loan_id, dec)
+            except ValueError as e:
+                st.error(f"No attestation: {e}")
 
     st.subheader("4. Repay or cancel")
     h = st.columns(2)

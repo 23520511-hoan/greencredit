@@ -24,10 +24,11 @@ def setup():
 def test_score_request_approve_repay_and_audit():
     w3, c, svc = setup()
     assert actions.deposit(w3, c, LENDER, 10).status == 1
-    loan_id, res = actions.request_loan(w3, c, BORROWER, 2, 30, 0.5, GOOD)
+    loan_id, res = actions.request_loan(w3, c, BORROWER, 30, 0.1, GOOD)     # 5,000 USD -> 0.5 ETH, 20% collateral
     assert res.status == 1
-    dec = svc.decide(GOOD, 15.0, borrower=Account.from_key(BORROWER).address, loan_id=loan_id,
-                     contract=c.address, chain_id=w3.eth.chain_id, expiry=w3.eth.get_block("latest").timestamp + 3600)
+    assert c.functions.loans(loan_id).call()[1] == 5 * 10 ** 17
+    dec = actions.score_and_sign(w3, c, svc, BORROWER, loan_id, GOOD, 15.0,
+                                 expiry=w3.eth.get_block("latest").timestamp + 3600)
     assert dec.tier == 1 and dec.esg_group == 1
     assert actions.approve(w3, c, BORROWER, loan_id, dec).status == 1
     assert chain.loans(c).loc[0, "rate_pct"] == 6.0           # tier A 7% - 1 pp Low ESG
@@ -42,11 +43,24 @@ def test_score_request_approve_repay_and_audit():
 def test_default_and_liquidation_after_time_travel():
     w3, c, svc = setup()
     actions.deposit(w3, c, LENDER, 10)
-    loan_id, _ = actions.request_loan(w3, c, BORROWER, 1, 10, 0.5, GOOD)
-    dec = svc.decide(GOOD, 30.0, borrower=Account.from_key(BORROWER).address, loan_id=loan_id,
-                     contract=c.address, chain_id=w3.eth.chain_id, expiry=w3.eth.get_block("latest").timestamp + 3600)
+    loan_id, _ = actions.request_loan(w3, c, BORROWER, 10, 0.25, GOOD)      # 0.5 ETH loan, 0.25 ETH collateral
+    dec = actions.score_and_sign(w3, c, svc, BORROWER, loan_id, GOOD, 30.0,
+                                 expiry=w3.eth.get_block("latest").timestamp + 3600)
     actions.approve(w3, c, BORROWER, loan_id, dec)
-    demo_chain.time_travel(w3, 20)
+    demo_chain.time_travel(w3, 12)                                          # past due, inside grace: written down
+    assert abs(chain.pool_overview(c)["pool_value_eth"] - 9.75) < 1e-9
+    demo_chain.time_travel(w3, 8)
     assert actions.liquidate(w3, c, LENDER, loan_id).status == 1
     assert chain.loans(c).loc[0, "status"] == "DEFAULTED"
-    assert abs(chain.pool_overview(c)["pool_value_eth"] - 9.5) < 1e-9
+    assert abs(chain.pool_overview(c)["pool_value_eth"] - 9.75) < 1e-9
+
+
+def test_service_refuses_a_principal_other_than_the_application():
+    import pytest
+    w3, c, svc = setup()
+    actions.deposit(w3, c, LENDER, 10)
+    big = actions.send(w3, c.functions.request_loan(5 * 10 ** 18, 30 * 86400, actions.hash_input_record(GOOD)),
+                       BORROWER, 5 * 10 ** 18)                             # asks 5 ETH on a 0.5 ETH application
+    assert big.status == 1
+    with pytest.raises(ValueError, match="differs from the application"):
+        actions.score_and_sign(w3, c, svc, BORROWER, 0, GOOD, 15.0)
