@@ -61,6 +61,12 @@ class Sepolia:
         self.acct = Account.from_key(key)
         self.state = json.loads(STATE.read_text()) if STATE.exists() else {}
         self.c = self.w3.eth.contract(address=self.state["contract"], abi=ABI) if "contract" in self.state else None
+        # A hosted RPC URL is served by several nodes that can be a few blocks apart, so a read sent right after
+        # a receipt may see the old state. Nonces are therefore counted locally, reads that depend on the last
+        # transaction are made at its block, and gas is estimated again until a node that has that block answers.
+        self.nonce = None
+        self.last_block = None
+        self.last_receipt = None
 
     def save_state(self):
         STATE.write_text(json.dumps(self.state, indent=1))
@@ -68,20 +74,24 @@ class Sepolia:
     def send(self, fn=None, value=0, deploy=False):
         """Send, wait for 1 confirmation (receipt), re-send with higher fees if stuck. Returns a timing record."""
         w3 = self.w3
-        nonce = w3.eth.get_transaction_count(self.acct.address, "pending")
+        if self.nonce is None:
+            self.nonce = w3.eth.get_transaction_count(self.acct.address, "pending")
+        nonce = self.nonce
         base = w3.eth.get_block("latest").baseFeePerGas
         try:
             tip = max(w3.eth.max_priority_fee, Web3.to_wei(1, "gwei"))
         except Exception:
             tip = Web3.to_wei(1, "gwei")
         params = {"from": self.acct.address, "value": value, "nonce": nonce, "chainId": self.chain_id,
-                  "maxPriorityFeePerGas": tip, "maxFeePerGas": 2 * base + tip}
+                  "maxPriorityFeePerGas": tip, "maxFeePerGas": 2 * base + tip, "gas": 1}
         tx = (w3.eth.contract(abi=ABI, bytecode=BYTECODE).constructor(self.state["signer_address"]) if deploy
               else fn).build_transaction(params)
-        tx["gas"] = int(w3.eth.estimate_gas(tx) * 1.2)
+        del tx["gas"]
+        tx["gas"] = int(self.retry(lambda: w3.eth.estimate_gas(tx)) * 1.2)
         t0 = time.time()
         sent_block = w3.eth.block_number
         h = w3.eth.send_raw_transaction(self.acct.sign_transaction(tx).raw_transaction)
+        self.nonce += 1
         resends = 0
         while True:
             try:
@@ -100,13 +110,34 @@ class Sepolia:
                     pass
             time.sleep(0.5)
         seconds = time.time() - t0
+        self.last_block, self.last_receipt = r.blockNumber, r
         return {"tx": h.hex(), "status": r.status, "gas_used": r.gasUsed, "effective_gas_price": r.effectiveGasPrice,
                 "cost_wei": r.gasUsed * r.effectiveGasPrice, "seconds": round(seconds, 2), "block": r.blockNumber,
                 "blocks_waited": r.blockNumber - sent_block, "resends": resends, "contract": r.contractAddress,
                 "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0))}
 
+    def retry(self, f, wait=60):
+        """Call f() until it succeeds or `wait` seconds pass (a lagging node answers 'header not found' or reverts)."""
+        t0 = time.time()
+        while True:
+            try:
+                return f()
+            except Exception:
+                if time.time() - t0 > wait:
+                    raise
+                time.sleep(2)
+
+    def call(self, fn):
+        """Read at the block of the last receipt, so the read includes our own last transaction."""
+        return self.retry(lambda: fn.call(block_identifier=self.last_block or "latest"))
+
+    def requested_id(self):
+        """Loan id from the LoanRequested event of the last receipt (not from a separate loan_count read)."""
+        from web3.logs import DISCARD
+        return self.c.events.LoanRequested().process_receipt(self.last_receipt, errors=DISCARD)[0]["args"]["loan_id"]
+
     def sign(self, loan_id, tier, esg, model_hash, nonce):
-        loan = self.c.functions.loans(loan_id).call()
+        loan = self.call(self.c.functions.loans(loan_id))
         expiry = self.w3.eth.get_block("latest").timestamp + 3600
         s = sign_attestation(self.state["signer_key"], chain_id=self.chain_id, contract=self.c.address,
                              borrower=self.acct.address, loan_id=loan_id, principal=loan[1], duration=loan[3],
@@ -141,11 +172,11 @@ def cmd_latency(s: Sepolia, args):
     for i in range(args.n):
         d = s.send(s.c.functions.deposit(), value=10 ** 14)
         s.state["deposits_wei"] += 10 ** 14
-        lid = s.c.functions.loan_count().call()
-        q = s.send(s.c.functions.request_loan(LAT_PRINCIPAL, LAT_DURATION, (lid + 1).to_bytes(32, "big")),
+        q = s.send(s.c.functions.request_loan(LAT_PRINCIPAL, LAT_DURATION, (i + 1).to_bytes(32, "big")),
                    value=LAT_PRINCIPAL // 2)
+        lid = s.requested_id()
         a = s.send(s.c.functions.approve_loan(*s.sign(lid, 1, 2, model_hash, s.next_nonce())))
-        due = s.c.functions.amount_due(lid).call()
+        due = s.call(s.c.functions.amount_due(lid))
         r = s.send(s.c.functions.repay_loan(lid), value=due)
         for name, rec in [("deposit", d), ("request_loan", q), ("approve_loan", a), ("repay_loan", r)]:
             rows.append({"function": name, "iteration": i, "rpc": s.rpc_host, **rec})
@@ -169,19 +200,19 @@ def cmd_t6(s: Sepolia, args):
     for role in ("repaid", "defaults"):
         record = new_application(APPLICANT)
         principal = principal_wei(record, WEI_PER_USD_TESTNET)
-        lid = s.c.functions.loan_count().call()
         q = s.send(s.c.functions.request_loan(principal, LAT_DURATION, hash_input_record(record)),
                    value=principal * 8 // 10)                             # enough collateral for any tier
+        lid = s.requested_id()
         dec = svc.decide(record, 15.0, borrower=s.acct.address, loan_id=lid, principal=principal,
                          duration=LAT_DURATION, contract=s.c.address, chain_id=s.chain_id, nonce=s.next_nonce(),
-                         expiry=s.w3.eth.get_block("latest").timestamp + 3600)
+                         expiry=s.retry(lambda: s.w3.eth.get_block(s.last_block)).timestamp + 3600)
         att = dec.attestation
         a = s.send(s.c.functions.approve_loan(lid, dec.tier, dec.esg_group, bytes.fromhex(dec.model_hash[2:]),
                                               att["nonce"], att["expiry"], att["v"], att["r"], att["s"]))
         entry = {"loan_id": lid, "tier": dec.tier, "pd": round(dec.pd, 4), "request": q, "approve": a,
                  "record": record}
         if role == "repaid":
-            entry["repay"] = s.send(s.c.functions.repay_loan(lid), value=s.c.functions.amount_due(lid).call())
+            entry["repay"] = s.send(s.c.functions.repay_loan(lid), value=s.call(s.c.functions.amount_due(lid)))
         out["loans"][role] = entry
         print(f"run {args.run}: {role} loan {lid} tier {dec.tier} ok", flush=True)
     s.state["t6"][str(args.run)] = out
@@ -190,10 +221,10 @@ def cmd_t6(s: Sepolia, args):
 
 
 def expected_pool_value(s: Sepolia):
-    now = s.w3.eth.get_block("latest").timestamp
+    now = s.retry(lambda: s.w3.eth.get_block(s.last_block or "latest")).timestamp
     total = s.state["deposits_wei"] - s.state.get("withdrawn_wei", 0)
-    for lid in range(s.c.functions.loan_count().call()):
-        ln = dict(zip(chain_mod.LOAN_FIELDS, s.c.functions.loans(lid).call()))
+    for lid in range(s.call(s.c.functions.loan_count())):
+        ln = dict(zip(chain_mod.LOAN_FIELDS, s.call(s.c.functions.loans(lid))))
         interest = ln["principal"] * ln["rate_bps"] * ln["duration"] // (10_000 * 365 * DAY)
         wd = max(ln["principal"] - ln["collateral"], 0)
         if ln["status"] == 4:
@@ -213,10 +244,10 @@ def cmd_finish(s: Sepolia, args):
         res = {"run": int(run)}
         for role in ("repaid", "defaults"):
             ln = out["loans"][role]
-            res[f"{role}_status"] = chain_mod.STATUS[s.c.functions.loans(ln["loan_id"]).call()[11]]
+            res[f"{role}_status"] = chain_mod.STATUS[s.call(s.c.functions.loans(ln["loan_id"]))[11]]
             res[f"{role}_audit"] = actions.audit(s.c, ln["loan_id"], ln["record"], svc)
             res[f"{role}_audit_wrong_salt"] = actions.audit(s.c, ln["loan_id"], {**ln["record"], "salt": "00" * 16}, svc)
-        pv, exp = s.c.functions.pool_value().call(), expected_pool_value(s)
+        pv, exp = s.call(s.c.functions.pool_value()), expected_pool_value(s)
         res.update({"pool_value_wei": pv, "expected_wei": exp, "difference_wei": pv - exp,
                     "liquidate": d["liquidate"]})
         res["passed"] = (res["repaid_status"] == "REPAID" and res["defaults_status"] == "DEFAULTED" and pv == exp

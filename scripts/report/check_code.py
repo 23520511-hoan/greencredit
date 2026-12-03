@@ -1,6 +1,8 @@
 """
 Check that this checkout contains exactly the frozen experiment code (code_sha256 3c5b363d651e1bb6, tag m2-freeze).
 Lists every file that differs from, is missing in, or is extra compared with results/logs/code_files.sha256.
+A file changed after the freeze on purpose is listed in results/logs/post_freeze_changes.tsv (path, sha256 of the
+new version, deviation number); it is reported as documented and not counted, as long as its content still matches.
 
 Run from the repository root:  python scripts/report/check_code.py
 """
@@ -35,8 +37,18 @@ def main():
         return
     ref = dict(reversed(line.split("  ", 1)) for line in ref_file.read_text().splitlines())
     ref = {p.strip(): h for p, h in ref.items()}
+    post = {}
+    post_file = ROOT / "results" / "logs" / "post_freeze_changes.tsv"
+    if post_file.exists():
+        for line in post_file.read_text().splitlines():
+            if line.strip() and not line.startswith("#"):
+                path, h, dev = line.split("\t")[:3]
+                post[path] = (h, dev)
     bad = 0
     for p in sorted(set(ref) | set(now)):
+        if p in post and now.get(p) == post[p][0]:
+            print(f"changed after freeze, documented in DEVIATIONS {post[p][1]}: {p}")
+            continue
         if p not in now:
             print("missing ", p); bad += 1
         elif p not in ref:
