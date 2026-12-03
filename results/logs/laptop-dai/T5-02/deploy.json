@@ -1,0 +1,73 @@
+{
+ "meta": {
+  "run_utc": "2026-12-02T16:05:00+00:00",
+  "machine": "laptop-dai",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
+  "cpus": 12,
+  "python": "3.12.16",
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1",
+   "web3": "8.0.0",
+   "eth-account": "0.14.0",
+   "eth-tester": "0.14.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": "8e007df",
+  "git_dirty": false,
+  "code_sha256": "1dd29ad5848fc653",
+  "data_sha256": null,
+  "command": "sepolia_run.py deploy",
+  "config_id": "T5-02-v1",
+  "config_sha256": "d4ee7af35d1b74ba",
+  "config": {}
+ },
+ "result": {
+  "rpc": "sepolia.infura.io",
+  "deploy": {
+   "tx": "91a12d799ad0532ede95fde118879f44a200f16bb5248e4fef0e560ede536b30",
+   "status": 1,
+   "gas_used": 17324440,
+   "effective_gas_price": 1000000008,
+   "cost_wei": 17324440138595520,
+   "seconds": 3.04,
+   "block": 12257674,
+   "blocks_waited": 1,
+   "resends": 0,
+   "contract": "0xfa38367a0E6E4158C3d6Ab1da0E58815d53a9dD7",
+   "utc": "2026-12-02T16:04:34Z"
+  },
+  "set_grace_period": {
+   "tx": "48a9de1e6f190ebca3feeb9408dbb4167b5d4e26eed794a27bcdf7e23bc5f989",
+   "status": 1,
+   "gas_used": 30664,
+   "effective_gas_price": 1000000008,
+   "cost_wei": 30664000245312,
+   "seconds": 8.73,
+   "block": 12257675,
+   "blocks_waited": 1,
+   "resends": 0,
+   "contract": null,
+   "utc": "2026-12-02T16:04:40Z"
+  },
+  "deposit": {
+   "tx": "2ab62d24f6555eef41b1ad9d49db3264ce2bdbe320d85f4a21866b84f16c9079",
+   "status": 1,
+   "gas_used": 360520,
+   "effective_gas_price": 1000000008,
+   "cost_wei": 360520002884160,
+   "seconds": 8.96,
+   "block": 12257676,
+   "blocks_waited": 1,
+   "resends": 0,
+   "contract": null,
+   "utc": "2026-12-02T16:04:51Z"
+  },
+  "contract": "0xfa38367a0E6E4158C3d6Ab1da0E58815d53a9dD7"
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "meta": {
+  "run_utc": "2026-12-03T05:05:12+00:00",
+  "machine": "laptop-dai",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
+  "cpus": 12,
+  "python": "3.12.16",
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1",
+   "web3": "8.0.0",
+   "eth-account": "0.14.0",
+   "eth-tester": "0.14.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": "8e007df",
+  "git_dirty": true,
+  "code_sha256": "eeb5727e603c8787",
+  "data_sha256": null,
+  "command": "sepolia_run.py t6 --run 1",
+  "config_id": "T6-03-v1",
+  "config_sha256": "082a14862061f338",
+  "config": {}
+ },
+ "result": {
+  "run": 1,
+  "loans": {
+   "repaid": {
+    "loan_id": 18,
+    "tier": 1,
+    "pd": 0.0106,
+    "request": {
+     "tx": "61961be836de955c37d791307595491e3354c4676c93903c4a3db9d0883a827f",
+     "status": 1,
+     "gas_used": 723993,
+     "effective_gas_price": 1000000014,
+     "cost_wei": 723993010135902,
+     "seconds": 9.19,
+     "block": 12261119,
+     "blocks_waited": 1,
+     "resends": 0,
+     "contract": null,
+     "utc": "2026-12-03T05:04:02Z"
+    },
+    "approve": {
+     "tx": "6506cae145633f4821304076173ac6bb669f1c62f62ca109210b02d46dc626a8",
+     "status": 1,
+     "gas_used": 1076080,
+     "effective_gas_price": 1000000014,
+     "cost_wei": 1076080015065120,
+     "seconds": 9.58,
+     "block": 12261120,
+     "blocks_waited": 1,
+     "resends": 0,
+     "contract": null,
+     "utc": "2026-12-03T05:04:14Z"
+    },
+    "record": {
+     "person_income": 60000,
+     "person_emp_length": 5,
+     "loan_amnt": 8000,
+     "cb_person_cred_hist_length": 5,
+     "person_home_ownership": "RENT",
+     "loan_intent": "EDUCATION",
+     "cb_person_default_on_file": "N",
+     "loan_percent_income": 0.13,
+     "salt": "a89eabd98065f7deb336b972fa61659e"
+    },
+    "repay": {
+     "tx": "93268ee2aa52777d3bbb3631bcb32097010b179e70524054d2d327b44c84ed05",
+     "status": 1,
+     "gas_used": 99442,
+     "effective_gas_price": 1000000014,
+     "cost_wei": 99442001392188,
+     "seconds": 6.77,
+     "block": 12261121,
+     "blocks_waited": 1,
+     "resends": 0,
+     "contract": null,
+     "utc": "2026-12-03T05:04:28Z"
+    }
+   },
+   "defaults": {
+    "loan_id": 19,
+    "tier": 1,
+    "pd": 0.0106,
+    "request": {
+     "tx": "d4815a615d6650f45c5ae17690f3deddf5691d2b6eb76efed7944466553479e3",
+     "status": 1,
+     "gas_used": 723981,
+     "effective_gas_price": 1000000014,
+     "cost_wei": 723981010135734,
+     "seconds": 19.59,
+     "block": 12261122,
+     "blocks_waited": 1,
+     "resends": 0,
+     "contract": null,
+     "utc": "2026-12-03T05:04:39Z"
+    },
+    "approve": {
+     "tx": "9c04516b7cf77857391097c1b8a60709f6d42f8bd6b73875fea546e78e13117c",
+     "status": 1,
+     "gas_used": 1076080,
+     "effective_gas_price": 1000000015,
+     "cost_wei": 1076080016141200,
+     "seconds": 9.83,
+     "block": 12261123,
+     "blocks_waited": 1,
+     "resends": 0,
+     "contract": null,
+     "utc": "2026-12-03T05:05:02Z"
+    },
+    "record": {
+     "person_income": 60000,
+     "person_emp_length": 5,
+     "loan_amnt": 8000,
+     "cb_person_cred_hist_length": 5,
+     "person_home_ownership": "RENT",
+     "loan_intent": "EDUCATION",
+     "cb_person_default_on_file": "N",
+     "loan_percent_income": 0.13,
+     "salt": "be61f1e1b335ba1bc0db522e0fc3dcd5"
+    }
+   }
+  }
+ }
+}
