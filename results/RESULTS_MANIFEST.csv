@@ -21,4 +21,4 @@ R19,table,results/tables/Tab_T2-01_class_weights.csv,T2-01,H1,results/raw/T2-01_
 R20,figure,results/figures/Fig_method_workflow.pdf,-,-,-,python scripts/report/make_paper_figures.py,,,4,Fig. 1,drawn by script
 R21,table,results/tables/Tab_T6-02_runs.csv,T6-02,H4,results/raw/T6-02_runs.csv,python scripts/report/make_tables.py,code 3c5b363d651e1bb6 (= m2-freeze),2026-11-30,12,Sect. 5.5,in-memory chain
 R22,table,results/tables/Tab_T4-08_fuzz_actions.csv,T4-08,H5,results/raw/T4-08_fuzz_actions.csv,python scripts/report/make_tables.py,,,11,Table 4,
-R23,table,results/tables/Tab_T5-02_latency.csv,T5-02,H7,results/raw/T5-02_latency.csv,python scripts/report/aggregate.py latency results/raw/T5-02_latency.csv; python scripts/report/make_tables.py,,,10,Table 6 (H7),after the Sepolia runs
+R23,table,results/tables/Tab_T5-02_latency.csv,T5-02,H7,results/raw/T5-02_latency.csv,python scripts/report/aggregate.py latency results/raw/T5-02_latency.csv; python scripts/report/make_tables.py,8e007df,2026-12-03,"2, 10, 13","Sect. 5.4, Table 6 (H7)",window 1 only (03/12); window 2 later

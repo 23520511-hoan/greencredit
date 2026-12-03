@@ -256,6 +256,8 @@ sync_7d,87072,gas,Tab_T5-01_sync
 sync_30d,140823,gas,Tab_T5-01_sync
 sync_90d,281043,gas,Tab_T5-01_sync
 sync_365d,923718,gas,Tab_T5-01_sync
+latency_median_max,10.0,s,Tab_T5-02_latency
+latency_p95_max,23.915999999999986,s,Tab_T5-02_latency
 backtest_runs,3,runs,Tab_T6-01_backtest
 backtest_ok,3,runs,Tab_T6-01_backtest
 backtest_return,5.7225,%,Tab_T6-01_backtest

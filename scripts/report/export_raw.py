@@ -34,10 +34,20 @@ def config_id(scenario):
     return ""
 
 
+def _not_exported():
+    """Machine folders kept in results/logs but not pooled with the main runs (results/logs/not_exported.txt)."""
+    f = LOGS / "not_exported.txt"
+    return {l.split()[0] for l in f.read_text().splitlines() if l.strip() and not l.startswith("#")} if f.exists() else set()
+
+
+def _exported(mdir):
+    return mdir.is_dir() and not mdir.name.startswith(("pilot", "repro")) and mdir.name not in _not_exported()
+
+
 def runs():
     """Yield (machine, scenario folder, name, meta, result) for every exported JSON."""
     for mdir in sorted(LOGS.iterdir()) if LOGS.exists() else []:
-        if not mdir.is_dir() or mdir.name.startswith(("pilot", "repro")):
+        if not _exported(mdir):
             continue
         for f in sorted(mdir.glob("*/*.json")):
             d = json.loads(f.read_text())
@@ -276,7 +286,7 @@ def main():
             export_latency(w, meta, res)
         # fuzz action counts and JUnit XML files are copied as they are
     for mdir in sorted(LOGS.glob("*")):
-        if mdir.is_dir() and not mdir.name.startswith(("pilot", "repro")):
+        if _exported(mdir):
             for x in sorted((mdir / "T3-T4").glob("fuzz_action_counts*.json")):
                 for k, v in json.loads(x.read_text()).items():
                     w.add("T4-08_fuzz_actions", {"scenario_id": "T4-08", "config_id": config_id("T4-08"),
@@ -284,7 +294,7 @@ def main():
                                                  "successful_calls": v})
     w.close()
     for mdir in sorted(LOGS.glob("*")):
-        if mdir.is_dir() and not mdir.name.startswith(("pilot", "repro")):
+        if _exported(mdir):
             for x in (mdir / "T3-T4").glob("*.xml"):
                 dst = RAW / f"T3_T4_{x.stem}_{mdir.name}.xml"
                 shutil.copy(x, dst)
