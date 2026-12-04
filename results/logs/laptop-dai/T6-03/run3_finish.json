@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "run_utc": "2026-12-04T05:29:47+00:00",
+  "machine": "laptop-dai",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
+  "cpus": 12,
+  "python": "3.12.16",
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1",
+   "web3": "8.0.0",
+   "eth-account": "0.14.0",
+   "eth-tester": "0.14.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": "f670b3a",
+  "git_dirty": true,
+  "code_sha256": "7bd5e8ac6fa0f558",
+  "data_sha256": null,
+  "command": "sepolia_run.py finish",
+  "config_id": "T6-03-v1",
+  "config_sha256": "082a14862061f338",
+  "config": {}
+ },
+ "result": {
+  "run": 3,
+  "repaid_status": "REPAID",
+  "repaid_audit": {
+   "recomputed_pd": 0.0106,
+   "recomputed_tier": 1,
+   "onchain_tier": 1,
+   "input_hash_matches": true,
+   "model_hash_matches": true,
+   "tier_matches": true,
+   "consistent": true
+  },
+  "repaid_audit_wrong_salt": {
+   "recomputed_pd": 0.0106,
+   "recomputed_tier": 1,
+   "onchain_tier": 1,
+   "input_hash_matches": false,
+   "model_hash_matches": true,
+   "tier_matches": true,
+   "consistent": false
+  },
+  "defaults_status": "DEFAULTED",
+  "defaults_audit": {
+   "recomputed_pd": 0.0106,
+   "recomputed_tier": 1,
+   "onchain_tier": 1,
+   "input_hash_matches": true,
+   "model_hash_matches": true,
+   "tier_matches": true,
+   "consistent": true
+  },
+  "defaults_audit_wrong_salt": {
+   "recomputed_pd": 0.0106,
+   "recomputed_tier": 1,
+   "onchain_tier": 1,
+   "input_hash_matches": false,
+   "model_hash_matches": true,
+   "tier_matches": true,
+   "consistent": false
+  },
+  "pool_value_wei": 12820009071537267,
+  "expected_wei": 12820009071537267,
+  "difference_wei": 0,
+  "liquidate": {
+   "tx": "02f5dffe0101c7882502260728feff5f87c84d8b797ed526edc3bf219ce20210",
+   "status": 1,
+   "gas_used": 87444,
+   "effective_gas_price": 1001929225,
+   "cost_wei": 87612699150900,
+   "seconds": 7.83,
+   "block": 12267609,
+   "blocks_waited": 1,
+   "resends": 0,
+   "contract": null,
+   "utc": "2026-12-04T05:29:02Z"
+  },
+  "passed": true
+ }
+}
