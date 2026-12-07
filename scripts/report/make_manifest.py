@@ -42,7 +42,7 @@ ROWS = [
     ("R21", "table", "results/tables/Tab_T6-02_runs.csv", "T6-02", "H4", "T6-02_runs.csv", TAB, "12", "Sect. 5.5", "in-memory chain"),
     ("R22", "table", "results/tables/Tab_T4-08_fuzz_actions.csv", "T4-08", "H5", "T4-08_fuzz_actions.csv", TAB, "11", "Table 4", ""),
     ("R23", "table", "results/tables/Tab_T5-02_latency.csv", "T5-02", "H7", "T5-02_latency.csv", "python scripts/report/aggregate.py latency results/raw/T5-02_latency.csv; " + TAB,
-     "2, 10, 13", "Sect. 5.4, Table 6 (H7)", "window 1 only (03/12); window 2 later"),
+     "2, 10, 13", "Sect. 5.4, Table 6 (H7)", "windows 1 and 2 (03/12); Week 5 report used window 1 only"),
 ]
 
 

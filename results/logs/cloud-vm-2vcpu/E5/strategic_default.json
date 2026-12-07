@@ -1,0 +1,895 @@
+{
+ "meta": {
+  "run_utc": "2026-12-07T10:02:01+00:00",
+  "machine": "cloud-vm-2vcpu",
+  "os": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cpus": 2,
+  "python": "3.13.18",
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1",
+   "web3": "8.0.0",
+   "eth-account": "0.14.0",
+   "eth-tester": "0.14.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": "8c64288",
+  "git_dirty": true,
+  "code_sha256": "7bd5e8ac6fa0f558",
+  "data_sha256": "3542626b27c9abde",
+  "command": "e4_e5_limits.py",
+  "config_id": null,
+  "config_sha256": null,
+  "config": {
+   "shares": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3
+   ],
+   "penalties": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    0.9,
+    1.0
+   ],
+   "draws": 200,
+   "seed": 42,
+   "split": 42,
+   "final_code_sha256": "61f17e37fca898ef"
+  }
+ },
+ "result": {
+  "rows": [
+   {
+    "policy": "P2",
+    "share": 0.0,
+    "penalty": 0.0,
+    "realised_return": 0.06260624012500043,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.0,
+    "penalty": 0.2,
+    "realised_return": 0.06260624012500043,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.0,
+    "penalty": 0.4,
+    "realised_return": 0.06260624012500043,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.0,
+    "penalty": 0.6,
+    "realised_return": 0.06260624012500043,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.0,
+    "penalty": 0.8,
+    "realised_return": 0.06260624012500043,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.0,
+    "penalty": 0.9,
+    "realised_return": 0.06260624012500043,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.0,
+    "penalty": 1.0,
+    "realised_return": 0.06260624012500043,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.05,
+    "penalty": 0.0,
+    "realised_return": 0.027369155062422747,
+    "sd": 0.0027191166820661563,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.05,
+    "penalty": 0.2,
+    "realised_return": 0.027627069457516695,
+    "sd": 0.002432045411486707,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.05,
+    "penalty": 0.4,
+    "realised_return": 0.028744067452651238,
+    "sd": 0.0027845380053727335,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.05,
+    "penalty": 0.6,
+    "realised_return": 0.02885198344723895,
+    "sd": 0.0025482588653009367,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.05,
+    "penalty": 0.8,
+    "realised_return": 0.03811521131062019,
+    "sd": 0.0022977342378901543,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.05,
+    "penalty": 0.9,
+    "realised_return": 0.06260624012500045,
+    "sd": 1.3877787807814457e-17,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.05,
+    "penalty": 1.0,
+    "realised_return": 0.06260624012500045,
+    "sd": 1.3877787807814457e-17,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.1,
+    "penalty": 0.0,
+    "realised_return": -0.008010440645535688,
+    "sd": 0.0033405166411691715,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.1,
+    "penalty": 0.2,
+    "realised_return": -0.007852044103041389,
+    "sd": 0.0036715462309430237,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.1,
+    "penalty": 0.4,
+    "realised_return": -0.0047537647584539496,
+    "sd": 0.003569699060478039,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.1,
+    "penalty": 0.6,
+    "realised_return": -0.004947451131716811,
+    "sd": 0.003703453333953943,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.1,
+    "penalty": 0.8,
+    "realised_return": 0.013617692175426476,
+    "sd": 0.003059562125306923,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.1,
+    "penalty": 0.9,
+    "realised_return": 0.06260624012500045,
+    "sd": 1.3877787807814457e-17,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.1,
+    "penalty": 1.0,
+    "realised_return": 0.06260624012500045,
+    "sd": 1.3877787807814457e-17,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.2,
+    "penalty": 0.0,
+    "realised_return": -0.0783031116151738,
+    "sd": 0.0047177488546826405,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.2,
+    "penalty": 0.2,
+    "realised_return": -0.07813160197297556,
+    "sd": 0.005127279186704255,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.2,
+    "penalty": 0.4,
+    "realised_return": -0.07175260664999528,
+    "sd": 0.004979057679556787,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.2,
+    "penalty": 0.6,
+    "realised_return": -0.07225497252619545,
+    "sd": 0.005086670268811484,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.2,
+    "penalty": 0.8,
+    "realised_return": -0.0360155305345858,
+    "sd": 0.004311844711959592,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.2,
+    "penalty": 0.9,
+    "realised_return": 0.06260624012500045,
+    "sd": 1.3877787807814457e-17,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.2,
+    "penalty": 1.0,
+    "realised_return": 0.06260624012500045,
+    "sd": 1.3877787807814457e-17,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.3,
+    "penalty": 0.0,
+    "realised_return": -0.148796848897324,
+    "sd": 0.0056629000282245445,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.3,
+    "penalty": 0.2,
+    "realised_return": -0.14872046004939438,
+    "sd": 0.00513418009373008,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.3,
+    "penalty": 0.4,
+    "realised_return": -0.14021884563535641,
+    "sd": 0.005606584515940616,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.3,
+    "penalty": 0.6,
+    "realised_return": -0.13985836940108456,
+    "sd": 0.005349397997329052,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.3,
+    "penalty": 0.8,
+    "realised_return": -0.08495827660545437,
+    "sd": 0.004692615248078101,
+    "profitable": false
+   },
+   {
+    "policy": "P2",
+    "share": 0.3,
+    "penalty": 0.9,
+    "realised_return": 0.06260624012500045,
+    "sd": 1.3877787807814457e-17,
+    "profitable": true
+   },
+   {
+    "policy": "P2",
+    "share": 0.3,
+    "penalty": 1.0,
+    "realised_return": 0.06260624012500045,
+    "sd": 1.3877787807814457e-17,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.0,
+    "penalty": 0.0,
+    "realised_return": 0.09650825900299989,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.0,
+    "penalty": 0.2,
+    "realised_return": 0.09650825900299989,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.0,
+    "penalty": 0.4,
+    "realised_return": 0.09650825900299989,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.0,
+    "penalty": 0.6,
+    "realised_return": 0.09650825900299989,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.0,
+    "penalty": 0.8,
+    "realised_return": 0.09650825900299989,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.0,
+    "penalty": 0.9,
+    "realised_return": 0.09650825900299989,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.0,
+    "penalty": 1.0,
+    "realised_return": 0.09650825900299989,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.05,
+    "penalty": 0.0,
+    "realised_return": 0.0517592333857767,
+    "sd": 0.0033895885896471955,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.05,
+    "penalty": 0.2,
+    "realised_return": 0.05246561232509764,
+    "sd": 0.0034032947692111707,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.05,
+    "penalty": 0.4,
+    "realised_return": 0.05232990743132614,
+    "sd": 0.003493191346647366,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.05,
+    "penalty": 0.6,
+    "realised_return": 0.05217732563861668,
+    "sd": 0.0034251925131861894,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.05,
+    "penalty": 0.8,
+    "realised_return": 0.05355368188377846,
+    "sd": 0.003492491322106484,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.05,
+    "penalty": 0.9,
+    "realised_return": 0.053865383738715744,
+    "sd": 0.0033434197239917847,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.05,
+    "penalty": 1.0,
+    "realised_return": 0.09650825900299989,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.1,
+    "penalty": 0.0,
+    "realised_return": 0.007940506442317904,
+    "sd": 0.0043983503410271385,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.1,
+    "penalty": 0.2,
+    "realised_return": 0.007658619140601037,
+    "sd": 0.004188967021528829,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.1,
+    "penalty": 0.4,
+    "realised_return": 0.007986106622748686,
+    "sd": 0.004433137980416619,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.1,
+    "penalty": 0.6,
+    "realised_return": 0.007773628483309089,
+    "sd": 0.004418988233812573,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.1,
+    "penalty": 0.8,
+    "realised_return": 0.01107967777900484,
+    "sd": 0.004681173707555005,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.1,
+    "penalty": 0.9,
+    "realised_return": 0.0109005423278772,
+    "sd": 0.004535952918552567,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.1,
+    "penalty": 1.0,
+    "realised_return": 0.09650825900299989,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.2,
+    "penalty": 0.0,
+    "realised_return": -0.0809315560938603,
+    "sd": 0.006190716221794965,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.2,
+    "penalty": 0.2,
+    "realised_return": -0.08089753885743887,
+    "sd": 0.00653976088518351,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.2,
+    "penalty": 0.4,
+    "realised_return": -0.08171296442760707,
+    "sd": 0.006014732991259088,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.2,
+    "penalty": 0.6,
+    "realised_return": -0.08089772573614105,
+    "sd": 0.005741304424262135,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.2,
+    "penalty": 0.8,
+    "realised_return": -0.07526820389958828,
+    "sd": 0.005914440010917804,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.2,
+    "penalty": 0.9,
+    "realised_return": -0.07489775456718752,
+    "sd": 0.00552504890201241,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.2,
+    "penalty": 1.0,
+    "realised_return": 0.09650825900299989,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4",
+    "share": 0.3,
+    "penalty": 0.0,
+    "realised_return": -0.16868879723890753,
+    "sd": 0.007278718808896726,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.3,
+    "penalty": 0.2,
+    "realised_return": -0.16930825191540982,
+    "sd": 0.007349225687300653,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.3,
+    "penalty": 0.4,
+    "realised_return": -0.16954864355477453,
+    "sd": 0.006455713320917854,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.3,
+    "penalty": 0.6,
+    "realised_return": -0.16835675405342393,
+    "sd": 0.006702626762422177,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.3,
+    "penalty": 0.8,
+    "realised_return": -0.15956909735206357,
+    "sd": 0.006852208972723379,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.3,
+    "penalty": 0.9,
+    "realised_return": -0.16081428685560148,
+    "sd": 0.007449540229746581,
+    "profitable": false
+   },
+   {
+    "policy": "P4",
+    "share": 0.3,
+    "penalty": 1.0,
+    "realised_return": 0.09650825900299989,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.0,
+    "penalty": 0.0,
+    "realised_return": 0.04308782076213066,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.0,
+    "penalty": 0.2,
+    "realised_return": 0.04308782076213066,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.0,
+    "penalty": 0.4,
+    "realised_return": 0.04308782076213066,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.0,
+    "penalty": 0.6,
+    "realised_return": 0.04308782076213066,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.0,
+    "penalty": 0.8,
+    "realised_return": 0.04308782076213066,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.0,
+    "penalty": 0.9,
+    "realised_return": 0.04308782076213066,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.0,
+    "penalty": 1.0,
+    "realised_return": 0.04308782076213066,
+    "sd": 0.0,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.05,
+    "penalty": 0.0,
+    "realised_return": 0.030888343635280143,
+    "sd": 0.0009004377036341704,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.05,
+    "penalty": 0.2,
+    "realised_return": 0.030979242120824608,
+    "sd": 0.0008898055983509439,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.05,
+    "penalty": 0.4,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.05,
+    "penalty": 0.6,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.05,
+    "penalty": 0.8,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.05,
+    "penalty": 0.9,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.05,
+    "penalty": 1.0,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.1,
+    "penalty": 0.0,
+    "realised_return": 0.018759637726785548,
+    "sd": 0.0013415901260379025,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.1,
+    "penalty": 0.2,
+    "realised_return": 0.018714616611262364,
+    "sd": 0.0011705985171607367,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.1,
+    "penalty": 0.4,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.1,
+    "penalty": 0.6,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.1,
+    "penalty": 0.8,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.1,
+    "penalty": 0.9,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.1,
+    "penalty": 1.0,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.2,
+    "penalty": 0.0,
+    "realised_return": -0.0057962127034581045,
+    "sd": 0.001582778881177284,
+    "profitable": false
+   },
+   {
+    "policy": "P4b",
+    "share": 0.2,
+    "penalty": 0.2,
+    "realised_return": -0.005539757126135619,
+    "sd": 0.0015917423528796417,
+    "profitable": false
+   },
+   {
+    "policy": "P4b",
+    "share": 0.2,
+    "penalty": 0.4,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.2,
+    "penalty": 0.6,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.2,
+    "penalty": 0.8,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.2,
+    "penalty": 0.9,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.2,
+    "penalty": 1.0,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.3,
+    "penalty": 0.0,
+    "realised_return": -0.029866252390761204,
+    "sd": 0.0018569773908626431,
+    "profitable": false
+   },
+   {
+    "policy": "P4b",
+    "share": 0.3,
+    "penalty": 0.2,
+    "realised_return": -0.029879386932265887,
+    "sd": 0.0019910809938368137,
+    "profitable": false
+   },
+   {
+    "policy": "P4b",
+    "share": 0.3,
+    "penalty": 0.4,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.3,
+    "penalty": 0.6,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.3,
+    "penalty": 0.8,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.3,
+    "penalty": 0.9,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   },
+   {
+    "policy": "P4b",
+    "share": 0.3,
+    "penalty": 1.0,
+    "realised_return": 0.04308782076213067,
+    "sd": 6.938893903907228e-18,
+    "profitable": true
+   }
+  ]
+ }
+}

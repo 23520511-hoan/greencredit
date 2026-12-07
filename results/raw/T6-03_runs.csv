@@ -1,0 +1,4 @@
+scenario_id,hypothesis,config_id,dataset,split,git_commit,code_sha256,run_date,machine,run,network,status,difference_wei,audit_consistent,wrong_salt_detected,passed,seconds_total
+T6-03,H4,T6-03-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",f670b3a,7bd5e8ac6fa0f558,2026-12-04,laptop-dai,run1_finish,sepolia,REPAID/DEFAULTED,0,True,True,True,0
+T6-03,H4,T6-03-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",f670b3a,7bd5e8ac6fa0f558,2026-12-04,laptop-dai,run2_finish,sepolia,REPAID/DEFAULTED,0,True,True,True,0
+T6-03,H4,T6-03-v1,"credit-risk-dataset (Kaggle laotse), 32,409 rows after cleaning","stratified 60/20/20, seed 42",f670b3a,7bd5e8ac6fa0f558,2026-12-04,laptop-dai,run3_finish,sepolia,REPAID/DEFAULTED,0,True,True,True,0

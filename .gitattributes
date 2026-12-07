@@ -1,7 +1,2 @@
-# Keep LF line endings so the same files work in Windows and in WSL
-* text=auto eol=lf
-*.png binary
-*.jpg binary
-*.pdf binary
-*.docx binary
-*.ipynb text eol=lf
+# Shell scripts run in WSL/Linux: keep LF line endings on every checkout
+*.sh text eol=lf
