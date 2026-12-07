@@ -1,0 +1,16 @@
+{
+  "file": "archive.zip",
+  "member": "accepted_2007_to_2018Q4.csv.gz",
+  "bytes": 1356507910,
+  "sha256": "b412cf8d26e30a6302cd5665f03d772987368ff15404e6987a5f910a0981da20",
+  "rows": 2260668,
+  "columns": 151,
+  "issue_years": [
+    2007,
+    2018
+  ],
+  "data_end_last_pymnt_d": "2019-03-01",
+  "script": "e0-lc-audit 1.0 (2026-12-07)",
+  "run_at": "2026-12-07T09:42:43",
+  "partial_read": false
+}

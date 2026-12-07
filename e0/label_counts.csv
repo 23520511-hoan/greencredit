@@ -1,0 +1,10 @@
+loan_status,n,policy_flag,label,rule
+Fully Paid,1076751,False,0,repaid (0)
+Current,878317,False,,dropped (not finished)
+Charged Off,268559,False,1,default (1)
+Late (31-120 days),21467,False,,dropped (not finished)
+In Grace Period,8436,False,,dropped (not finished)
+Late (16-30 days),4349,False,,dropped (not finished)
+Does not meet the credit policy. Status:Fully Paid,1988,True,0,repaid (0)
+Does not meet the credit policy. Status:Charged Off,761,True,1,default (1)
+Default,40,False,1,default (1)
