@@ -1,0 +1,651 @@
+{
+ "meta": {
+  "run_utc": "2026-12-07T11:13:20+00:00",
+  "machine": "laptop-hoan",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "cpus": 20,
+  "python": "3.13.18",
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1",
+   "web3": "8.0.0",
+   "eth-account": "0.14.0",
+   "eth-tester": "0.14.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": "d469f84",
+  "git_dirty": true,
+  "code_sha256": "7bd5e8ac6fa0f558",
+  "data_sha256": "ce3c6d2167717bf1",
+  "command": "exp_oracle_designs.py",
+  "config_id": "T4-10-v1",
+  "config_sha256": "43b49b8f40e3cdda",
+  "config": {
+   "designs": {
+    "eip712_week5": "contracts/GreenLending.vy",
+    "eip712_week4": "analysis/week5/baseline/GreenLending_week4.vy",
+    "push_oracle": "analysis/week5/designs/GreenLending_push.vy",
+    "multisig_2of3": "analysis/week5/designs/GreenLending_multisig.vy"
+   },
+   "ttl_s": 3600,
+   "calls": 10
+  }
+ },
+ "result": {
+  "attacks": [
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week5",
+    "attack_id": "A1",
+    "attack": "forged score (attacker's own key or account)",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week5",
+    "attack_id": "A2",
+    "attack": "tier changed by the borrower after scoring",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week5",
+    "attack_id": "A3",
+    "attack": "same approval submitted twice",
+    "outcome": "blocked",
+    "detail": "revert: Not requested"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week5",
+    "attack_id": "A4",
+    "attack": "approval reused for another loan",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week5",
+    "attack_id": "A5",
+    "attack": "approval reused on another deployment",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week5",
+    "attack_id": "A6",
+    "attack": "stale score: submitted 2 h after a 1 h validity",
+    "outcome": "blocked",
+    "detail": "revert: Attestation expired"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week5",
+    "attack_id": "A7",
+    "attack": "wrong loan amount: scored 1 ETH, requested 5 ETH",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week5",
+    "attack_id": "A8",
+    "attack": "one signer / oracle key leaked",
+    "outcome": "succeeded",
+    "detail": "approve went through"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week4",
+    "attack_id": "A1",
+    "attack": "forged score (attacker's own key or account)",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week4",
+    "attack_id": "A2",
+    "attack": "tier changed by the borrower after scoring",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week4",
+    "attack_id": "A3",
+    "attack": "same approval submitted twice",
+    "outcome": "blocked",
+    "detail": "revert: Not requested"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week4",
+    "attack_id": "A4",
+    "attack": "approval reused for another loan",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week4",
+    "attack_id": "A5",
+    "attack": "approval reused on another deployment",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week4",
+    "attack_id": "A6",
+    "attack": "stale score: submitted 2 h after a 1 h validity",
+    "outcome": "blocked",
+    "detail": "revert: Attestation expired"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week4",
+    "attack_id": "A7",
+    "attack": "wrong loan amount: scored 1 ETH, requested 5 ETH",
+    "outcome": "succeeded",
+    "detail": "approve went through"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "eip712_week4",
+    "attack_id": "A8",
+    "attack": "one signer / oracle key leaked",
+    "outcome": "succeeded",
+    "detail": "approve went through"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "push_oracle",
+    "attack_id": "A1",
+    "attack": "forged score (attacker's own key or account)",
+    "outcome": "blocked",
+    "detail": "revert: Only oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "push_oracle",
+    "attack_id": "A2",
+    "attack": "tier changed by the borrower after scoring",
+    "outcome": "blocked",
+    "detail": "revert: Only oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "push_oracle",
+    "attack_id": "A3",
+    "attack": "same approval submitted twice",
+    "outcome": "blocked",
+    "detail": "revert: Not requested"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "push_oracle",
+    "attack_id": "A4",
+    "attack": "approval reused for another loan",
+    "outcome": "n/a",
+    "detail": "not applicable"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "push_oracle",
+    "attack_id": "A5",
+    "attack": "approval reused on another deployment",
+    "outcome": "n/a",
+    "detail": "not applicable"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "push_oracle",
+    "attack_id": "A6",
+    "attack": "stale score: submitted 2 h after a 1 h validity",
+    "outcome": "succeeded",
+    "detail": "approve went through"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "push_oracle",
+    "attack_id": "A7",
+    "attack": "wrong loan amount: scored 1 ETH, requested 5 ETH",
+    "outcome": "blocked",
+    "detail": "revert: Wrong principal"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "push_oracle",
+    "attack_id": "A8",
+    "attack": "one signer / oracle key leaked",
+    "outcome": "succeeded",
+    "detail": "approve went through"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "multisig_2of3",
+    "attack_id": "A1",
+    "attack": "forged score (attacker's own key or account)",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "multisig_2of3",
+    "attack_id": "A2",
+    "attack": "tier changed by the borrower after scoring",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "multisig_2of3",
+    "attack_id": "A3",
+    "attack": "same approval submitted twice",
+    "outcome": "blocked",
+    "detail": "revert: Not requested"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "multisig_2of3",
+    "attack_id": "A4",
+    "attack": "approval reused for another loan",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "multisig_2of3",
+    "attack_id": "A5",
+    "attack": "approval reused on another deployment",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "multisig_2of3",
+    "attack_id": "A6",
+    "attack": "stale score: submitted 2 h after a 1 h validity",
+    "outcome": "blocked",
+    "detail": "revert: Attestation expired"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "multisig_2of3",
+    "attack_id": "A7",
+    "attack": "wrong loan amount: scored 1 ETH, requested 5 ETH",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature"
+   },
+   {
+    "scenario_id": "T4-10",
+    "design": "multisig_2of3",
+    "attack_id": "A8",
+    "attack": "one signer / oracle key leaked",
+    "outcome": "blocked",
+    "detail": "revert: Bad signature / revert: Bad signature"
+   }
+  ],
+  "gas": [
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week5",
+    "function": "approve_loan",
+    "call": 0,
+    "gas_used": 250853,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week5",
+    "function": "approve_loan",
+    "call": 1,
+    "gas_used": 233765,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week5",
+    "function": "approve_loan",
+    "call": 2,
+    "gas_used": 233765,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week5",
+    "function": "approve_loan",
+    "call": 3,
+    "gas_used": 233765,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week5",
+    "function": "approve_loan",
+    "call": 4,
+    "gas_used": 233753,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week5",
+    "function": "approve_loan",
+    "call": 5,
+    "gas_used": 233765,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week5",
+    "function": "approve_loan",
+    "call": 6,
+    "gas_used": 233753,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week5",
+    "function": "approve_loan",
+    "call": 7,
+    "gas_used": 233765,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week5",
+    "function": "approve_loan",
+    "call": 8,
+    "gas_used": 233765,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week5",
+    "function": "approve_loan",
+    "call": 9,
+    "gas_used": 233753,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week4",
+    "function": "approve_loan",
+    "call": 0,
+    "gas_used": 250606,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week4",
+    "function": "approve_loan",
+    "call": 1,
+    "gas_used": 233530,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week4",
+    "function": "approve_loan",
+    "call": 2,
+    "gas_used": 233518,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week4",
+    "function": "approve_loan",
+    "call": 3,
+    "gas_used": 233530,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week4",
+    "function": "approve_loan",
+    "call": 4,
+    "gas_used": 233530,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week4",
+    "function": "approve_loan",
+    "call": 5,
+    "gas_used": 233518,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week4",
+    "function": "approve_loan",
+    "call": 6,
+    "gas_used": 233518,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week4",
+    "function": "approve_loan",
+    "call": 7,
+    "gas_used": 233530,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week4",
+    "function": "approve_loan",
+    "call": 8,
+    "gas_used": 233518,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "eip712_week4",
+    "function": "approve_loan",
+    "call": 9,
+    "gas_used": 233530,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "push_oracle",
+    "function": "approve_loan",
+    "call": 0,
+    "gas_used": 226022,
+    "paid_by": "oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "push_oracle",
+    "function": "approve_loan",
+    "call": 1,
+    "gas_used": 208934,
+    "paid_by": "oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "push_oracle",
+    "function": "approve_loan",
+    "call": 2,
+    "gas_used": 208934,
+    "paid_by": "oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "push_oracle",
+    "function": "approve_loan",
+    "call": 3,
+    "gas_used": 208934,
+    "paid_by": "oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "push_oracle",
+    "function": "approve_loan",
+    "call": 4,
+    "gas_used": 208934,
+    "paid_by": "oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "push_oracle",
+    "function": "approve_loan",
+    "call": 5,
+    "gas_used": 208934,
+    "paid_by": "oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "push_oracle",
+    "function": "approve_loan",
+    "call": 6,
+    "gas_used": 208934,
+    "paid_by": "oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "push_oracle",
+    "function": "approve_loan",
+    "call": 7,
+    "gas_used": 208934,
+    "paid_by": "oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "push_oracle",
+    "function": "approve_loan",
+    "call": 8,
+    "gas_used": 208934,
+    "paid_by": "oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "push_oracle",
+    "function": "approve_loan",
+    "call": 9,
+    "gas_used": 208934,
+    "paid_by": "oracle"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "multisig_2of3",
+    "function": "approve_loan",
+    "call": 0,
+    "gas_used": 257525,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "multisig_2of3",
+    "function": "approve_loan",
+    "call": 1,
+    "gas_used": 240437,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "multisig_2of3",
+    "function": "approve_loan",
+    "call": 2,
+    "gas_used": 240449,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "multisig_2of3",
+    "function": "approve_loan",
+    "call": 3,
+    "gas_used": 240437,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "multisig_2of3",
+    "function": "approve_loan",
+    "call": 4,
+    "gas_used": 240449,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "multisig_2of3",
+    "function": "approve_loan",
+    "call": 5,
+    "gas_used": 240437,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "multisig_2of3",
+    "function": "approve_loan",
+    "call": 6,
+    "gas_used": 240449,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "multisig_2of3",
+    "function": "approve_loan",
+    "call": 7,
+    "gas_used": 240449,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "multisig_2of3",
+    "function": "approve_loan",
+    "call": 8,
+    "gas_used": 240449,
+    "paid_by": "borrower"
+   },
+   {
+    "scenario_id": "T4-10",
+    "contract": "multisig_2of3",
+    "function": "approve_loan",
+    "call": 9,
+    "gas_used": 240449,
+    "paid_by": "borrower"
+   }
+  ],
+  "summary": {
+   "eip712_week5": {
+    "blocked": 7,
+    "applicable": 8,
+    "mean_approve_gas": 235470.2,
+    "min_gas": 233753,
+    "max_gas": 250853
+   },
+   "eip712_week4": {
+    "blocked": 6,
+    "applicable": 8,
+    "mean_approve_gas": 235232.8,
+    "min_gas": 233518,
+    "max_gas": 250606
+   },
+   "push_oracle": {
+    "blocked": 4,
+    "applicable": 6,
+    "mean_approve_gas": 210642.8,
+    "min_gas": 208934,
+    "max_gas": 226022
+   },
+   "multisig_2of3": {
+    "blocked": 8,
+    "applicable": 8,
+    "mean_approve_gas": 242153.0,
+    "min_gas": 240437,
+    "max_gas": 257525
+   }
+  }
+ }
+}

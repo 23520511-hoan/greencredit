@@ -6,7 +6,7 @@ hypothesis & criterion (Week 4) & observed & verdict & scenarios \\
 H1 & mean d(ROC-AUC) >= 0.05, 95\% CI excludes 0 & d = 0.0929 [0.0917, 0.0941], n = 5 & Supported & T1-01 \\
 H2 & every seed: approved default <= 12\%, approval >= 75\% & max default 10.11\%, min approval 82.5\%, n = 5 & Supported & T1-02, T7-02 \\
 H3 & k = 1.5: recalibrated mean >= 2.0\%, P(loss) <= 5\%; proposal mean < 0 & 2.29\% (P(loss) 0.0\%); bootstrap 2.58\% [1.72, 3.43]; proposal -3.36\% & Supported & T1-03, T2-02 \\
-H4 & on-chain = off-chain (|diff| <= 1 wei per loan), 0 tier mismatches, every run & T6-01 3/3 (max |diff| 0 wei); T6-02 3/3 (in-memory (eth-tester)); T6-03 3/3 (sepolia) & Supported & T6-01, T6-02, T6-03 \\
+H4 & on-chain = off-chain (|diff| <= 1 wei per loan), 0 tier mismatches, every run & T6-01 3/3 (max |diff| 0 wei); T6-02 6/6 (in-memory (eth-tester), rpc http://127.0.0.1:8545 (chain id 1337)); T6-03 3/3 (sepolia) & Supported & T6-01, T6-02, T6-03 \\
 H5 & every functional / attack case as specified; 0 invariant violations in 10,000 steps & 62/62 cases; fuzz passed; mutants killed 5/5 & Supported & T3, T4-01..09, T4-08 \\
 H6 & complete loan <= 550k gas; later calls within +-1\% across pool sizes & 507,422 gas; loan functions within 0.02\%; deposit 0.00\% & Supported & T5-01 \\
 H7 & Sepolia median <= 24 s and p95 <= 48 s per function & max median 10.4 s, max p95 22.6 s, 2 windows, n >= 30 & Supported & T5-02 \\

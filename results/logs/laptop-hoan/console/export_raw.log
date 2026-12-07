@@ -1,0 +1,25 @@
+results/raw/T1-01_runs.csv      80 rows
+results/raw/T1-02_runs.csv      30 rows
+results/raw/T1-02_calibration.csv     132 rows
+results/raw/T2-01_runs.csv      60 rows
+results/raw/T7-02_runs.csv     180 rows
+results/raw/T1-03_runs.csv   20000 rows
+results/raw/T7-01_runs.csv   40000 rows
+results/raw/T1-03_backtest.csv       2 rows
+results/raw/T2-02_runs.csv      34 rows
+results/raw/T2-03_pipeline.csv       4 rows
+results/raw/T2-03_dictionary.csv      40 rows
+results/raw/T3_T4_tests.csv      63 rows
+results/raw/T4-06_runs.csv       8 rows
+results/raw/T4-08_mutation.csv       5 rows
+results/raw/T4-10_attacks.csv      32 rows
+results/raw/T4-10_gas.csv      40 rows
+results/raw/T5-01_gas.csv     570 rows
+results/raw/T5-01_sync.csv       6 rows
+results/raw/T6-01_runs.csv      21 rows
+results/raw/T6-02_runs.csv       6 rows
+results/raw/T5-02_latency.csv     120 rows
+results/raw/T6-03_runs.csv       3 rows
+results/raw/T4-08_fuzz_actions.csv      13 rows
+copied results/raw/T3_T4_fuzz_thorough_cloud-vm-2vcpu.xml
+copied results/raw/T3_T4_unit_tests_cloud-vm-2vcpu.xml

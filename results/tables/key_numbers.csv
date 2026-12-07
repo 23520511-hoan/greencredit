@@ -263,5 +263,5 @@ backtest_ok,3,runs,Tab_T6-01_backtest
 backtest_return,5.7225,%,Tab_T6-01_backtest
 backtest_minutes_min,35.69833333333334,min,Tab_T6-01_backtest
 backtest_minutes_max,39.62833333333333,min,Tab_T6-01_backtest
-T6-02_passed,3/3,runs,Tab_T6-02_runs
+T6-02_passed,6/6,runs,Tab_T6-02_runs
 T6-03_passed,3/3,runs,Tab_T6-03_runs

@@ -2,3 +2,6 @@ run,network,status,difference_wei,audit_consistent,wrong_salt_detected,passed,se
 memory_run1,in-memory (eth-tester),REPAID,0,True,True,True,0.091
 memory_run2,in-memory (eth-tester),REPAID,0,True,True,True,0.089
 memory_run3,in-memory (eth-tester),REPAID,0,True,True,True,0.104
+geth_run1,rpc http://127.0.0.1:8545 (chain id 1337),REPAID,0,True,True,True,0.227
+geth_run2,rpc http://127.0.0.1:8545 (chain id 1337),REPAID,0,True,True,True,0.229
+geth_run3,rpc http://127.0.0.1:8545 (chain id 1337),REPAID,0,True,True,True,0.131

@@ -1,0 +1,20 @@
+WARN [12-07|11:05:37.642] Sanitizing cache to Go's GC limits       source=system provided=4096 updated=3314
+WARN [12-07|11:05:37.843] Head block is not reachable
+WARN [12-07|11:05:37.843] Sanitizing invalid node buffer size      provided=828.00MiB updated=256.00MiB
+WARN [12-07|11:05:37.911] You are running Geth in --dev mode. Please note the following:
+WARN [12-07|11:05:37.912] 
+WARN [12-07|11:05:37.913]   1. This mode is only intended for fast, iterative development without assumptions on
+WARN [12-07|11:05:37.914]      security or persistence.
+WARN [12-07|11:05:37.914]   2. The database is created in memory unless specified otherwise. Therefore, shutting down
+WARN [12-07|11:05:37.915]      your computer or losing power will wipe your entire block data and chain state for
+WARN [12-07|11:05:37.916]      your dev environment.
+WARN [12-07|11:05:37.916]   3. A random, pre-allocated developer account will be available and unlocked as
+WARN [12-07|11:05:37.917]      eth.coinbase, which can be used for testing. The random dev account is temporary,
+WARN [12-07|11:05:37.917]      stored on a ramdisk, and will be lost if your machine is restarted.
+WARN [12-07|11:05:37.918]   4. Mining is enabled by default. However, the client will only seal blocks if transactions
+WARN [12-07|11:05:37.918]      are pending in the mempool. The miner's minimum accepted gas price is 1.
+WARN [12-07|11:05:37.919]   5. Networking is disabled; there is no listen-address, the maximum number of peers is set
+WARN [12-07|11:05:37.920]      to 0, and discovery is disabled.
+WARN [12-07|11:05:37.920] 
+WARN [12-07|11:05:37.921] P2P server will be useless, neither dialing nor listening
+WARN [12-07|11:05:39.772] Served eth_getTransactionReceipt         conn=127.0.0.1:46002 reqid=6 duration="75.167µs" err="transaction indexing is in progress" errdata="\"transaction indexing is in progress\""

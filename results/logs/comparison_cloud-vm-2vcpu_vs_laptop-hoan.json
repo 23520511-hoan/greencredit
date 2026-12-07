@@ -1,0 +1,156 @@
+[
+ {
+  "check": "unit tests passed",
+  "cloud-vm-2vcpu": 62,
+  "laptop-hoan": 62,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "unit tests total",
+  "cloud-vm-2vcpu": 62,
+  "laptop-hoan": 62,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "fuzz (thorough) passed",
+  "cloud-vm-2vcpu": 1,
+  "laptop-hoan": 1,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "mutants killed",
+  "cloud-vm-2vcpu": 5,
+  "laptop-hoan": 5,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "T4-06 baseline: B receives (ETH)",
+  "cloud-vm-2vcpu": 2.0,
+  "laptop-hoan": 2.0,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "T4-06 fixed: B receives (ETH)",
+  "cloud-vm-2vcpu": 6.0,
+  "laptop-hoan": 6.0,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "XGBoost AUC mean (5 seeds)",
+  "cloud-vm-2vcpu": 0.90344,
+  "laptop-hoan": 0.90344,
+  "tolerance": 0.002,
+  "verdict": "equal"
+ },
+ {
+  "check": "LR AUC mean",
+  "cloud-vm-2vcpu": 0.81054,
+  "laptop-hoan": 0.81054,
+  "tolerance": 0.001,
+  "verdict": "equal"
+ },
+ {
+  "check": "AUC difference mean",
+  "cloud-vm-2vcpu": 0.0929,
+  "laptop-hoan": 0.0929,
+  "tolerance": 0.003,
+  "verdict": "equal"
+ },
+ {
+  "check": "approved default rate mean",
+  "cloud-vm-2vcpu": 0.09842,
+  "laptop-hoan": 0.09842,
+  "tolerance": 0.003,
+  "verdict": "equal"
+ },
+ {
+  "check": "pool return k=1.5, recalibrated (%)",
+  "cloud-vm-2vcpu": 2.291,
+  "laptop-hoan": 2.291,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "bootstrap stressed return (%)",
+  "cloud-vm-2vcpu": 2.584,
+  "laptop-hoan": 2.584,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "P(loss) rho=0.10 (%)",
+  "cloud-vm-2vcpu": 27.66,
+  "laptop-hoan": 27.66,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "manifest detections",
+  "cloud-vm-2vcpu": 4,
+  "laptop-hoan": 4,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "unsalted records recovered",
+  "cloud-vm-2vcpu": 20,
+  "laptop-hoan": 20,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "salted records recovered",
+  "cloud-vm-2vcpu": 0,
+  "laptop-hoan": 0,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "gas: complete loan, N=1000",
+  "cloud-vm-2vcpu": 507443.8,
+  "laptop-hoan": 507445.0,
+  "tolerance": 0,
+  "verdict": "DIFFERENT"
+ },
+ {
+  "check": "back-test run 1: difference (wei)",
+  "cloud-vm-2vcpu": 0,
+  "laptop-hoan": 0,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "back-test run 1: tier mismatches",
+  "cloud-vm-2vcpu": 0,
+  "laptop-hoan": 0,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "T6-02 run 1 passed",
+  "cloud-vm-2vcpu": true,
+  "laptop-hoan": true,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "T4-10 attacks blocked, EIP-712 (Week 5)",
+  "cloud-vm-2vcpu": 7,
+  "laptop-hoan": 7,
+  "tolerance": 0,
+  "verdict": "equal"
+ },
+ {
+  "check": "T4-10 attacks blocked, multisig",
+  "cloud-vm-2vcpu": 8,
+  "laptop-hoan": 8,
+  "tolerance": 0,
+  "verdict": "equal"
+ }
+]

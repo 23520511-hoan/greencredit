@@ -1,0 +1,209 @@
+
+=== 2026-12-07 10:47:30 0. checks
+Geth
+Version: 1.17.10-stable
+
+=== 2026-12-07 10:47:30 1. environments (exact versions of the cloud-VM runs)
+app ok 3.4.1 1.9.1 8.0.0
+0.8.52
+
+=== 2026-12-07 11:05:07 2. T6-02 on local Geth (3 runs, fresh chain and contract each)
+connected: Geth/v1.17.10-stable-1df30b18/linux-amd64/go1.27.3, chain id 1337
+funded ADMIN_LENDER_KEY: 0x8Bf640A099fE945DA46F354d3B49c48a125F48B6
+funded BORROWER_KEY: 0xaf295d3c842bc1145E818d7FEf2c929726625620
+funded LENDER2_KEY: 0x4ee73ECBf603370a1D5183E6A8525E4e9795cAD0
+GreenLending deployed at 0xee39Fc6c13e7B67Eb5C7E5c73d0d0A981aDa0c61 (gas 3,579,310); .env.demo written
+deposit       gas  360,520  0.008 s
+request_loan  gas  919,857  0.005 s
+approve_loan  gas 1,082,152  0.106 s
+repay_loan    gas   98,130  0.108 s
+status REPAID | pool value diff 0 wei | audit True | wrong salt detected True | PASSED True
+saved results/logs/laptop-hoan-geth/T6-02/geth_run1.json
+T6-02 geth run 1: done
+connected: Geth/v1.17.10-stable-1df30b18/linux-amd64/go1.27.3, chain id 1337
+funded ADMIN_LENDER_KEY: 0x8Bf640A099fE945DA46F354d3B49c48a125F48B6
+funded BORROWER_KEY: 0xaf295d3c842bc1145E818d7FEf2c929726625620
+funded LENDER2_KEY: 0x4ee73ECBf603370a1D5183E6A8525E4e9795cAD0
+GreenLending deployed at 0xee39Fc6c13e7B67Eb5C7E5c73d0d0A981aDa0c61 (gas 3,579,310); .env.demo written
+deposit       gas  360,520  0.004 s
+request_loan  gas  919,857  0.108 s
+approve_loan  gas 1,082,152  0.109 s
+repay_loan    gas   98,130  0.008 s
+status REPAID | pool value diff 0 wei | audit True | wrong salt detected True | PASSED True
+saved results/logs/laptop-hoan-geth/T6-02/geth_run2.json
+T6-02 geth run 2: done
+connected: Geth/v1.17.10-stable-1df30b18/linux-amd64/go1.27.3, chain id 1337
+funded ADMIN_LENDER_KEY: 0x8Bf640A099fE945DA46F354d3B49c48a125F48B6
+funded BORROWER_KEY: 0xaf295d3c842bc1145E818d7FEf2c929726625620
+funded LENDER2_KEY: 0x4ee73ECBf603370a1D5183E6A8525E4e9795cAD0
+GreenLending deployed at 0xee39Fc6c13e7B67Eb5C7E5c73d0d0A981aDa0c61 (gas 3,579,310); .env.demo written
+deposit       gas  360,520  0.005 s
+request_loan  gas  919,857  0.011 s
+approve_loan  gas 1,082,152  0.005 s
+repay_loan    gas   98,130  0.110 s
+status REPAID | pool value diff 0 wei | audit True | wrong salt detected True | PASSED True
+saved results/logs/laptop-hoan-geth/T6-02/geth_run3.json
+T6-02 geth run 3: done
+
+=== 2026-12-07 11:05:47 3. full rerun on this machine (about 2-3 h): results/logs/laptop-hoan, not pooled with the main runs
+== 2026-12-07 11:05:50 start contract_compile
+== 2026-12-07 11:05:50 start app_tests
+   ok contract_compile (5 s)
+== 2026-12-07 11:05:55 start T3-T4_unit_tests
+   ok app_tests (20 s)
+== 2026-12-07 11:06:10 start T1-01_models
+   ok T3-T4_unit_tests (42 s)
+== 2026-12-07 11:06:37 start T3-T4_summary
+   ok T3-T4_summary (4 s)
+== 2026-12-07 11:06:41 start T4-08_fuzz_thorough
+   ok T1-01_models (349 s)
+== 2026-12-07 11:11:59 start T1-03_pool
+   ok T1-03_pool (24 s)
+== 2026-12-07 11:12:23 start T4-06_stale_value
+   ok T4-06_stale_value (17 s)
+== 2026-12-07 11:12:40 start T4-10_oracle_designs
+   ok T4-10_oracle_designs (42 s)
+== 2026-12-07 11:13:22 start T6-02_memory_run1
+   ok T6-02_memory_run1 (11 s)
+== 2026-12-07 11:13:33 start T6-02_memory_run2
+   ok T6-02_memory_run2 (9 s)
+== 2026-12-07 11:13:42 start T6-02_memory_run3
+   ok T6-02_memory_run3 (9 s)
+== 2026-12-07 11:13:51 start T2-03_hash
+   ok T2-03_hash (3355 s)
+== 2026-12-07 12:09:46 start T5-01_gas
+   ok T4-08_fuzz_thorough (4093 s)
+== 2026-12-07 12:14:54 start T4-08_fuzz_summary
+   ok T4-08_fuzz_summary (2 s)
+== 2026-12-07 12:14:56 start T4-08_mutation
+   ok T4-08_mutation (2695 s)
+== 2026-12-07 12:59:51 start T6-01_backtest_run1
+   ok T5-01_gas (4510 s)
+== 2026-12-07 13:24:56 start T6-01_backtest_run3
+   ok T6-01_backtest_run1 (3228 s)
+== 2026-12-07 13:53:39 start T6-01_backtest_run2
+   ok T6-01_backtest_run3 (3324 s)
+   ok T6-01_backtest_run2 (3164 s)
+== 2026-12-07 14:46:23 start export_raw
+   ok export_raw (325 s)
+== 2026-12-07 14:51:48 start make_results
+   ok make_results (24 s)
+done: run outputs in results/logs/laptop-hoan, raw files in results/raw, tables and figures in results/tables and results/figures.
+Compare with another machine:  /home/hoan/gc-envs/app/bin/python analysis/week5/compare_machines.py <machine A> laptop-hoan
+
+=== 2026-12-07 14:52:12 4. tables with the Geth runs, comparison with the cloud VM
+results/raw/T1-01_runs.csv      80 rows
+results/raw/T1-02_runs.csv      30 rows
+results/raw/T1-02_calibration.csv     132 rows
+results/raw/T2-01_runs.csv      60 rows
+results/raw/T7-02_runs.csv     180 rows
+results/raw/T1-03_runs.csv   20000 rows
+results/raw/T7-01_runs.csv   40000 rows
+results/raw/T1-03_backtest.csv       2 rows
+results/raw/T2-02_runs.csv      34 rows
+results/raw/T2-03_pipeline.csv       4 rows
+results/raw/T2-03_dictionary.csv      40 rows
+results/raw/T3_T4_tests.csv      63 rows
+results/raw/T4-06_runs.csv       8 rows
+results/raw/T4-08_mutation.csv       5 rows
+results/raw/T4-10_attacks.csv      32 rows
+results/raw/T4-10_gas.csv      40 rows
+results/raw/T5-01_gas.csv     570 rows
+results/raw/T5-01_sync.csv       6 rows
+results/raw/T6-01_runs.csv      21 rows
+results/raw/T6-02_runs.csv       6 rows
+results/raw/T5-02_latency.csv     120 rows
+results/raw/T6-03_runs.csv       3 rows
+results/raw/T4-08_fuzz_actions.csv      13 rows
+copied results/raw/T3_T4_fuzz_thorough_cloud-vm-2vcpu.xml
+copied results/raw/T3_T4_unit_tests_cloud-vm-2vcpu.xml
+wrote Tab_T1-01_summary.csv and Tab_T1-01_summary.tex
+wrote Tab_T1-01_paired_vs_lr.csv and Tab_T1-01_paired_vs_lr.tex
+wrote Tab_T1-02_summary.csv and Tab_T1-02_summary.tex
+wrote Tab_T1-02_paired_vs_approve_all.csv and Tab_T1-02_paired_vs_approve_all.tex
+/home/hoan/gc-envs/app/lib/python3.13/site-packages/scipy/stats/_wilcoxon.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  z = (r_plus - mn) / se
+wrote Tab_T2-01_summary.csv and Tab_T2-01_summary.tex
+wrote Tab_T2-01_paired_vs_xgboost.csv and Tab_T2-01_paired_vs_xgboost.tex
+wrote Tab_T5-02_latency.csv and Tab_T5-02_latency.tex
+note: p95 from fewer than 100 transactions is indicative only
+wrote Tab_T1-01_main.csv/.tex (6 rows)
+wrote Tab_T1-02_policy.csv/.tex (3 rows)
+wrote Tab_T1-02_calibration.csv/.tex (4 rows)
+wrote Tab_T2-01_class_weights.csv/.tex (4 rows)
+wrote Tab_T7-02_subgroups.csv/.tex (9 rows)
+wrote Tab_T1-03_pool.csv/.tex (12 rows)
+wrote Tab_T7-01_correlation.csv/.tex (8 rows)
+wrote Tab_T2-02_sensitivity.csv/.tex (2 rows)
+wrote Tab_T2-03_pipeline.csv/.tex (4 rows)
+wrote Tab_T2-03_dictionary.csv/.tex (2 rows)
+wrote Tab_T3_T4_tests.csv/.tex (17 rows)
+wrote Tab_T4-08_fuzz_actions.csv/.tex (13 rows)
+wrote Tab_T4-08_mutation.csv/.tex (5 rows)
+wrote Tab_T4-06_stale_value.csv/.tex (4 rows)
+wrote Tab_T4-10_designs.csv/.tex (10 rows)
+wrote Tab_T5-01_gas.csv/.tex (24 rows)
+wrote Tab_T5-01_complete_loan.csv/.tex (4 rows)
+wrote Tab_T5-01_sync.csv/.tex (6 rows)
+wrote Tab_T5-02_latency.csv/.tex (12 rows)
+wrote Tab_T6-01_backtest.csv/.tex (3 rows)
+wrote Tab_T6-02_runs.csv/.tex (6 rows)
+wrote Tab_T6-03_runs.csv/.tex (3 rows)
+wrote Tab_H_verdicts.csv/.tex (9 rows)
+wrote key_numbers.csv (266 numbers)
+wrote results/RESULTS_MANIFEST.csv (23 rows)
+unit tests passed                                    62             62  equal
+unit tests total                                     62             62  equal
+fuzz (thorough) passed                                1              1  equal
+mutants killed                                        5              5  equal
+T4-06 baseline: B receives (ETH)                    2.0            2.0  equal
+T4-06 fixed: B receives (ETH)                       6.0            6.0  equal
+XGBoost AUC mean (5 seeds)                      0.90344        0.90344  equal
+LR AUC mean                                     0.81054        0.81054  equal
+AUC difference mean                              0.0929         0.0929  equal
+approved default rate mean                      0.09842        0.09842  equal
+pool return k=1.5, recalibrated (%)               2.291          2.291  equal
+bootstrap stressed return (%)                     2.584          2.584  equal
+P(loss) rho=0.10 (%)                              27.66          27.66  equal
+manifest detections                                   4              4  equal
+unsalted records recovered                           20             20  equal
+salted records recovered                              0              0  equal
+gas: complete loan, N=1000                     507443.8       507445.0  DIFFERENT
+back-test run 1: difference (wei)                     0              0  equal
+back-test run 1: tier mismatches                      0              0  equal
+T6-02 run 1 passed                                 True           True  equal
+T4-10 attacks blocked, EIP-712 (Week 5)               7              7  equal
+T4-10 attacks blocked, multisig                       8              8  equal
+   ok contract_compile (5 s)
+   ok app_tests (20 s)
+   ok T3-T4_unit_tests (42 s)
+   ok T3-T4_summary (4 s)
+   ok T1-01_models (349 s)
+   ok T1-03_pool (24 s)
+   ok T4-06_stale_value (17 s)
+   ok T4-10_oracle_designs (42 s)
+   ok T6-02_memory_run1 (11 s)
+   ok T6-02_memory_run2 (9 s)
+   ok T6-02_memory_run3 (9 s)
+   ok T2-03_hash (3355 s)
+   ok T4-08_fuzz_thorough (4093 s)
+   ok T4-08_fuzz_summary (2 s)
+   ok T4-08_mutation (2695 s)
+   ok T5-01_gas (4510 s)
+   ok T6-01_backtest_run1 (3228 s)
+   ok T6-01_backtest_run3 (3324 s)
+   ok T6-01_backtest_run2 (3164 s)
+   ok export_raw (325 s)
+   ok make_results (24 s)
+
+run,network,status,difference_wei,audit_consistent,wrong_salt_detected,passed,seconds_total
+memory_run1,in-memory (eth-tester),REPAID,0,True,True,True,0.091
+memory_run2,in-memory (eth-tester),REPAID,0,True,True,True,0.089
+memory_run3,in-memory (eth-tester),REPAID,0,True,True,True,0.104
+geth_run1,rpc http://127.0.0.1:8545 (chain id 1337),REPAID,0,True,True,True,0.227
+geth_run2,rpc http://127.0.0.1:8545 (chain id 1337),REPAID,0,True,True,True,0.229
+geth_run3,rpc http://127.0.0.1:8545 (chain id 1337),REPAID,0,True,True,True,0.131
+
+H4,"on-chain = off-chain (|diff| <= 1 wei per loan), 0 tier mismatches, every run","T6-01 3/3 (max |diff| 0 wei); T6-02 6/6 (in-memory (eth-tester), rpc http://127.0.0.1:8545 (chain id 1337)); T6-03 3/3 (sepolia)",Supported,"T6-01, T6-02, T6-03"
+
+=== 2026-12-07 14:57:45 done. Log: results/logs/laptop-hoan/console/run_remaining.log. Now in PowerShell: git status, then commit and push results/ and tools/.

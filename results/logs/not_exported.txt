@@ -1,3 +1,4 @@
 # Machine folders in results/logs that export_raw.py does not pool with the main runs (one per line: folder, reason)
 local-wsl   partial team-machine runs of T3-T5 made by a member during development, not with the full frozen run (DEVIATIONS #20)
 week5       console logs from a member's development runs, no JSON outputs (DEVIATIONS #20)
+laptop-hoan full rerun of the frozen configuration on a team machine, compared with compare_machines.py, not pooled (DEVIATIONS #26)

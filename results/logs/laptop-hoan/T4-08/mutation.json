@@ -1,0 +1,117 @@
+{
+ "meta": {
+  "run_utc": "2026-12-07T12:59:49+00:00",
+  "machine": "laptop-hoan",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "cpus": 20,
+  "python": "3.12.3",
+  "versions": {
+   "numpy": "1.26.4",
+   "pandas": "2.3.3",
+   "web3": "7.16.0",
+   "eth-account": "0.13.7",
+   "eth-tester": "0.13.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3",
+   "eth-ape": "0.8.52",
+   "ape-vyper": "0.8.12",
+   "hypothesis": "6.170.22"
+  },
+  "git_commit": "d469f84",
+  "git_dirty": true,
+  "code_sha256": "7bd5e8ac6fa0f558",
+  "data_sha256": "ce3c6d2167717bf1",
+  "command": "mutation.py",
+  "config_id": "T4-08-v2",
+  "config_sha256": "abb7ec5fdb7cb04d",
+  "config": {}
+ },
+ "result": {
+  "fuzz_profile": "thorough",
+  "mutants": [
+   {
+    "mutant": "M1 repay does not release collateral (registered in Week 4)",
+    "unit_tests_fail": true,
+    "fuzz_fails": true,
+    "unit": {
+     "failed": true,
+     "seconds": 8.2,
+     "summary": "1 failed, 24 passed, 1 warning in 6.83s"
+    },
+    "fuzz": {
+     "failed": true,
+     "seconds": 339.0,
+     "summary": "1 failed, 1 warning in 343.91s (0:05:43)"
+    },
+    "killed": true
+   },
+   {
+    "mutant": "M2 liquidation does not clear the write-down",
+    "unit_tests_fail": true,
+    "fuzz_fails": true,
+    "unit": {
+     "failed": true,
+     "seconds": 8.9,
+     "summary": "1 failed, 27 passed, 1 warning in 7.72s"
+    },
+    "fuzz": {
+     "failed": true,
+     "seconds": 426.3,
+     "summary": "1 failed, 1 warning in 433.55s (0:07:13)"
+    },
+    "killed": true
+   },
+   {
+    "mutant": "M3 approval does not schedule the write-down",
+    "unit_tests_fail": true,
+    "fuzz_fails": true,
+    "unit": {
+     "failed": true,
+     "seconds": 8.6,
+     "summary": "1 failed, 24 passed, 1 warning in 6.80s"
+    },
+    "fuzz": {
+     "failed": true,
+     "seconds": 429.5,
+     "summary": "1 failed, 1 warning in 437.42s (0:07:17)"
+    },
+    "killed": true
+   },
+   {
+    "mutant": "M4 principal not bound in the attestation",
+    "unit_tests_fail": true,
+    "fuzz_fails": true,
+    "unit": {
+     "failed": true,
+     "seconds": 4.5,
+     "summary": "1 failed, 2 passed, 1 warning in 2.68s"
+    },
+    "fuzz": {
+     "failed": true,
+     "seconds": 331.9,
+     "summary": "1 failed, 1 warning in 336.84s (0:05:36)"
+    },
+    "killed": true
+   },
+   {
+    "mutant": "M5 withdraw uses the stale pool value (no write-down)",
+    "unit_tests_fail": true,
+    "fuzz_fails": true,
+    "unit": {
+     "failed": true,
+     "seconds": 16.2,
+     "summary": "1 failed, 52 passed, 3 warnings in 14.95s"
+    },
+    "fuzz": {
+     "failed": true,
+     "seconds": 1117.3,
+     "summary": "1 failed, 1 warning in 1139.85s (0:18:59)"
+    },
+    "killed": true
+   }
+  ],
+  "killed": 5,
+  "total": 5
+ }
+}
