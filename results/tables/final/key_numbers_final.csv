@@ -17,6 +17,15 @@ E1_xgb_platt_p3err_sd5_pp,0.3363074211359402,pp,Tab_E1_calibration
 E1_xgb_isotonic_slope,0.962906013174922,,Tab_E1_calibration
 E1_xgb_isotonic_p3err_mean5_pp,0.11002060721554698,pp,Tab_E1_calibration
 E1_xgb_isotonic_p3err_sd5_pp,0.25740021025956167,pp,Tab_E1_calibration
+E1_paired_xgb_minus_xgb_platt_diff_pp,0.3253874256833853,pp,Tab_E1_paired
+E1_paired_xgb_minus_xgb_platt_lo_pp,-0.0931155077405561,pp,Tab_E1_paired
+E1_paired_xgb_minus_xgb_platt_hi_pp,0.7438903591073267,pp,Tab_E1_paired
+E1_paired_xgb_minus_xgb_isotonic_diff_pp,0.35799031597412906,pp,Tab_E1_paired
+E1_paired_xgb_minus_xgb_isotonic_lo_pp,-0.008523216019880375,pp,Tab_E1_paired
+E1_paired_xgb_minus_xgb_isotonic_hi_pp,0.7245038479681385,pp,Tab_E1_paired
+E1_paired_xgb_minus_lr_diff_pp,0.576239506452408,pp,Tab_E1_paired
+E1_paired_xgb_minus_lr_lo_pp,0.4630517378982667,pp,Tab_E1_paired
+E1_paired_xgb_minus_lr_hi_pp,0.6894272750065492,pp,Tab_E1_paired
 E2_delong_d,0.09220493499816429,,Tab_E2_uncertainty
 E2_delong_lo,0.08223111583106046,,Tab_E2_uncertainty
 E2_delong_hi,0.10217875416526812,,Tab_E2_uncertainty
@@ -389,3 +398,11 @@ E6_loan_intent_P2_approval_ratio,0.8834721622451261,,Tab_E6_fairness
 E6_loan_intent_P2_repayer_gap,4.441972562106045,pp,Tab_E6_fairness
 E6_loan_intent_P4_approval_ratio,0.8307369536653022,,Tab_E6_fairness
 E6_loan_intent_P4_repayer_gap,9.01877506994303,pp,Tab_E6_fairness
+E7_loans_scored,6482.0,,Tab_E7_onchain_p4
+E7_loans_approved,5056.0,,Tab_E7_onchain_p4
+E7_defaults,418.0,,Tab_E7_onchain_p4
+E7_onchain_return_pct,9.5232,,Tab_E7_onchain_p4
+E7_offchain_return_pct,9.5232,,Tab_E7_onchain_p4
+E7_difference_wei,0.0,,Tab_E7_onchain_p4
+E7_mean_collateral_pct,20.877,,Tab_E7_onchain_p4
+E7_approval,0.78,,Tab_E7_onchain_p4

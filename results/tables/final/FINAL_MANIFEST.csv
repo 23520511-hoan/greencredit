@@ -8,5 +8,6 @@ Fig. 3,results/figures/Fig_E4_E5_limits.pdf; results/tables/final/Tab_E4_recover
 Table 4,results/tables/final/Tab_E6_fairness.csv,results/logs/cloud-vm-2vcpu/E6/fairness.json,analysis/final/e6_fairness.py; make_report.py
 Table 5,results/tables/Tab_T3_T4_tests.csv; results/tables/Tab_T4-10_designs.csv; results/tables/Tab_T6-01_backtest.csv; results/tables/Tab_T6-02_runs.csv; results/tables/Tab_T6-03_runs.csv,results/raw/T3_T4_tests.csv; T4-10_attacks.csv; T4-10_gas.csv; T6-01_runs.csv; T6-02_runs.csv; T6-03_runs.csv,make results
 Table 6,results/tables/Tab_H_verdicts.csv,all raw files,make results
+Sect. 5.6 (P4 on-chain),results/tables/final/Tab_E7_onchain_p4.csv,results/logs/cloud-vm-2vcpu/E7/onchain_p4.json,analysis/final/e7_onchain_p4.py; make_report.py
 "Sect. 5.6 (latency, gas)",results/tables/Tab_T5-02_latency.csv; results/tables/Tab_T5-01_gas.csv,results/raw/T5-02_latency.csv; results/raw/T5-01_gas.csv,make results
 "Sect. 5.4, 6 (Lending Club)",e0/lgd_by_grade.csv; e0/rho_preliminary.csv; e0/test_year_sizes.csv,data/lending_club/archive.zip (not in Git; SHA-256 in e0/source.json),bash e0/run_audit.sh

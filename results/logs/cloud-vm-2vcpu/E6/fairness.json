@@ -1,9 +1,9 @@
 {
  "meta": {
-  "run_utc": "2026-12-07T10:02:03+00:00",
+  "run_utc": "2026-12-07T17:01:35+00:00",
   "machine": "cloud-vm-2vcpu",
   "os": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
-  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
   "cpus": 2,
   "python": "3.13.18",
   "versions": {
@@ -18,7 +18,7 @@
    "py-evm": "0.12.1b1",
    "vyper": "0.4.3"
   },
-  "git_commit": "8c64288",
+  "git_commit": "2276497",
   "git_dirty": true,
   "code_sha256": "7bd5e8ac6fa0f558",
   "data_sha256": "3542626b27c9abde",
@@ -33,7 +33,7 @@
     "25-34",
     ">= 35"
    ],
-   "final_code_sha256": "61f17e37fca898ef"
+   "final_code_sha256": "4efe816af160c05d"
   }
  },
  "result": {

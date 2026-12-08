@@ -1,13 +1,13 @@
 # GreenCredit
 
-**Blockchain-based Green Lending with ESG-Linked Terms and AI Default-Risk Scoring**
+**From Credit Scores to Lending Policies: Risk-Based Collateral and Pricing for a Partially Collateralised Lending Pool on Ethereum**
 IS355 – Blockchain Technology, University of Information Technology (VNU-HCM) · Group G15 – GreenCredit
 
-An off-chain XGBoost model estimates each borrower's probability of default; the result and a simulated ESG group set the collateral ratio and interest rate of a partially collateralised ETH loan. The decision reaches the Vyper contract only as an EIP-712 attestation that records `modelHash` (SHA-256 of `scoring/model/manifest.json`, which pins the model file, the feature schema, the feature code and the XGBoost version) and a salted hash of the application, so every decision can be audited without publishing the applicant's record.
+An off-chain XGBoost model estimates each borrower's probability of default; a lending policy maps it to a tier with a collateral ratio and an interest rate for a partially collateralised ETH loan. The decision reaches the Vyper contract only as an EIP-712 attestation that records `modelHash` (SHA-256 of `scoring/model/manifest.json`, which pins the model file, the feature schema, the feature code and the XGBoost version) and a salted hash of the application, so every decision can be audited without publishing the applicant's record.
 
 > Repayment beyond the collateral assumes the scoring service identifies borrowers (KYC) and that loans are backed by an off-chain agreement; without this, defaulting is profitable for any loan whose collateral is below the amount due.
 
-> ESG data is simulated (see [data/README.md](data/README.md)). The project demonstrates a mechanism; it makes no claim about real ESG impact or about a link between ESG and default risk.
+> The names GreenCredit and `GreenLending` come from the original proposal, which linked rates to (simulated) ESG groups. The attestation still carries that `esgGroup` field, but ESG plays no role in the final report, which makes no claim about ESG (see [data/README.md](data/README.md) for the simulated data).
 
 ## Repository structure
 
@@ -109,6 +109,12 @@ SHA-256 of the downloaded file: see `data/README.md`. ESG ratings: Kaggle, priti
 The data are not committed.
 
 ## Paper
+
+Final report (Springer LNCS, release `v2.0-final`): *From Credit Scores to Lending Policies: Risk-Based Collateral and
+Pricing for a Partially Collateralised Lending Pool on Ethereum*. The analyses added after the Week 5 review are in
+`analysis/final/` (E0–E7, `bash analysis/final/run_all.sh`); the response to the review is in
+[docs/WEEK5_FEEDBACK_RESPONSE.md](docs/WEEK5_FEEDBACK_RESPONSE.md); every table and figure of the final report is mapped
+to its result file in `results/tables/final/FINAL_MANIFEST.csv`.
 
 Week 5 report (Springer LNCS): *Signed Credit Scores for a Partially Collateralised Lending Pool: Design and Evaluation
 of GreenCredit on Ethereum* (`G15_GreenCredit_IS355_Week5_Report.pdf`, submitted on Moodle). Headline results:

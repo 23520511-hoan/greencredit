@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "run_utc": "2026-12-07T17:31:53+00:00",
+  "machine": "cloud-vm-2vcpu",
+  "os": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cpus": 2,
+  "python": "3.13.18",
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.1",
+   "xgboost": "3.4.1",
+   "scipy": "1.18.1",
+   "web3": "8.0.0",
+   "eth-account": "0.14.0",
+   "eth-tester": "0.14.0b1",
+   "py-evm": "0.12.1b1",
+   "vyper": "0.4.3"
+  },
+  "git_commit": "2276497",
+  "git_dirty": true,
+  "code_sha256": "7bd5e8ac6fa0f558",
+  "data_sha256": "3542626b27c9abde",
+  "command": "e7_onchain_p4.py",
+  "config_id": null,
+  "config_sha256": null,
+  "config": {
+   "model": "deployed (seed 42)",
+   "esg": "neutral group 2",
+   "term_days": 365,
+   "final_code_sha256": "4efe816af160c05d"
+  }
+ },
+ "result": {
+  "policy": "P4",
+  "edges": [
+   0.2,
+   0.25,
+   0.3
+  ],
+  "table_bps": {
+   "1": [
+    2000,
+    1678
+   ],
+   "2": [
+    2000,
+    2000
+   ],
+   "3": [
+    4000,
+    2000
+   ]
+  },
+  "loans_scored": 6482,
+  "loans_approved": 5056,
+  "approval": 0.78,
+  "defaults": 418,
+  "by_tier": {
+   "1": {
+    "loans": 4504,
+    "defaults": 285
+   },
+   "2": {
+    "loans": 318,
+    "defaults": 64
+   },
+   "3": {
+    "loans": 234,
+    "defaults": 69
+   }
+  },
+  "mean_collateral_pct": 20.877,
+  "onchain_return_pct": 9.5232,
+  "offchain_return_pct": 9.5232,
+  "difference_wei": 0,
+  "onchain_profit_wei": 440937457000000000000,
+  "offchain_profit_wei": 440937457000000000000,
+  "lent_wei": 4630122500000000000000,
+  "seconds": 1816.2
+ }
+}

@@ -78,6 +78,18 @@ def e1():
         key(f"E1_{m}_p3err_mean5_pp", 100 * g.err_mean, "pp", "Tab_E1_calibration")
         key(f"E1_{m}_p3err_sd5_pp", 100 * g.err_sd, "pp", "Tab_E1_calibration")
     write(pd.DataFrame(out), "Tab_E1_calibration", tex)
+    from scipy import stats
+    w = sp.pivot(index="split", columns="model", values="p3_realised_minus_margin") * 100
+    paired = []
+    for a_, b_ in (("xgb", "xgb_platt"), ("xgb", "xgb_isotonic"), ("xgb", "lr")):
+        dlt = w[a_] - w[b_]
+        h = stats.t.ppf(0.975, len(dlt) - 1) * dlt.std(ddof=1) / np.sqrt(len(dlt))
+        paired.append({"a": a_, "b": b_, "diff_pp": dlt.mean(), "lo": dlt.mean() - h, "hi": dlt.mean() + h,
+                       "n_splits": len(dlt)})
+        for k_, v_ in (("diff", dlt.mean()), ("lo", dlt.mean() - h), ("hi", dlt.mean() + h)):
+            key(f"E1_paired_{a_}_minus_{b_}_{k_}_pp", v_, "pp", "Tab_E1_paired")
+    pd.DataFrame(paired).to_csv(TAB / "Tab_E1_paired.csv", index=False)
+    print("wrote Tab_E1_paired.csv")
 
     fig, ax = setup("double", height_ratio=0.27, ncols=2)
     x = np.arange(len(MODELS))
@@ -199,7 +211,7 @@ def e3():
         key(f"E3_frontier_a{100 * f.alpha:g}_rate", 100 * f.mean_rate, "%", "Tab_E3_frontier")
 
     # figure: (a) policies in the collateral-rate plane, (b) realised return vs. modelled P(R<0)
-    fig, ax = setup("double", height_ratio=0.3, ncols=2)
+    fig, ax = setup("double", height_ratio=0.26, ncols=2)
     sty = {"P0": (GREY, MARKERS[3]), "P1": (GREY, MARKERS[4]), "P3": (GREY, MARKERS[5]),
            **{k: (v[0], v[1]) for k, v in POL_STYLE.items()}}
     for p in ORDER:
@@ -246,7 +258,7 @@ def e4_e5():
         for s, v in need.items():
             key(f"E5_{p}_share{s:g}_penalty_full_deterrence", v, "", "Tab_E5_strategic_default")
 
-    fig, ax = setup("double", height_ratio=0.3, ncols=2)
+    fig, ax = setup("double", height_ratio=0.26, ncols=2)
     for p, (c, mk, ls) in POL_STYLE.items():
         for h, alpha_ in ((0.0, 1.0), (0.3, 0.4)):
             a = e4[(e4.policy == p) & (e4.h == h)].sort_values("s", ascending=False)
@@ -278,7 +290,7 @@ def e6():
         g = x.group.replace(">=", "$\\geq$").replace("<", "$<$").replace("DEBTCONSOLIDATION", "debt consol.") \
             .replace("HOMEIMPROVEMENT", "home impr.").capitalize() if x.group_type == "loan_intent" else \
             x.group.replace(">=", "$\\geq$").replace("< ", "$<$ ")
-        tex.append(f"{g} & {x.n:,} & {pct(x.base_rate)} & {pct(x.mean_pd)} & {pct(x.P2_approval_repayers)} & "
+        tex.append(f"{g} & {x.n:,} & {pct(x.base_rate)} & {pct(x.mean_pd)} & {pct(x.P2_approval)} & {pct(x.P2_approval_repayers)} & "
                    f"{pct(x.P2_approved_default)} & {pct(x.P2_mean_collateral, 0)}/{pct(x.P2_mean_rate)} \\\\")
         for f in ("base_rate", "mean_pd", "P2_approval", "P2_approval_repayers", "P2_approved_default",
                   "P2_mean_collateral", "P2_mean_rate", "P4_approval_repayers", "P4_approved_default"):
@@ -296,7 +308,7 @@ def workflow():
     """Fig. 1 of the final report: the Week 5 workflow figure with the policy layer named (no ESG group)."""
     import matplotlib.patches as mpatches
     import make_paper_figures as F
-    fig, ax = setup(F.LNCS, height_ratio=0.42)
+    fig, ax = setup(F.LNCS, height_ratio=0.40)
     ax.axis("off"); ax.set_xlim(0, 100); ax.set_ylim(0, 42); ax.grid(False)
 
     def box(x, y, w, h, text, tag=None, left=False):
@@ -314,18 +326,19 @@ def workflow():
     ax.text(0, 41.5, "off-chain (scoring service)", fontsize=6.5, color=GREY, va="top")
     ax.text(0, 18.2, "on-chain (GreenLending.vy)", fontsize=6.5, color=GREY, va="top")
     ax.plot([0, 100], [20.5, 20.5], color=GREY, lw=0.8, ls="--")
-    box(0.5, 26, 17, 10, "(1) application\nrecord + salt")
-    box(22, 26, 19, 10, "(2) PD model\n(XGBoost; LR\nbaseline)", tag="score")
-    box(45.5, 26, 18, 10, "(3) lending policy:\ntier, collateral c,\nrate r, or reject", tag="policy")
-    box(68, 26, 31.5, 10, "(4) EIP-712 attestation of\nprincipal, duration, tier,\nmodelHash (manifest), salted\ninputHash, nonce, expiry", tag="delivery")
-    arrow(18, 31, 21.5, 31); arrow(41.5, 31, 45, 31); arrow(64, 31, 67.5, 31)
+    box(0.5, 26, 17, 10, "(1) application\nrecord + salt\n(borrower)")
+    box(22, 26, 19, 10, "(3) PD model\n(XGBoost; LR\nbaseline)", tag="score")
+    box(45.5, 26, 18, 10, "(4) lending policy:\ntier, collateral c,\nrate r, or reject", tag="policy")
+    box(68, 26, 31.5, 10, "(5) EIP-712 attestation of\nprincipal, duration, tier,\nmodelHash (manifest), salted\ninputHash, nonce, expiry", tag="delivery")
+    arrow(41.5, 31, 45, 31); arrow(64, 31, 67.5, 31)
     box(0.5, 2, 19, 11, "(0) lenders deposit;\nshares priced at\npool value")
-    box(24, 2, 20, 11, "(5) request_loan:\nprincipal, duration,\ncollateral")
+    box(24, 2, 20, 11, "(2) request_loan:\nprincipal, duration,\ncollateral")
     box(48.5, 2, 23, 11, "(6) approve_loan: check\nsignature, collateral by\ntier table, liquidity", tag="enforcement", left=True)
     box(76, 2, 23.5, 11, "(7) repay, or liquidate\nafter grace; overdue\nloans at collateral")
-    arrow(20, 7.5, 23.5, 7.5); arrow(44.5, 7.5, 48, 7.5); arrow(72, 7.5, 75.5, 7.5)
+    arrow(72, 7.5, 75.5, 7.5)
+    arrow(10, 25.5, 27, 13.5, "requests", dx=-6, dy=-1)
+    arrow(37, 13.5, 33, 25.5, "request read", dx=7.5, dy=-1)
     arrow(83, 25.5, 63, 13.5, "borrower submits", dx=8, dy=-1)
-    arrow(34, 13.5, 31, 25.5, "request read", dx=-7, dy=-1)
     save_fig(fig, "Fig_final_workflow")
 
 
@@ -350,6 +363,8 @@ FINAL_MANIFEST = [
      "results/raw/T3_T4_tests.csv; T4-10_attacks.csv; T4-10_gas.csv; T6-01_runs.csv; T6-02_runs.csv; T6-03_runs.csv",
      "make results"),
     ("Table 6", "results/tables/Tab_H_verdicts.csv", "all raw files", "make results"),
+    ("Sect. 5.6 (P4 on-chain)", "results/tables/final/Tab_E7_onchain_p4.csv",
+     "results/logs/cloud-vm-2vcpu/E7/onchain_p4.json", "analysis/final/e7_onchain_p4.py; make_report.py"),
     ("Sect. 5.6 (latency, gas)", "results/tables/Tab_T5-02_latency.csv; results/tables/Tab_T5-01_gas.csv",
      "results/raw/T5-02_latency.csv; results/raw/T5-01_gas.csv", "make results"),
     ("Sect. 5.4, 6 (Lending Club)", "e0/lgd_by_grade.csv; e0/rho_preliminary.csv; e0/test_year_sizes.csv",
@@ -357,8 +372,22 @@ FINAL_MANIFEST = [
 ]
 
 
+def e7():
+    p = RESULTS / "E7" / "onchain_p4.json"
+    if not p.exists():
+        print("E7 missing: skipped")
+        return
+    r = json.loads(p.read_text())["result"]
+    pd.DataFrame([{k: v for k, v in r.items() if k not in ("by_tier", "table_bps")}]).to_csv(TAB / "Tab_E7_onchain_p4.csv",
+                                                                                          index=False)
+    for k in ("loans_scored", "loans_approved", "defaults", "onchain_return_pct", "offchain_return_pct",
+              "difference_wei", "mean_collateral_pct", "approval"):
+        key(f"E7_{k}", r[k], "", "Tab_E7_onchain_p4")
+    print("wrote Tab_E7_onchain_p4.csv")
+
+
 def main():
-    workflow(); e1(); e2(); e3(); e4_e5(); e6()
+    workflow(); e1(); e2(); e3(); e4_e5(); e6(); e7()
     pd.DataFrame(FINAL_MANIFEST, columns=["report_item", "file", "source", "script"]).to_csv(
         TAB / "FINAL_MANIFEST.csv", index=False)
     print("wrote FINAL_MANIFEST.csv")
