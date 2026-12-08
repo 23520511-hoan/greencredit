@@ -1,2 +1,2 @@
 policy,edges,loans_scored,loans_approved,approval,defaults,mean_collateral_pct,onchain_return_pct,offchain_return_pct,difference_wei,onchain_profit_wei,offchain_profit_wei,lent_wei,seconds
-P4,"[0.2, 0.25, 0.3]",6482,5056,0.78,418,20.877,9.5232,9.5232,0,440937457000000000000,440937457000000000000,4630122500000000000000,1816.2
+P4,"[0.2, 0.25, 0.3]",6482,5056,0.78,418,20.877,9.5232,9.5232,0,440937457000000000000,440937457000000000000,4630122500000000000000,2041.1

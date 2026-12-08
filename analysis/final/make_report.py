@@ -119,7 +119,7 @@ def e2():
             "hi": b["roc_auc"]["ci95"][1], "se": np.nan, "p": np.nan},
            {"method": "5 splits (t interval)", "d_auc": s["d_auc_mean"], "lo": s["d_auc_ci95"][0],
             "hi": s["d_auc_ci95"][1], "se": s["d_auc_sd"], "p": np.nan}]
-    tex = [f"{o['method']} & {o['d_auc']:.4f} & [{o['lo']:.4f}, {o['hi']:.4f}] \\\\" for o in out]
+    tex = [f"{o['method']} & \\multicolumn{{2}}{{c}}{{{o['d_auc']:.4f}}} & [{o['lo']:.4f}, {o['hi']:.4f}] \\\\" for o in out]
     write(pd.DataFrame(out), "Tab_E2_uncertainty", tex)
     key("E2_delong_d", d["d_auc"], "", "Tab_E2_uncertainty")
     key("E2_delong_lo", d["ci95"][0], "", "Tab_E2_uncertainty")
@@ -211,7 +211,7 @@ def e3():
         key(f"E3_frontier_a{100 * f.alpha:g}_rate", 100 * f.mean_rate, "%", "Tab_E3_frontier")
 
     # figure: (a) policies in the collateral-rate plane, (b) realised return vs. modelled P(R<0)
-    fig, ax = setup("double", height_ratio=0.26, ncols=2)
+    fig, ax = setup(4.8, height_ratio=0.37, ncols=2)   # drawn at LNCS text width
     sty = {"P0": (GREY, MARKERS[3]), "P1": (GREY, MARKERS[4]), "P3": (GREY, MARKERS[5]),
            **{k: (v[0], v[1]) for k, v in POL_STYLE.items()}}
     for p in ORDER:
@@ -224,13 +224,14 @@ def e3():
             ax[j].annotate(p, (xx, yy), textcoords="offset points", xytext=off, fontsize=7)
         lo, hi = x["realised_ci95"]
         ax[1].vlines(100 * x["risk_rho010_k1"]["p_loss"], 100 * lo, 100 * hi, color=c, lw=1)
-    ax[0].set_xlabel("mean collateral ratio of approved loans (%)")
-    ax[0].set_ylabel("mean annual rate (%)")
+    ax[0].set_xlabel("mean collateral of approved loans (%)")
+    ax[0].set_ylabel("mean rate (%)")
     ax[1].set_xlabel("modelled $P(R<0)$, $\\rho=0.10$ (%)")
-    ax[1].set_ylabel("realised test return (%), 95% CI")
+    ax[1].set_ylabel("realised return (%), 95% CI")
     ax[1].axhline(0, color=GREY, lw=0.8, ls=":")
     for j in (0, 1):
-        ax[j].text(-0.13, 1.02, "(a)" if j == 0 else "(b)", transform=ax[j].transAxes, fontsize=8)
+        ax[j].text(-0.22, 1.02, "(a)" if j == 0 else "(b)", transform=ax[j].transAxes, fontsize=8)
+    fig.tight_layout(w_pad=1.2)
     save_fig(fig, "Fig_E3_policies")
 
 
@@ -258,7 +259,7 @@ def e4_e5():
         for s, v in need.items():
             key(f"E5_{p}_share{s:g}_penalty_full_deterrence", v, "", "Tab_E5_strategic_default")
 
-    fig, ax = setup("double", height_ratio=0.26, ncols=2)
+    fig, ax = setup(4.8, height_ratio=0.37, ncols=2)   # drawn at LNCS text width
     for p, (c, mk, ls) in POL_STYLE.items():
         for h, alpha_ in ((0.0, 1.0), (0.3, 0.4)):
             a = e4[(e4.policy == p) & (e4.h == h)].sort_values("s", ascending=False)
@@ -266,15 +267,16 @@ def e4_e5():
                        label=p if h == 0 else None)
         b = e5[(e5.policy == p) & (e5.share == 0.10)].sort_values("penalty")
         ax[1].plot(b.penalty, 100 * b.realised_return, color=c, marker=mk, ls=ls, label=p)
-    ax[0].set_xlabel("fall of the collateral value at default, $-s$ (%)")
-    ax[0].set_ylabel("realised test return (%)")
+    ax[0].set_xlabel("fall of collateral value, $-s$ (%)")
+    ax[0].set_ylabel("realised return (%)")
     ax[0].legend(loc="center right", bbox_to_anchor=(1.0, 0.6))
     ax[1].set_xlabel("off-chain penalty $\\pi$ (per unit of principal)")
-    ax[1].set_ylabel("realised test return (%)")
+    ax[1].set_ylabel("realised return (%)")
     ax[1].legend(loc="upper left")
     for j in (0, 1):
         ax[j].axhline(0, color=GREY, lw=0.8, ls=":")
-        ax[j].text(-0.13, 1.02, "(a)" if j == 0 else "(b)", transform=ax[j].transAxes, fontsize=8)
+        ax[j].text(-0.22, 1.02, "(a)" if j == 0 else "(b)", transform=ax[j].transAxes, fontsize=8)
+    fig.tight_layout(w_pad=1.2)
     save_fig(fig, "Fig_E4_E5_limits")
 
 
