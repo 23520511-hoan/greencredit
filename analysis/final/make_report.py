@@ -13,6 +13,10 @@ import pandas as pd
 
 from common import RESULTS, ROOT
 
+import matplotlib.pyplot as plt  # noqa: E402
+
+plt.rcParams["mathtext.fontset"] = "stix"        # serif maths, like the text
+
 sys.path.insert(0, str(ROOT / "scripts" / "report"))
 from paper_style import COLORS, GREY, LINES, MARKERS, save as save_fig, setup  # noqa: E402
 
@@ -211,7 +215,7 @@ def e3():
         key(f"E3_frontier_a{100 * f.alpha:g}_rate", 100 * f.mean_rate, "%", "Tab_E3_frontier")
 
     # figure: (a) policies in the collateral-rate plane, (b) realised return vs. modelled P(R<0)
-    fig, ax = setup(4.8, height_ratio=0.37, ncols=2)   # drawn at LNCS text width
+    fig, ax = setup(4.8, height_ratio=0.354, ncols=2)   # drawn at LNCS text width (12.2 cm)
     sty = {"P0": (GREY, MARKERS[3]), "P1": (GREY, MARKERS[4]), "P3": (GREY, MARKERS[5]),
            **{k: (v[0], v[1]) for k, v in POL_STYLE.items()}}
     for p in ORDER:
@@ -220,17 +224,19 @@ def e3():
         for j, (xx, yy) in enumerate([(100 * x["mean_collateral"], 100 * x["mean_rate"]),
                                       (100 * x["risk_rho010_k1"]["p_loss"], 100 * x["realised_return"])]):
             ax[j].scatter(xx, yy, color=c, marker=mk, s=22, zorder=3)
-            off = (4, -9) if (j == 1 and p == "P0") else (4, 3)
-            ax[j].annotate(p, (xx, yy), textcoords="offset points", xytext=off, fontsize=7)
+            off, ha = ((4, -9), "left") if (j == 1 and p == "P0") else \
+                (((-5, 2), "right") if (j == 0 and p == "P1") else ((4, 3), "left"))
+            ax[j].annotate(p, (xx, yy), textcoords="offset points", xytext=off, fontsize=7, ha=ha)
         lo, hi = x["realised_ci95"]
         ax[1].vlines(100 * x["risk_rho010_k1"]["p_loss"], 100 * lo, 100 * hi, color=c, lw=1)
     ax[0].set_xlabel("mean collateral of approved loans (%)")
     ax[0].set_ylabel("mean rate (%)")
     ax[1].set_xlabel("modelled $P(R<0)$, $\\rho=0.10$ (%)")
-    ax[1].set_ylabel("realised return (%), 95% CI")
+    ax[1].set_ylabel("return (%), 95% CI")
+    ax[1].set_xlim(right=max(ax[1].get_xlim()[1], 52))
     ax[1].axhline(0, color=GREY, lw=0.8, ls=":")
     for j in (0, 1):
-        ax[j].text(-0.22, 1.02, "(a)" if j == 0 else "(b)", transform=ax[j].transAxes, fontsize=8)
+        ax[j].text(-0.25, 1.06, "(a)" if j == 0 else "(b)", transform=ax[j].transAxes, fontsize=8)
     fig.tight_layout(w_pad=1.2)
     save_fig(fig, "Fig_E3_policies")
 
@@ -259,7 +265,7 @@ def e4_e5():
         for s, v in need.items():
             key(f"E5_{p}_share{s:g}_penalty_full_deterrence", v, "", "Tab_E5_strategic_default")
 
-    fig, ax = setup(4.8, height_ratio=0.37, ncols=2)   # drawn at LNCS text width
+    fig, ax = setup(4.8, height_ratio=0.354, ncols=2)   # drawn at LNCS text width (12.2 cm)
     for p, (c, mk, ls) in POL_STYLE.items():
         for h, alpha_ in ((0.0, 1.0), (0.3, 0.4)):
             a = e4[(e4.policy == p) & (e4.h == h)].sort_values("s", ascending=False)
@@ -269,13 +275,14 @@ def e4_e5():
         ax[1].plot(b.penalty, 100 * b.realised_return, color=c, marker=mk, ls=ls, label=p)
     ax[0].set_xlabel("fall of collateral value, $-s$ (%)")
     ax[0].set_ylabel("realised return (%)")
-    ax[0].legend(loc="center right", bbox_to_anchor=(1.0, 0.6))
+    ax[0].set_ylim(top=12.2)
+    ax[0].legend(loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.02), handlelength=2.2, columnspacing=1.0)
     ax[1].set_xlabel("off-chain penalty $\\pi$ (per unit of principal)")
     ax[1].set_ylabel("realised return (%)")
     ax[1].legend(loc="upper left")
     for j in (0, 1):
         ax[j].axhline(0, color=GREY, lw=0.8, ls=":")
-        ax[j].text(-0.22, 1.02, "(a)" if j == 0 else "(b)", transform=ax[j].transAxes, fontsize=8)
+        ax[j].text(-0.25, 1.06, "(a)" if j == 0 else "(b)", transform=ax[j].transAxes, fontsize=8)
     fig.tight_layout(w_pad=1.2)
     save_fig(fig, "Fig_E4_E5_limits")
 

@@ -110,7 +110,7 @@ The data are not committed.
 
 ## Paper
 
-Final report (Springer LNCS, release `v2.0-final`): *From Credit Scores to Lending Policies: Risk-Based Collateral and
+Final report (Springer LNCS, release `v2.0.1`; `v2.0-final` differs only in the layout of two figures): *From Credit Scores to Lending Policies: Risk-Based Collateral and
 Pricing for a Partially Collateralised Lending Pool on Ethereum*. The analyses added after the Week 5 review are in
 `analysis/final/` (E0–E7, `bash analysis/final/run_all.sh`); the response to the review is in
 [docs/WEEK5_FEEDBACK_RESPONSE.md](docs/WEEK5_FEEDBACK_RESPONSE.md); every table and figure of the final report is mapped
